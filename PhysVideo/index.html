@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysVideo: Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics</title>
+<meta name="description" content="PhysVideo is an agent that also measures acceleration, period and rebound ratio in each generated video and reconciles them with its own simulation.">
+<meta property="og:title" content="PhysVideo: Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics">
+<meta property="og:description" content="Every delivered video comes with a physics bill that lists the requested, simulated and measured values.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lixin.ai/PhysVideo/">
+<meta property="og:image" content="https://lixin.ai/PhysVideo/static/teaser.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lixin.ai/PhysVideo/">
+<meta name="theme-color" content="#06080B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('pv-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>
+<style>
+
+/* ===== shared visual language for project pages ===== */
+:root{
+  --bg:#F7F9FB; --bg-alt:#EFF3F7; --surface:#FFFFFF; --surface-2:#F3F6F9;
+  --border:#E0E7EE; --border-strong:#C7D2DD;
+  --heading:#0F2740; --text:#2A3F55; --muted:#5A6D80;
+  --accent:#148F86; --accent-ink:#0B6C64; --accent-2:#3A7BC8;
+  --accent-wash:rgba(20,143,134,.10); --accent-2-wash:rgba(58,123,200,.10);
+  --shadow-1:0 1px 2px rgba(15,39,64,.05), 0 4px 14px rgba(15,39,64,.06);
+  --shadow-2:0 2px 6px rgba(15,39,64,.06), 0 18px 46px rgba(15,39,64,.12);
+  --code-bg:#0D1B29; --code-fg:#D3E0EC;
+  --hero-ink:rgba(20,143,134,.55);
+  --t2v:#8A96A3; --warm:#D9822B;
+  --maxw:1100px; --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0B131C; --bg-alt:#101A25; --surface:#141F2B; --surface-2:#192634;
+  --border:#233344; --border-strong:#324659;
+  --heading:#EBF2F9; --text:#C5D3E1; --muted:#8FA3B7;
+  --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
+  --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
+  --shadow-1:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 18px 46px rgba(0,0,0,.45);
+  --code-bg:#08111A; --code-fg:#C9D8E6;
+  --hero-ink:rgba(79,191,178,.55);
+  --t2v:#8FA3B7; --warm:#E9A25A;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B131C; --bg-alt:#101A25; --surface:#141F2B; --surface-2:#192634;
+    --border:#233344; --border-strong:#324659;
+    --heading:#EBF2F9; --text:#C5D3E1; --muted:#8FA3B7;
+    --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
+    --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
+    --shadow-1:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 18px 46px rgba(0,0,0,.45);
+    --code-bg:#08111A; --code-fg:#C9D8E6;
+    --hero-ink:rgba(79,191,178,.55);
+    --t2v:#8FA3B7; --warm:#E9A25A;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:72px}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.68; -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01";
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+a{color:var(--accent-ink)}
+.skip-link{position:absolute; left:-9999px}
+.skip-link:focus{left:16px; top:16px; background:var(--surface); padding:10px 14px; border-radius:8px; z-index:80}
+
+/* top bar + reading progress */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(1.5) blur(12px); -webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s;
+}
+.topbar.scrolled{border-bottom-color:var(--border); box-shadow:0 6px 24px rgba(15,39,64,.05)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:60px; gap:18px}
+.brand{font-weight:800; color:var(--heading); text-decoration:none; letter-spacing:-.015em; display:flex; align-items:center; gap:9px; white-space:nowrap}
+.brand .mark{width:22px; height:22px; flex:none}
+.topright{display:flex; align-items:center; gap:8px; min-width:0}
+.topnav{display:flex; gap:4px; align-items:center}
+.topnav a{
+  color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:560;
+  padding:6px 11px; border-radius:8px; transition:color .2s, background .2s; white-space:nowrap;
+}
+.topnav a:hover{color:var(--heading); background:var(--surface-2)}
+.topnav a.active{color:var(--accent-ink); background:var(--accent-wash)}
+.theme-btn{flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
+  border:1px solid var(--border); background:var(--surface); color:var(--heading); transition:border-color .2s, color .2s, transform .3s var(--ease)}
+.theme-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+.theme-btn svg{width:17px; height:17px}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+:root[data-theme="dark"] .theme-btn .moon{display:none}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .theme-btn .sun{display:block} :root:not([data-theme="light"]) .theme-btn .moon{display:none} }
+.progress{position:absolute; left:0; bottom:-1px; height:2px; width:100%; transform-origin:0 50%; transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* chapter rail (wide screens only) */
+.rail{position:fixed; left:22px; top:50%; transform:translateY(-50%); z-index:30; display:none; flex-direction:column; gap:14px; margin:0; padding:0; list-style:none}
+.rail::before{content:""; position:absolute; left:14px; top:14px; bottom:14px; width:1px; background:var(--border-strong)}
+.rail a{position:relative; display:flex; align-items:center; gap:10px; text-decoration:none}
+.rail-dot{width:29px; height:29px; border-radius:50%; display:grid; place-items:center; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10.5px;
+  color:var(--muted); background:var(--bg); border:1px solid var(--border-strong); transition:background .25s, color .25s, border-color .25s, transform .25s var(--ease)}
+.rail-lbl{font-size:12.5px; font-weight:620; color:var(--heading); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:3px 9px;
+  opacity:0; transform:translateX(-6px); transition:opacity .2s, transform .2s; pointer-events:none; white-space:nowrap; box-shadow:var(--shadow-1)}
+.rail a:hover .rail-lbl, .rail a:focus-visible .rail-lbl{opacity:1; transform:none}
+.rail a.active .rail-dot{background:var(--accent); border-color:var(--accent); color:#fff; transform:scale(1.08); box-shadow:0 0 0 5px var(--accent-wash)}
+@media (min-width:1330px){ .js .rail{display:flex} }
+
+/* hero */
+.hero{position:relative; overflow:hidden; padding:72px 0 124px}
+.aur{position:absolute; z-index:0; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none}
+.aur.a1{width:620px; height:420px; left:-140px; top:-160px; background:var(--accent-wash); animation:drift1 18s ease-in-out infinite alternate}
+.aur.a2{width:560px; height:420px; right:-120px; top:-80px; background:var(--accent-2-wash); animation:drift2 22s ease-in-out infinite alternate}
+.aur.a3{width:420px; height:300px; left:38%; bottom:-140px; background:color-mix(in srgb,var(--warm) 10%,transparent); animation:drift1 26s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(70px,40px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-60px,50px) scale(1.08)}}
+.hero .wrap{position:relative; z-index:2}
+.hero-art{position:absolute; z-index:1; left:-80px; bottom:-30px; width:760px; height:300px; pointer-events:none; color:var(--hero-ink)}
+.hero-art .sim{fill:none; stroke:currentColor; stroke-width:1.5; stroke-dasharray:6 7; opacity:.45}
+.hero-art .meas{fill:none; stroke:var(--accent-2); stroke-width:2.2; stroke-linecap:round; opacity:.4; stroke-dasharray:1200; stroke-dashoffset:0}
+.hero-art .ground{stroke:currentColor; stroke-width:1.2; opacity:.3}
+.hero-art .ticks circle{fill:var(--accent); opacity:.7}
+.hero-art .ball{fill:var(--accent-2); opacity:.75;
+  offset-path:path("M20 40 Q110 40 170 262 Q240 120 312 262 Q370 170 424 262 Q470 205 512 262 Q546 228 576 262 Q600 244 622 262");
+  offset-rotate:0deg; animation:bounce 6s cubic-bezier(.45,.05,.55,.95) .6s infinite}
+@keyframes bounce{0%{offset-distance:0%; opacity:0} 5%{opacity:.75} 86%{offset-distance:100%; opacity:.75} 100%{offset-distance:100%; opacity:0}}
+.hero-art .meas{animation:trace 6s var(--ease) .6s both}
+@keyframes trace{from{stroke-dashoffset:1200} to{stroke-dashoffset:0}}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600;
+  color:var(--muted); background:color-mix(in srgb, var(--surface) 80%, transparent); border:1px solid var(--border);
+  border-radius:999px; padding:6px 14px; margin:0 0 22px; backdrop-filter:blur(6px);
+}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent)}
+h1{
+  margin:0 0 20px; color:var(--heading); font-weight:800; letter-spacing:-.03em;
+  font-size:clamp(32px, 4.5vw, 51px); line-height:1.08; max-width:18ch;
+}
+h1 .grad{background:linear-gradient(100deg,var(--accent) 10%,var(--accent-2) 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{margin:0 0 28px; font-size:clamp(17px,1.9vw,20px); color:var(--text); max-width:52ch}
+.authors{margin:0 0 6px; font-size:17px; font-weight:620; color:var(--heading); display:flex; flex-wrap:wrap; gap:4px 20px}
+.authors a{color:var(--heading); text-decoration:none; background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat; transition:background-size .3s var(--ease)}
+.authors a:hover{background-size:100% 2px}
+.authors sup, .affils sup{font-size:.62em; font-weight:600; color:var(--muted); margin-left:1px}
+.affils{margin:0 0 28px; font-size:15px; color:var(--muted)}
+.cta{display:flex; flex-wrap:wrap; gap:10px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  font-size:15px; font-weight:650; border-radius:11px; padding:10px 17px;
+  border:1px solid var(--border-strong); color:var(--heading); background:var(--surface);
+  transition:transform .2s var(--ease), box-shadow .2s, border-color .2s, color .2s;
+}
+.btn svg{width:16px; height:16px; flex:none}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-1); border-color:var(--accent); color:var(--accent-ink)}
+.btn-primary{background:var(--heading); color:var(--bg); border-color:var(--heading)}
+.btn-primary:hover{color:var(--bg); border-color:var(--heading); background:color-mix(in srgb, var(--heading) 88%, var(--accent))}
+.btn-soon{color:var(--muted); background:var(--surface-2); border-style:dashed; cursor:default}
+.btn-soon:hover{transform:none; box-shadow:none; border-color:var(--border-strong); color:var(--muted)}
+.btn-soon .soon{font-weight:500; font-size:13px; opacity:.85}
+
+/* hero load-in (CSS only, does not wait for images) */
+.js .hero .rise{opacity:0; transform:translateY(14px); animation:rise .8s var(--ease) forwards}
+.js .hero .rise:nth-child(2){animation-delay:.08s}
+.js .hero .rise:nth-child(3){animation-delay:.16s}
+.js .hero .rise:nth-child(4){animation-delay:.24s}
+.js .hero .rise:nth-child(5){animation-delay:.30s}
+.js .hero .rise:nth-child(6){animation-delay:.36s}
+.js .hero .pair-wrap.rise{animation-delay:.2s}
+@keyframes rise{to{opacity:1; transform:none}}
+.js .rise-late{opacity:0; transform:translateY(18px); animation:rise .9s var(--ease) .42s forwards}
+.eyebrow .dot{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)} 70%,100%{box-shadow:0 0 0 8px transparent}}
+
+.hero-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:44px; align-items:center}
+
+/* a pair of clips played in step: text-to-video above, ours below */
+.pair-card{position:relative; border-radius:22px; padding:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-2)}
+.pair-card > .tabs{margin:0 0 10px; display:flex; width:100%}
+.pair-card > .tabs button{flex:1; font-size:13.5px; padding:7px 10px}
+.pair{position:relative; display:grid; gap:8px}
+.clip{position:relative; margin:0; border-radius:12px; overflow:hidden; background:#0A0F14; aspect-ratio:832/480}
+.clip video{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:contain; background:#0A0F14}
+.chip{position:absolute; left:10px; top:10px; z-index:2; display:inline-flex; align-items:center; gap:7px; max-width:calc(100% - 20px);
+  font-size:12px; font-weight:650; letter-spacing:.01em; color:#fff; padding:4px 10px 4px 8px; border-radius:999px;
+  background:rgba(10,15,20,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); pointer-events:none}
+.chip::before{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--t2v)}
+.clip.ours .chip::before{background:#4FBFB2}
+.clip.ours{box-shadow:0 0 0 2px var(--accent)}
+.pair-bar{display:flex; align-items:center; gap:10px; margin-top:2px}
+.pp{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  border:1px solid var(--border-strong); background:var(--surface); color:var(--heading); transition:border-color .2s, color .2s}
+.pp:hover{border-color:var(--accent); color:var(--accent-ink)}
+.pp svg{width:13px; height:13px}
+.pp .i-play{display:none}
+.pp[aria-pressed="false"] .i-play{display:block}
+.pp[aria-pressed="false"] .i-pause{display:none}
+.tl{flex:1; height:4px; border-radius:3px; background:var(--surface-2); overflow:hidden}
+.tl i{display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.pair-prompt{margin:10px 2px 0; font-size:13.5px; line-height:1.55; color:var(--muted)}
+.pair-prompt q{color:var(--text); quotes:"\201C" "\201D"}
+.pair-cap{margin:10px 2px 0; font-size:13px; color:var(--muted); line-height:1.5}
+
+/* video grid */
+.vgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:0 0 34px}
+.vcard{margin:0; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-1); transition:box-shadow .3s var(--ease)}
+.vcard:hover{box-shadow:var(--shadow-2)}
+.vcard h3{margin:2px 4px 10px; font-size:16px; font-weight:720; color:var(--heading); letter-spacing:-.01em}
+.vcard .pair-prompt{margin:10px 4px 2px}
+.vlegend{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 10px; font-size:14px; color:var(--muted)}
+.vlegend span{display:inline-flex; align-items:center; gap:8px}
+.vlegend span::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--t2v)}
+.vlegend span.o::before{background:var(--accent)}
+.vnote{margin:0 0 24px; font-size:13.5px; color:var(--muted); max-width:92ch}
+
+/* overview bento with animated meters */
+.bento{display:grid; grid-template-columns:1.25fr 1fr; grid-template-rows:auto auto; gap:18px; margin:0 0 56px}
+.bcard{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px 26px 22px; box-shadow:var(--shadow-1); overflow:hidden}
+.bcard.big{grid-row:span 2; display:flex; flex-direction:column}
+.bcard::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.bk{display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.bk::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.bnum{margin:0 0 6px; font-size:clamp(40px,5.4vw,64px); font-weight:800; letter-spacing:-.04em; line-height:1; color:var(--heading); font-variant-numeric:tabular-nums}
+.bnum .vs{font-size:.42em; font-weight:650; color:var(--muted); letter-spacing:-.01em; margin:0 .3em}
+.bnum .lo{color:var(--t2v)}
+.bnum.mid{font-size:clamp(30px,3.6vw,42px)}
+.bcap{margin:0; font-size:14.5px; line-height:1.58; color:var(--muted)}
+.meters{margin:20px 0 18px; padding:16px 16px 6px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border)}
+.meter{margin:0 0 13px}
+.meter .row{display:flex; justify-content:space-between; gap:12px; font-size:14px; color:var(--text); margin-bottom:6px}
+.meter .row b{font-variant-numeric:tabular-nums; color:var(--heading)}
+.meter .track{height:10px; border-radius:6px; background:color-mix(in srgb,var(--border) 70%,transparent); overflow:hidden}
+.meter .fill{height:100%; border-radius:6px; transform-origin:0 50%; transform:scaleX(var(--v)); transition:transform 1.5s var(--ease) .15s; background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.meter.soft .fill{background:color-mix(in srgb,var(--accent) 45%,var(--surface-2))}
+.meter.t2v .fill{background:var(--t2v)}
+.js .bcard:not(.in) .fill{transform:scaleX(0)}
+.pips{display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:center; margin:16px 0 14px; font-size:13.5px; color:var(--text)}
+.pipbar{display:grid; grid-template-columns:repeat(8,1fr); gap:5px}
+.pip{height:14px; border-radius:4px; background:color-mix(in srgb,var(--border) 75%,transparent); position:relative; overflow:hidden}
+.pip i{position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(var(--f,0)); transition:transform .5s var(--ease); background:var(--t2v)}
+.pipbar.ours .pip i{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.pipbar.ours .pip.split i{background:linear-gradient(90deg,var(--accent) 0 30%,transparent 30%),repeating-linear-gradient(135deg,var(--accent) 0 3px,color-mix(in srgb,var(--accent) 40%,transparent) 3px 6px)}
+.pipbar.ours .pip.rng i{background:repeating-linear-gradient(135deg,var(--accent) 0 3px,color-mix(in srgb,var(--accent) 40%,transparent) 3px 6px)}
+.js .bcard:not(.in) .pip i{transform:scaleX(0)}
+.range{position:relative; height:34px; margin:16px 0 8px}
+.range .axis{position:absolute; left:0; right:0; top:15px; height:4px; border-radius:2px; background:color-mix(in srgb,var(--border) 75%,transparent)}
+.range .band{position:absolute; top:9px; height:16px; border-radius:8px; left:calc(var(--a) * 100%); width:calc((var(--b) - var(--a)) * 100%);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); transform-origin:0 50%; transition:transform 1.2s var(--ease) .2s, opacity .6s}
+.js .bcard:not(.in) .range .band{transform:scaleX(0); opacity:0}
+.range .tk{position:absolute; top:28px; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; color:var(--muted); transform:translateX(-50%)}
+.js .bcard.reveal:nth-child(2){transition-delay:.08s}
+.js .bcard.reveal:nth-child(3){transition-delay:.16s}
+
+/* method scrollytelling */
+.sy{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:40px; align-items:start; margin:0 0 48px}
+.sy-steps{display:flex; flex-direction:column; gap:22px; padding:8vh 0}
+.sy-step{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:22px 24px; box-shadow:var(--shadow-1);
+  transition:border-color .35s, box-shadow .35s, opacity .35s, transform .35s var(--ease)}
+.js .sy.live .sy-step{opacity:.5}
+.js .sy.live .sy-step.on{opacity:1; border-color:color-mix(in srgb,var(--accent) 55%,var(--border)); box-shadow:var(--shadow-2); transform:translateX(4px)}
+.sy-step .sn{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; margin:0 0 10px; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px;
+  color:var(--accent-ink); background:var(--accent-wash)}
+.sy-step h3{margin:0 0 8px; font-size:18px; font-weight:740; color:var(--heading); letter-spacing:-.012em}
+.sy-step p{margin:0; font-size:15.5px; line-height:1.62}
+.sy-stage{position:sticky; top:84px}
+.sy-card{border-radius:22px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-2); padding:14px}
+.sy-svg{display:block; width:100%; height:auto}
+.sy-svg text{font-family:Inter,sans-serif; fill:var(--muted)}
+.sy-svg .nt{font-size:15px; font-weight:750; fill:var(--heading)}
+.sy-svg .sm{font-size:11px}
+.sy-svg .node rect.bx{fill:var(--surface-2); stroke:var(--border-strong); stroke-width:1.2}
+.sy-svg .node, .sy-svg .edge{transition:opacity .45s}
+.sy-svg[data-step] .node, .sy-svg[data-step] .edge{opacity:.28}
+.sy-svg[data-step="all"] .node, .sy-svg[data-step="all"] .edge{opacity:1}
+.sy-svg[data-step="1"] .n1, .sy-svg[data-step="1"] .n2, .sy-svg[data-step="1"] .a12,
+.sy-svg[data-step="2"] .n2, .sy-svg[data-step="2"] .n3, .sy-svg[data-step="2"] .a23,
+.sy-svg[data-step="3"] .n3, .sy-svg[data-step="3"] .n1, .sy-svg[data-step="3"] .n2, .sy-svg[data-step="3"] .r31, .sy-svg[data-step="3"] .r32,
+.sy-svg[data-step="4"] .n3, .sy-svg[data-step="4"] .n4, .sy-svg[data-step="4"] .a34{opacity:1}
+.sy-svg[data-step="1"] .n1 rect.bx, .sy-svg[data-step="2"] .n3 rect.bx, .sy-svg[data-step="3"] .n3 rect.bx, .sy-svg[data-step="4"] .n4 rect.bx{stroke:var(--accent); stroke-width:2; fill:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.sy-svg .edge path{fill:none; stroke:var(--muted); stroke-width:1.6}
+.sy-svg .edge.rep path{stroke:var(--warm); stroke-dasharray:6 5}
+.sy-svg .edge.rep text{fill:var(--warm)}
+.sy-svg .edge.ok path{stroke:var(--accent)}
+.sy-svg .edge.ok text{fill:var(--accent-ink)}
+.sy-svg .simp{fill:none; stroke:var(--muted); stroke-width:1.5; stroke-dasharray:5 5}
+.sy-svg .measp{fill:none; stroke:var(--accent-2); stroke-width:2.2}
+.sy-svg .gnd{stroke:var(--border-strong); stroke-width:1.2}
+.sy-svg .sball{fill:var(--accent-2)}
+.sy-svg .frame{fill:var(--surface); stroke:var(--border-strong)}
+.sy-svg .fball{fill:var(--warm)}
+.sy-svg .dot{fill:var(--accent)}
+.sy-svg .bill rect.ln{fill:var(--accent)}
+.sy-svg .bill rect.ln.r{fill:var(--t2v)}
+.sy-svg .bill rect.ln.s{fill:var(--accent-2)}
+.sy-svg .chk{fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+.sy-svg .sball{offset-path:path("M30 40 Q66 40 92 120 Q118 66 146 120 Q168 86 190 120"); offset-rotate:0deg; offset-distance:0%}
+.sy.play .sy-svg[data-step="1"] .sball, .sy.play .sy-svg[data-step="all"] .sball{animation:sball 3.2s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes sball{0%{offset-distance:0%} 85%,100%{offset-distance:100%}}
+.sy-svg .fr{opacity:.35}
+.sy.play .sy-svg[data-step="1"] .fr{animation:fr 1.8s steps(1) infinite}
+.sy.play .sy-svg[data-step="1"] .fr.f2{animation-delay:.6s}
+.sy.play .sy-svg[data-step="1"] .fr.f3{animation-delay:1.2s}
+@keyframes fr{0%{opacity:1} 33%,100%{opacity:.35}}
+.sy-svg .dot{opacity:1}
+.sy.play .sy-svg[data-step="2"] .dot{animation:dotin 2.4s var(--ease) infinite}
+@keyframes dotin{0%{opacity:0; transform:scale(.2)} 20%,80%{opacity:1; transform:none} 100%{opacity:0}}
+.sy-svg .dot{transform-box:fill-box; transform-origin:center}
+.sy.play .sy-svg[data-step="3"] .edge.rep path{animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.sy-svg .bill rect.ln{transform-box:fill-box; transform-origin:0 50%}
+.sy.play .sy-svg[data-step="4"] .bill rect.ln{animation:grow 2.6s var(--ease) infinite}
+@keyframes grow{0%{transform:scaleX(0)} 45%,100%{transform:none}}
+
+/* compact figure layouts: two per row on wide screens */
+.figgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; margin:0 0 26px}
+.figgrid figure.sub{margin:0}
+.figgrid figure.span2{grid-column:1 / -1; width:100%; max-width:900px; justify-self:center}
+.figgrid figure.solo{grid-column:1 / -1; width:calc(50% - 11px); justify-self:center}
+.figgrid figcaption{font-size:13.8px}
+figure.mid{max-width:900px; margin-left:auto; margin-right:auto}
+
+/* teaser lifts out of the hero */
+.teaser{margin-top:-84px; position:relative; z-index:3; padding-bottom:12px}
+.teaser figure{box-shadow:var(--shadow-2)}
+
+/* figure cards */
+figure{
+  margin:0; background:var(--surface); border:1px solid var(--border);
+  border-radius:18px; padding:18px; overflow:hidden; position:relative;
+  box-shadow:var(--shadow-1); transition:box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+figure:hover{box-shadow:var(--shadow-2)}
+figure img{display:block; width:100%; height:auto; border-radius:9px; background:#FFFFFF; cursor:zoom-in}
+.zoom{
+  position:absolute; top:28px; right:28px; z-index:2; width:36px; height:36px; border-radius:10px;
+  display:grid; place-items:center; border:1px solid var(--border); background:color-mix(in srgb, var(--surface) 88%, transparent);
+  color:var(--heading); cursor:pointer; opacity:0; transform:scale(.92); transition:opacity .2s, transform .2s; backdrop-filter:blur(6px);
+}
+.zoom svg{width:17px; height:17px}
+figure:hover .zoom, .zoom:focus-visible{opacity:1; transform:none}
+figcaption{margin-top:15px; font-size:14.5px; line-height:1.62; color:var(--muted); max-width:92ch}
+figcaption b{color:var(--heading)}
+figcaption .lbl{
+  font-weight:700; color:var(--accent-ink); background:var(--accent-wash);
+  border-radius:6px; padding:2px 8px; margin-right:8px; font-size:12.5px; letter-spacing:.03em;
+}
+figure.sub{margin:0 0 26px}
+figure.narrow{max-width:720px; margin-left:auto; margin-right:auto}
+.figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:9px}
+.figscroll img{min-width:100%}
+.swipe{display:none; margin:10px 0 0; font-size:13.5px; color:var(--muted)}
+.swipe a{color:var(--accent-ink)}
+
+/* sections */
+section.band{padding:84px 0}
+section.band.alt{background:var(--bg-alt)}
+section.band + section.band{border-top:1px solid var(--border)}
+h2{
+  margin:0 0 22px; color:var(--heading); font-weight:780; letter-spacing:-.022em;
+  font-size:clamp(25px,3vw,36px); line-height:1.18; max-width:28ch;
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-ink); margin-bottom:12px;
+}
+.kicker .n{font-family:"JetBrains Mono",ui-monospace,monospace; letter-spacing:0; font-weight:500; color:var(--muted)}
+.kicker::after{content:""; width:36px; height:1px; background:currentColor; opacity:.5}
+.abstract{max-width:74ch; font-size:17.5px; margin:0}
+
+/* segmented tabs */
+.tabs{display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); margin:0 0 22px}
+.tabs button{
+  font:inherit; font-size:14.5px; font-weight:620; color:var(--muted); background:transparent; border:0;
+  padding:8px 16px; border-radius:9px; cursor:pointer; transition:color .2s, background .25s, box-shadow .25s;
+}
+.tabs button:hover{color:var(--heading)}
+.tabs button[aria-selected="true"]{color:var(--heading); background:var(--surface); box-shadow:var(--shadow-1)}
+.tabpanel[hidden]{display:none}
+.tabpanel.enter{animation:fadein .45s var(--ease)}
+@keyframes fadein{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+/* code */
+.codebox{position:relative}
+pre{
+  margin:0; background:var(--code-bg); color:var(--code-fg); border-radius:14px;
+  padding:22px 24px; overflow-x:auto; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px; line-height:1.7; box-shadow:var(--shadow-1);
+}
+.copy{
+  position:absolute; top:12px; right:12px; font:inherit; font-size:13px; font-weight:600; color:#D3E0EC;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:8px; padding:5px 11px; cursor:pointer;
+  transition:background .2s;
+}
+.copy:hover{background:rgba(255,255,255,.16)}
+.note{margin:14px 0 0; font-size:14.5px; color:var(--muted)}
+
+footer{padding:40px 0 60px; border-top:1px solid var(--border); color:var(--muted); font-size:14.5px}
+footer a{color:var(--muted)}
+.totop{
+  position:fixed; right:22px; bottom:22px; z-index:45; width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; background:var(--surface); color:var(--heading); border:1px solid var(--border);
+  box-shadow:var(--shadow-2); text-decoration:none; opacity:0; transform:translateY(10px); pointer-events:none;
+  transition:opacity .3s, transform .3s var(--ease);
+}
+.totop.show{opacity:1; transform:none; pointer-events:auto}
+.totop svg{width:18px; height:18px}
+
+/* lightbox */
+dialog.lb{
+  width:min(96vw,1680px); max-width:none; max-height:94vh; padding:0; border:0; border-radius:16px;
+  background:var(--surface); color:var(--text); box-shadow:0 30px 90px rgba(0,0,0,.45); overflow:hidden;
+}
+dialog.lb::backdrop{background:rgba(6,12,20,.72); backdrop-filter:blur(4px)}
+dialog.lb[open]{animation:lbin .3s var(--ease)}
+@keyframes lbin{from{opacity:0; transform:scale(.97)} to{opacity:1; transform:none}}
+.lb-body{max-height:94vh; overflow:auto; padding:18px}
+.lb-body img{display:block; width:100%; height:auto; background:#fff; border-radius:8px}
+.lb-cap{margin:14px 2px 2px; font-size:14.5px; color:var(--muted); line-height:1.6}
+.lb-close{
+  position:absolute; top:12px; right:12px; width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); color:var(--heading); font-size:22px; line-height:1; cursor:pointer; box-shadow:var(--shadow-1);
+}
+
+/* scroll reveal: only hidden when JS runs, so a reader without JS sees everything */
+.js .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.js .reveal.in{opacity:1; transform:none}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .pair-wrap{max-width:600px}
+  .figgrid, .vgrid{grid-template-columns:1fr}
+  .figgrid figure.solo{width:100%}
+  .bento{grid-template-columns:1fr}
+  .bcard.big{grid-row:auto}
+  .sy{grid-template-columns:1fr; gap:22px}
+  .sy-stage{position:relative; top:0; order:-1}
+  .sy-steps{padding:0}
+  .js .sy.live .sy-step{opacity:1; transform:none}
+  .hero-art{opacity:.6}
+  .topnav a{padding:6px 8px}
+}
+@media (max-width:900px){
+  .figscroll img{min-width:820px}
+  .figgrid .figscroll img{min-width:640px}
+  .swipe{display:block}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 96px}
+  .topbar .wrap{height:54px; gap:10px}
+  .topnav{overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{font-size:13.5px; padding:5px 8px}
+  .topright{flex:1; justify-content:flex-end}
+  .brand .txt{display:none}
+  section.band{padding:56px 0}
+  figure{padding:12px; border-radius:14px}
+  .pair-card{padding:8px; border-radius:16px}
+  .vcard{padding:8px; border-radius:14px}
+  .chip{font-size:11px}
+  .zoom{display:none}
+  h1{max-width:none}
+  .hero-art{display:none}
+  .bcard{padding:20px 18px 18px}
+  .lb-body{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .js .reveal{opacity:1; transform:none}
+  .js .hero .rise, .js .rise-late{opacity:1; transform:none}
+  .hero-art .ball{offset-distance:100%; opacity:.75}
+  .sy-svg .sball{offset-distance:100%}
+}
+
+/* ================= v2: video-first layout ================= */
+:root{ --th-bg:#06080B; --th-bg2:#0A0E13; --th-surface:#0F151C; --th-border:#1C2632; --th-text:#C3CFDB; --th-muted:#7F8FA2; --th-heading:#F3F7FB;
+  --wide:1320px; }
+.wrap.wide{max-width:var(--wide)}
+h2{font-size:clamp(28px,3.6vw,46px); letter-spacing:-.03em; line-height:1.1}
+section.band{padding:104px 0}
+
+/* top bar: dark glass on every section */
+.topbar{background:rgba(6,8,11,.62); border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar.scrolled{border-bottom-color:rgba(255,255,255,.09); box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.brand{color:#F3F7FB}
+.topnav a{color:#9AA9BA}
+.topnav a:hover{color:#fff; background:rgba(255,255,255,.07)}
+.topnav a.active{color:#7DD7CB; background:rgba(79,191,178,.14)}
+.theme-btn{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12); color:#E6EDF5}
+.theme-btn:hover{border-color:#4FBFB2; color:#7DD7CB}
+
+/* hero: full-bleed, dark, a slow reel of delivered videos behind the title */
+.hero.xh{min-height:min(96vh,1000px); margin-top:-61px; display:flex; align-items:center; padding:170px 0 140px; background:var(--th-bg); color:var(--th-text)}
+.hero.xh .aur{opacity:.35}
+.reel{position:absolute; inset:-14% -10% -14% 30%; z-index:0; display:flex; flex-direction:column; justify-content:center; gap:16px; transform:rotate(-7deg); pointer-events:none}
+.reel-row{display:flex; gap:16px; width:max-content}
+.reel-row.r1{animation:pan1 46s ease-in-out infinite alternate}
+.reel-row.r2{animation:pan2 52s ease-in-out infinite alternate; margin-left:-180px}
+.reel-row.r3{animation:pan1 58s ease-in-out infinite alternate; margin-left:-60px}
+@keyframes pan1{from{transform:translateX(0)} to{transform:translateX(-220px)}}
+@keyframes pan2{from{transform:translateX(-200px)} to{transform:translateX(20px)}}
+.rtile{position:relative; width:330px; aspect-ratio:832/480; border-radius:16px; overflow:hidden; background:#0b0f14; box-shadow:0 20px 50px rgba(0,0,0,.55); flex:none}
+.rtile img, .rtile video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.rtile video{opacity:0; transition:opacity .8s}
+.rtile video.on{opacity:1}
+.hero-shade{position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(6,8,11,.97) 0%, rgba(6,8,11,.92) 34%, rgba(6,8,11,.55) 58%, rgba(6,8,11,.25) 78%, rgba(6,8,11,.55) 100%),
+             linear-gradient(180deg, rgba(6,8,11,.6) 0%, transparent 22%, transparent 74%, var(--th-bg) 100%)}
+.hero.xh .wrap{position:relative; z-index:2; width:100%}
+.hero-in{max-width:690px}
+.hero.xh .eyebrow{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12); color:#A9B7C6}
+.hero.xh h1{color:#F6F9FC; font-size:clamp(40px,5.2vw,72px); letter-spacing:-.045em; line-height:1.02; max-width:16ch; font-weight:850}
+.hero.xh h1 .grad{background:linear-gradient(100deg,#5FD3C4 5%,#7FB3F0 70%,#A9C9F7 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero.xh .lede{color:#B8C5D3; font-size:clamp(18px,1.8vw,21px)}
+.hero.xh .authors, .hero.xh .authors a{color:#EEF3F8}
+.hero.xh .affils{color:#8D9CAD}
+.hero.xh .authors sup, .hero.xh .affils sup{color:#8D9CAD}
+.hero.xh .btn{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); color:#EEF3F8}
+.hero.xh .btn:hover{border-color:#4FBFB2; color:#9FE6DC}
+.hero.xh .btn-primary{background:#F3F7FB; color:#06080B; border-color:#F3F7FB}
+.hero.xh .btn-primary:hover{background:#fff; color:#06080B}
+.hero.xh .btn-soon{background:transparent; color:#7F8FA2; border-color:rgba(255,255,255,.14)}
+.cue{position:absolute; z-index:3; left:50%; bottom:30px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#7F8FA2; text-decoration:none}
+.cue i{width:1px; height:42px; background:linear-gradient(#7F8FA2,transparent); position:relative; overflow:hidden}
+.cue i::after{content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:#E6EDF5; animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{to{top:100%}}
+
+/* theater: video sections stay dark in both themes */
+.theater{position:relative; background:var(--th-bg); color:var(--th-text); padding:40px 0 120px; overflow:hidden}
+.theater::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(900px 500px at 85% 0%, rgba(58,123,200,.12), transparent 70%), radial-gradient(800px 480px at 0% 30%, rgba(20,143,134,.10), transparent 70%)}
+.theater .wrap{position:relative}
+.theater h2{color:var(--th-heading)}
+.theater .kicker{color:#5FD3C4}
+.theater .kicker .n{color:var(--th-muted)}
+.theater .lead-v{max-width:78ch; font-size:17px; color:var(--th-text); margin:0 0 10px}
+.theater .vnote{color:var(--th-muted); margin:0 0 30px; font-size:13.5px; max-width:92ch}
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+.fchip{font:inherit; font-size:14px; font-weight:620; color:#AEBBCA; background:rgba(255,255,255,.03); border:1px solid var(--th-border); border-radius:999px;
+  padding:8px 15px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background .25s, color .25s, border-color .25s, transform .25s var(--ease)}
+.fchip:hover{border-color:#3A4A5D; color:#fff}
+.fchip .ct{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px; color:#6E7E90}
+.fchip[aria-pressed="true"]{background:#F3F7FB; color:#06080B; border-color:#F3F7FB}
+.fchip[aria-pressed="true"] .ct{color:#4B5B6C}
+.wall{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.case{position:relative; margin:0; border-radius:16px; overflow:hidden; background:#0A0E13; border:1px solid var(--th-border); cursor:zoom-in; outline:none;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s}
+.case:hover, .case:focus-visible{transform:translateY(-4px); border-color:rgba(95,211,196,.55); box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(95,211,196,.25)}
+.case.gone{display:none}
+.case.enter{animation:caseIn .55s var(--ease) both}
+@keyframes caseIn{from{opacity:0; transform:translateY(14px) scale(.98)} to{opacity:1; transform:none}}
+.cv{position:relative; aspect-ratio:832/480; overflow:hidden; background:#000}
+.cv + .cv{border-top:2px solid #06080B}
+.cv img, .cv video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.cv video{opacity:0; transition:opacity .5s}
+.cv video.on{opacity:1}
+.cv .tag{position:absolute; left:8px; top:8px; z-index:2; font-size:11px; font-weight:700; letter-spacing:.02em; color:#fff; padding:2px 8px; border-radius:999px;
+  background:rgba(6,8,11,.72)}
+.cv.ours .tag{background:rgba(20,143,134,.85)}
+.case .ev{position:absolute; right:8px; top:8px; z-index:3; font-size:11px; font-weight:650; color:#DDE6EF; padding:2px 8px; border-radius:999px;
+  background:rgba(6,8,11,.66)}
+.case .cp{position:absolute; left:0; right:0; bottom:0; z-index:3; margin:0; padding:30px 12px 11px; font-size:12.5px; line-height:1.45; color:#EEF3F8;
+  background:linear-gradient(180deg,transparent,rgba(6,8,11,.92) 38%); opacity:0; transform:translateY(8px); transition:opacity .3s, transform .3s var(--ease);
+  display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden}
+.case:hover .cp, .case:focus-visible .cp{opacity:1; transform:none}
+.case .zm{position:absolute; right:8px; bottom:8px; z-index:4; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; color:#fff;
+  background:rgba(6,8,11,.55); opacity:0; transition:opacity .25s}
+.case .zm svg{width:14px; height:14px}
+.case:hover .zm{opacity:1}
+.wall-note{margin:18px 0 0; font-size:13px; color:var(--th-muted)}
+
+/* case viewer */
+dialog.cbox{width:min(96vw,1440px); max-width:none; max-height:94vh; padding:0; border:1px solid var(--th-border); border-radius:20px; background:#0A0E13; color:var(--th-text);
+  box-shadow:0 40px 120px rgba(0,0,0,.6); overflow:hidden}
+dialog.cbox::backdrop{background:rgba(3,5,8,.82); backdrop-filter:blur(8px)}
+dialog.cbox[open]{animation:lbin .35s var(--ease)}
+.cb-head{display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--th-border)}
+.cb-head .ev{font-size:12.5px; font-weight:700; color:#06080B; background:#5FD3C4; border-radius:999px; padding:3px 11px}
+.cb-head .cnt{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12.5px; color:var(--th-muted)}
+.cb-head .sp{flex:1}
+.cb-btn{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; border:1px solid var(--th-border); background:rgba(255,255,255,.04); color:#EEF3F8; cursor:pointer; font-size:20px}
+.cb-btn:hover{border-color:#4FBFB2; color:#9FE6DC}
+.cb-btn svg{width:17px; height:17px}
+.cb-body{padding:18px; overflow:auto; max-height:calc(94vh - 67px)}
+.cb-pair{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.cb-col h4{margin:0 0 8px; font-size:13px; font-weight:650; color:#AEBBCA; display:flex; align-items:center; gap:8px}
+.cb-col h4::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--t2v)}
+.cb-col.ours h4::before{background:#4FBFB2}
+.cb-col .clip{border-radius:12px}
+.cb-pair .pair-bar{grid-column:1 / -1}
+.cb-pair .pp{background:rgba(255,255,255,.05); border-color:var(--th-border); color:#EEF3F8}
+.cb-pair .tl{background:rgba(255,255,255,.08)}
+.cb-prompt{margin:14px 2px 2px; font-size:15px; line-height:1.6; color:var(--th-text); max-width:110ch}
+.cb-prompt q{color:#EEF3F8; quotes:"\201C" "\201D"}
+
+/* Figure 1 spotlight: one row per prompt, columns side by side */
+.spot{margin:0 0 40px}
+.spot-cols{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.spot-cols .col h4{margin:0 0 10px; font-size:14px; font-weight:680; color:var(--heading); display:flex; align-items:center; gap:9px}
+.spot-cols .col h4::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--t2v)}
+.spot-cols .col.ours h4::before{background:var(--accent)}
+.spot-cols .clip{border-radius:16px; box-shadow:var(--shadow-2)}
+.spot-cols .clip.ours{box-shadow:0 0 0 2px var(--accent), var(--shadow-2)}
+.spot .pair-bar{grid-column:1 / -1; margin-top:4px}
+.spot .pair-prompt{font-size:14.5px; margin-top:14px}
+.spot-tabs{margin-bottom:22px}
+
+@media (max-width:1200px){ .wall{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:900px){
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .reel{inset:auto -40% -8% -20%; height:58%; transform:rotate(-7deg); opacity:.5}
+  .hero-shade{background:linear-gradient(180deg, rgba(6,8,11,.94) 0%, rgba(6,8,11,.86) 55%, rgba(6,8,11,.5) 80%, var(--th-bg) 100%)}
+  .cb-pair, .spot-cols{grid-template-columns:1fr}
+  .case .cp{display:none}
+  .aur{display:none}
+}
+@media (max-width:640px){
+  .hero.xh{padding:120px 0 110px; min-height:auto; margin-top:-55px}
+  .hero.xh h1{font-size:clamp(34px,9vw,44px)}
+  .rtile{width:220px; border-radius:12px}
+  section.band{padding:64px 0}
+  .theater{padding:20px 0 70px}
+  .fchip{font-size:13px; padding:6px 12px}
+  .cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel-row{animation:none !important}
+  .case:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap wide">
+    <a class="brand" href="#top" aria-label="PhysVideo, back to top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 Q6 2 10 20 Q13 9 16 20 Q18 14 20 20" fill="none" stroke="#5FD3C4" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="18" r="2.6" fill="#7FB3F0"/></svg>
+      <span class="txt">PhysVideo</span>
+    </a>
+    <div class="topright">
+      <nav class="topnav" aria-label="Sections">
+        <a href="#videos">Videos</a>
+        <a href="#figure1">Figure&nbsp;1</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#cite">Cite</a>
+        <a href="https://lixin.ai/">Author</a>
+      </nav>
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main id="main">
+
+<section class="hero xh" id="top">
+  <div class="reel" id="reel" aria-hidden="true">
+    <div class="reel-row r1"><div class="rtile" data-v="c01_ours"><img src="static/videos/c01_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c04_ours"><img src="static/videos/c04_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c07_ours"><img src="static/videos/c07_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c10_ours"><img src="static/videos/c10_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div></div>
+    <div class="reel-row r2"><div class="rtile" data-v="c13_ours"><img src="static/videos/c13_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c16_ours"><img src="static/videos/c16_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c19_ours"><img src="static/videos/c19_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile" data-v="c22_ours"><img src="static/videos/c22_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div></div>
+    <div class="reel-row r3"><div class="rtile"><img src="static/videos/c25_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile"><img src="static/videos/c28_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile"><img src="static/videos/c31_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div><div class="rtile"><img src="static/videos/c34_ours_s.jpg" decoding="async" width="480" height="277" alt=""></div></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap wide">
+   <div class="hero-in">
+    <p class="eyebrow rise"><span class="dot" aria-hidden="true"></span>PhysSpec &middot; 600 rigid-body tasks &middot; 2026</p>
+    <h1 class="rise"><span class="grad">Simulate, Render, Measure:</span> A Video Generation Agent That Measures Its Own Physics</h1>
+    <p class="lede rise">Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt.</p>
+    <p class="authors rise">
+      <span><a href="https://lixin.ai/">Xin Li</a><sup>1</sup></span><span>Yuchen Xie<sup>1</sup></span><span>Hao Jiang<sup>1</sup></span><span>Wei Chow<sup>2</sup></span><span>Jia-Wang Bian<sup>1</sup></span><span>Chau Yuen<sup>1</sup></span>
+    </p>
+    <p class="affils rise"><sup>1</sup>Nanyang Technological University&emsp;<sup>2</sup>National University of Singapore</p>
+    <div class="cta rise">
+      <a class="btn btn-primary" href="#videos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Videos</a>
+      <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>arXiv <span class="soon">&mdash; coming soon</span></span>
+      <a class="btn" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v2c-3 0-4-2-4-5zM13 7h4v4h-3c0 2 1 3 3 3v2c-3 0-4-2-4-5z"/></svg>BibTeX</a>
+    </div>
+   </div>
+  </div>
+  <a class="cue" href="#videos" aria-label="Scroll to the videos"><span>Scroll</span><i></i></a>
+</section>
+
+<section class="theater" id="videos" data-ch="Videos" aria-labelledby="h-videos">
+  <div class="wrap wide">
+    <div class="reveal">
+      <span class="kicker"><span class="n">01</span>Videos</span>
+      <h2 id="h-videos">Prompts written for display</h2>
+      <p class="lead-v">Forty prompts written for display, outside the benchmark, on which our delivered video passes our measurer, the consistency gate and the verified check. Top: text-to-video, the judge&#x27;s pick of 8; bottom: ours.</p>
+      <p class="vnote">Text-to-video (T2V) candidates come from Wan2.2-T2V-A14B; controlled candidates are rendered from the planner&rsquo;s programs through the simulation. We render a depth video of the simulated scene with Blender and condition Wan2.2-Fun-A14B-Control on it together with the agent&rsquo;s prompt.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter by event">
+      <button class="fchip" type="button" data-ev="all" aria-pressed="true">All <span class="ct">40</span></button>
+      <button class="fchip" type="button" data-ev="pendulum" aria-pressed="false">Pendulum <span class="ct">12</span></button>
+      <button class="fchip" type="button" data-ev="collision" aria-pressed="false">Collision <span class="ct">7</span></button>
+      <button class="fchip" type="button" data-ev="collision-then-projectile" aria-pressed="false">Collision, then projectile <span class="ct">4</span></button>
+      <button class="fchip" type="button" data-ev="projectile" aria-pressed="false">Projectile <span class="ct">6</span></button>
+      <button class="fchip" type="button" data-ev="free-fall" aria-pressed="false">Free fall <span class="ct">5</span></button>
+      <button class="fchip" type="button" data-ev="bounce" aria-pressed="false">Bounce <span class="ct">6</span></button>
+    </div>
+    <div class="wall" id="wall">
+      <div class="case" role="button" tabindex="0" data-i="0" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c01_t2v"><img src="static/videos/c01_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c01_ours"><img src="static/videos/c01_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On an outdoor basketball court on a sunny day on Earth, a bright orange basketball on a light rigid rod (bob diameter 0.39 m) is pulled 16° to the side and let go. Each full swing should take 1.83 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="1" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c02_t2v"><img src="static/videos/c02_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c02_ours"><img src="static/videos/c02_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a large yellow tennis-textured ball (0.37 m in diameter) swinging on a rigid rod beneath a support on an outdoor tennis court in bright daylight on Earth. It starts at rest 21° from vertical; one complete back-and-forth swing should last 2.47 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="2" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c03_t2v"><img src="static/videos/c03_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c03_ours"><img src="static/videos/c03_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Make a pendulum on the stone paving of a sunny park where gravity is 9.40 m/s²: a red rubber ball with a diameter of 0.41 m on a rigid rod, released at 14° from vertical, period 1.93 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="3" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c04_t2v"><img src="static/videos/c04_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c04_ours"><img src="static/videos/c04_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">In a bright gymnasium with a wooden floor on Earth, a white volleyball on a light rigid rod (bob diameter 0.37 m) is pulled 21° to the side and let go. Each full swing should take 2.38 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="4" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c05_t2v"><img src="static/videos/c05_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c05_ours"><img src="static/videos/c05_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Make a pendulum in a woodworking workshop with the lights on on Earth: a blue-and-white beach ball with a diameter of 0.36 m on a rigid rod, released at 24° from vertical, period 1.82 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="5" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c06_t2v"><img src="static/videos/c06_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c06_ours"><img src="static/videos/c06_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On an outdoor basketball court on a sunny day on Earth, a large yellow tennis-textured ball on a light rigid rod (bob diameter 0.36 m) is pulled 11° to the side and let go. Each full swing should take 2.35 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="6" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c07_t2v"><img src="static/videos/c07_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c07_ours"><img src="static/videos/c07_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Make a pendulum on an outdoor tennis court in bright daylight where gravity is 6.99 m/s²: a red rubber ball with a diameter of 0.37 m on a rigid rod, released at 21° from vertical, period 2.09 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="7" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c08_t2v"><img src="static/videos/c08_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c08_ours"><img src="static/videos/c08_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a white volleyball (0.47 m in diameter) swinging on a rigid rod beneath a support on the stone paving of a sunny park on Earth. It starts at rest 20° from vertical; one complete back-and-forth swing should last 2.41 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="8" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c09_t2v"><img src="static/videos/c09_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c09_ours"><img src="static/videos/c09_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A pendulum with a blue-and-white beach ball bob (0.40 m across) on a thin rigid rod hangs from a fixed support in a bright gymnasium with a wooden floor where gravity is 9.13 m/s². It is released from rest at 18° from vertical and should swing with a period of 1.96 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="9" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c10_t2v"><img src="static/videos/c10_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c10_ours"><img src="static/videos/c10_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Make a pendulum in a woodworking workshop with the lights on on Earth: a bright orange basketball with a diameter of 0.48 m on a rigid rod, released at 10° from vertical, period 2.37 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="10" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c11_t2v"><img src="static/videos/c11_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c11_ours"><img src="static/videos/c11_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On an outdoor basketball court on a sunny day on Earth, a red rubber ball on a light rigid rod (bob diameter 0.41 m) is pulled 17° to the side and let go. Each full swing should take 1.87 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="11" data-ev="pendulum" aria-label="Pendulum: compare the two videos at full size"><span class="ev">Pendulum</span><div class="cv" data-v="c12_t2v"><img src="static/videos/c12_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c12_ours"><img src="static/videos/c12_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a white volleyball (0.40 m in diameter) swinging on a rigid rod beneath a support on an outdoor tennis court in bright daylight on Earth. It starts at rest 19° from vertical; one complete back-and-forth swing should last 2.35 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="12" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c13_t2v"><img src="static/videos/c13_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c13_ours"><img src="static/videos/c13_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Collision on a smooth floor on an outdoor basketball court on a sunny day: incoming bright orange basketball (0.45 m across) at 1.04 m/s, struck bright orange basketball (0.47 m across) at rest. Struck ball&#x27;s speed after impact divided by the incoming speed = 0.801. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="13" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c14_t2v"><img src="static/videos/c14_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c14_ours"><img src="static/videos/c14_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On an outdoor tennis court in bright daylight, a large yellow tennis-textured ball with a diameter of 0.35 m slides toward another large yellow tennis-textured ball, 0.50 m across, that sits still on a smooth floor. The incoming ball moves at 2.06 m/s; right after impact the struck ball should travel at 0.507 of that speed. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="14" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c15_t2v"><img src="static/videos/c15_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c15_ours"><img src="static/videos/c15_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a red rubber ball (0.43 m in diameter) sliding at 2.18 m/s across a polished floor on the stone paving of a sunny park until it knocks a stationary red rubber ball (0.46 m in diameter) straight ahead. The struck ball should leave at 0.699 times the incoming speed. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="15" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c16_t2v"><img src="static/videos/c16_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c16_ours"><img src="static/videos/c16_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Collision on a smooth floor in a bright gymnasium with a wooden floor: incoming white volleyball (0.35 m across) at 1.74 m/s, struck white volleyball (0.50 m across) at rest. Struck ball&#x27;s speed after impact divided by the incoming speed = 0.419. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="16" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c17_t2v"><img src="static/videos/c17_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c17_ours"><img src="static/videos/c17_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Collision on a smooth floor in a woodworking workshop with the lights on: incoming blue-and-white beach ball (0.36 m across) at 2.19 m/s, struck blue-and-white beach ball (0.38 m across) at rest. Struck ball&#x27;s speed after impact divided by the incoming speed = 0.718. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="17" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c18_t2v"><img src="static/videos/c18_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c18_ours"><img src="static/videos/c18_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Collision on a smooth floor on an outdoor tennis court in bright daylight: incoming red rubber ball (0.40 m across) at 1.81 m/s, struck red rubber ball (0.42 m across) at rest. Struck ball&#x27;s speed after impact divided by the incoming speed = 0.847. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="18" data-ev="collision" aria-label="Collision: compare the two videos at full size"><span class="ev">Collision</span><div class="cv" data-v="c19_t2v"><img src="static/videos/c19_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c19_ours"><img src="static/videos/c19_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Collision on a smooth floor on the stone paving of a sunny park: incoming white volleyball (0.35 m across) at 2.84 m/s, struck white volleyball (0.50 m across) at rest. Struck ball&#x27;s speed after impact divided by the incoming speed = 0.495. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="19" data-ev="collision-then-projectile" aria-label="Collision, then projectile: compare the two videos at full size"><span class="ev">Collision, then projectile</span><div class="cv" data-v="c20_t2v"><img src="static/videos/c20_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c20_ours"><img src="static/videos/c20_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Table collision on an outdoor basketball court on a sunny day: table height 0.94 m, incoming bright orange basketball (0.40 m across) at 0.831 m/s, struck bright orange basketball (0.41 m across) at rest; struck ball&#x27;s speed divided by the incoming speed = 0.925; the struck ball then slides off the edge and falls. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="20" data-ev="collision-then-projectile" aria-label="Collision, then projectile: compare the two videos at full size"><span class="ev">Collision, then projectile</span><div class="cv" data-v="c21_t2v"><img src="static/videos/c21_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c21_ours"><img src="static/videos/c21_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On a long smooth table 0.83 m high on an outdoor tennis court in bright daylight, a red rubber ball 0.38 m across slides at 0.843 m/s into a resting red rubber ball 0.40 m across. The struck ball should move off at 0.762 times the incoming speed, slide off the end of the table and fall to the floor. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="21" data-ev="collision-then-projectile" aria-label="Collision, then projectile: compare the two videos at full size"><span class="ev">Collision, then projectile</span><div class="cv" data-v="c22_t2v"><img src="static/videos/c22_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c22_ours"><img src="static/videos/c22_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a white volleyball (0.35 m across) sliding at 1.04 m/s along a smooth 0.91 m tall table on the stone paving of a sunny park until it knocks a stationary white volleyball (0.50 m across), which leaves at 0.452 times the incoming speed, slides off the end and falls to the floor. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="22" data-ev="collision-then-projectile" aria-label="Collision, then projectile: compare the two videos at full size"><span class="ev">Collision, then projectile</span><div class="cv" data-v="c23_t2v"><img src="static/videos/c23_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c23_ours"><img src="static/videos/c23_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Table collision in a bright gymnasium with a wooden floor: table height 0.91 m, incoming blue-and-white beach ball (0.41 m across) at 1.13 m/s, struck blue-and-white beach ball (0.45 m across) at rest; struck ball&#x27;s speed divided by the incoming speed = 0.831; the struck ball then slides off the edge and falls. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="23" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c24_t2v"><img src="static/videos/c24_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c24_ours"><img src="static/videos/c24_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Throw a large yellow tennis-textured ball with a diameter of 0.39 m from the ground on an outdoor tennis court in bright daylight on Earth: flight time 1.83 s, and peak height divided by range = 0.631. It lands in sand and does not bounce. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="24" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c25_t2v"><img src="static/videos/c25_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c25_ours"><img src="static/videos/c25_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A red rubber ball (0.43 m across) is launched from the ground on the stone paving of a sunny park where gravity is 6.06 m/s². The highest point of its flight should be 0.243 times its horizontal range, and it should be in the air for 1.90 s before landing in sand. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="25" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c26_t2v"><img src="static/videos/c26_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c26_ours"><img src="static/videos/c26_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a white volleyball (0.44 m in diameter) flying in an arc in a bright gymnasium with a wooden floor where gravity is 9.00 m/s². It leaves the ground and comes down in sand after 1.62 s; the ratio of its maximum height to its range should be 0.556. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="26" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c27_t2v"><img src="static/videos/c27_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c27_ours"><img src="static/videos/c27_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A blue-and-white beach ball (0.47 m across) is launched from the ground in a woodworking workshop with the lights on where gravity is 4.62 m/s². The highest point of its flight should be 0.204 times its horizontal range, and it should be in the air for 1.93 s before landing in sand. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="27" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c28_t2v"><img src="static/videos/c28_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c28_ours"><img src="static/videos/c28_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Throw a red rubber ball with a diameter of 0.45 m from the ground on an outdoor tennis court in bright daylight where gravity is 3.39 m/s²: flight time 1.46 s, and peak height divided by range = 0.230. It lands in sand and does not bounce. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="28" data-ev="projectile" aria-label="Projectile: compare the two videos at full size"><span class="ev">Projectile</span><div class="cv" data-v="c29_t2v"><img src="static/videos/c29_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c29_ours"><img src="static/videos/c29_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a white volleyball (0.41 m in diameter) flying in an arc on the stone paving of a sunny park where gravity is 4.96 m/s². It leaves the ground and comes down in sand after 1.92 s; the ratio of its maximum height to its range should be 0.593. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="29" data-ev="free-fall" aria-label="Free fall: compare the two videos at full size"><span class="ev">Free fall</span><div class="cv" data-v="c30_t2v"><img src="static/videos/c30_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c30_ours"><img src="static/videos/c30_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A large yellow tennis-textured ball is released from rest 6.53 m above the floor on an outdoor tennis court in bright daylight. It should fall with a constant acceleration of 12.0 m/s². The ball is 0.47 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="30" data-ev="free-fall" aria-label="Free fall: compare the two videos at full size"><span class="ev">Free fall</span><div class="cv" data-v="c31_t2v"><img src="static/videos/c31_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c31_ours"><img src="static/videos/c31_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a red rubber ball with a diameter of 0.43 m falling from rest from 4.76 m up on the stone paving of a sunny park. Its acceleration during the fall should be 4.99 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="31" data-ev="free-fall" aria-label="Free fall: compare the two videos at full size"><span class="ev">Free fall</span><div class="cv" data-v="c32_t2v"><img src="static/videos/c32_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c32_ours"><img src="static/videos/c32_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Drop a blue-and-white beach ball (0.39 m in diameter) from a height of 5.98 m in a woodworking workshop with the lights on; while falling it should accelerate at 5.77 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="32" data-ev="free-fall" aria-label="Free fall: compare the two videos at full size"><span class="ev">Free fall</span><div class="cv" data-v="c33_t2v"><img src="static/videos/c33_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c33_ours"><img src="static/videos/c33_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Drop a red rubber ball (0.48 m in diameter) from a height of 4.14 m on an outdoor tennis court in bright daylight; while falling it should accelerate at 6.29 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="33" data-ev="free-fall" aria-label="Free fall: compare the two videos at full size"><span class="ev">Free fall</span><div class="cv" data-v="c34_t2v"><img src="static/videos/c34_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c34_ours"><img src="static/videos/c34_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A white volleyball is released from rest 5.59 m above the floor on the stone paving of a sunny park. It should fall with a constant acceleration of 10.3 m/s². The ball is 0.39 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="34" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c35_t2v"><img src="static/videos/c35_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c35_ours"><img src="static/videos/c35_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">On an outdoor basketball court on a sunny day on Earth, release a bright orange basketball (0.48 m across) from rest 2.60 m above the court surface. The time from the first to the second impact should be 1.07 s, and every bounce should rise to 0.543 of the height of the one before. Show at least three rebounds. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="35" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c36_t2v"><img src="static/videos/c36_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c36_ours"><img src="static/videos/c36_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Show a large yellow tennis-textured ball (0.49 m in diameter) bouncing on the hard court surface on an outdoor tennis court in bright daylight on Earth after being dropped from 2.91 m. Each bounce peaks at 0.770 of the previous peak, and the first two impacts are 1.35 s apart. Show at least three rebounds. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="36" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c37_t2v"><img src="static/videos/c37_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c37_ours"><img src="static/videos/c37_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A white volleyball is dropped from 2.21 m onto the wooden gym floor in a bright gymnasium with a wooden floor on Earth. Each rebound should reach about 0.779 of the previous height, and the ball should take about 1.19 s between its first and second bounce. Show at least three rebounds. The ball is 0.49 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="37" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c38_t2v"><img src="static/videos/c38_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c38_ours"><img src="static/videos/c38_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Drop a blue-and-white beach ball with a diameter of 0.44 m from a height of 3.97 m in a woodworking workshop with the lights on on Earth. Rebound height ratio: 0.540. Interval between the first and second bounce: 1.32 s. At least three rebounds must be visible. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="38" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c39_t2v"><img src="static/videos/c39_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c39_ours"><img src="static/videos/c39_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">Drop a blue-and-white beach ball with a diameter of 0.47 m from a height of 3.63 m in a bright gymnasium with a wooden floor on Earth. Rebound height ratio: 0.542. Interval between the first and second bounce: 1.27 s. At least three rebounds must be visible. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+      <div class="case" role="button" tabindex="0" data-i="39" data-ev="bounce" aria-label="Bounce: compare the two videos at full size"><span class="ev">Bounce</span><div class="cv" data-v="c40_t2v"><img src="static/videos/c40_t2v_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">T2V</span></div><div class="cv ours" data-v="c40_ours"><img src="static/videos/c40_ours_s.jpg" loading="lazy" decoding="async" width="480" height="277" alt=""><span class="tag">Ours</span></div><p class="cp">A bright orange basketball is dropped from 3.81 m onto the workshop floor in a woodworking workshop with the lights on on Earth. Each rebound should reach about 0.732 of the previous height, and the ball should take about 1.51 s between its first and second bounce. Show at least three rebounds. The ball is 0.38 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</p><span class="zm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+    </div>
+    <p class="wall-note">Hover a video to read its prompt; click to compare the two at full size.</p>
+  </div>
+</section>
+
+<section class="band" id="figure1" data-ch="Figure 1" aria-labelledby="h-fig1">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="n">02</span>Figure 1</span>
+      <h2 id="h-fig1">Two prompts written for display</h2>
+    </div>
+    <div class="tabs spot-tabs reveal" role="tablist" aria-label="Figure 1 prompts">
+      <button role="tab" id="st-a" aria-controls="sp-a" aria-selected="true">Pendulum</button>
+      <button role="tab" id="st-b" aria-controls="sp-b" aria-selected="false" tabindex="-1">Collision, then projectile</button>
+    </div>
+    <div class="tabpanel spot" id="sp-a" role="tabpanel" aria-labelledby="st-a">
+      <div class="pair spot-cols" data-pair>
+        <div class="col"><h4>Text-to-video: the clip the judge picks of 8</h4><div class="clip"><video muted playsinline controls preload="none" poster="static/videos/c05_t2v.jpg" width="832" height="480" aria-label="Text-to-video clip: Pendulum"><source src="static/videos/c05_t2v.mp4" type="video/mp4"></video></div></div>
+        <div class="col ours"><h4>Ours</h4><div class="clip ours"><video muted playsinline controls preload="none" poster="static/videos/c05_ours.jpg" width="832" height="480" aria-label="Our clip: Pendulum"><source src="static/videos/c05_ours.mp4" type="video/mp4"></video></div></div>
+        <div class="pair-bar"><button class="pp" type="button" aria-pressed="true" aria-label="Pause both clips"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="tl" aria-hidden="true"><i></i></div></div>
+      </div>
+      <p class="pair-prompt">Prompt: <q>Make a pendulum in a woodworking workshop with the lights on on Earth: a blue-and-white beach ball with a diameter of 0.36 m on a rigid rod, released at 24° from vertical, period 1.82 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</q></p>
+    </div>
+    <div class="tabpanel spot" id="sp-b" role="tabpanel" aria-labelledby="st-b" hidden>
+      <div class="pair spot-cols" data-pair>
+        <div class="col"><h4>Text-to-video: the clip the judge picks of 8</h4><div class="clip"><video muted playsinline controls preload="none" poster="static/videos/c20_t2v.jpg" width="832" height="480" aria-label="Text-to-video clip: Collision, then projectile"><source src="static/videos/c20_t2v.mp4" type="video/mp4"></video></div></div>
+        <div class="col ours"><h4>Ours</h4><div class="clip ours"><video muted playsinline controls preload="none" poster="static/videos/c20_ours.jpg" width="832" height="480" aria-label="Our clip: Collision, then projectile"><source src="static/videos/c20_ours.mp4" type="video/mp4"></video></div></div>
+        <div class="pair-bar"><button class="pp" type="button" aria-pressed="true" aria-label="Pause both clips"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="tl" aria-hidden="true"><i></i></div></div>
+      </div>
+      <p class="pair-prompt">Prompt: <q>Table collision on an outdoor basketball court on a sunny day: table height 0.94 m, incoming bright orange basketball (0.40 m across) at 0.831 m/s, struck bright orange basketball (0.41 m across) at rest; struck ball&#x27;s speed divided by the incoming speed = 0.925; the struck ball then slides off the edge and falls. Frame the shot so that the ball is large in the picture and the whole motion stays in view.</q></p>
+    </div>
+    <figure class="sub mid reveal">
+      <div class="figscroll">
+      <img src="static/teaser.png" loading="lazy" alt="Two prompts, each with a text-to-video row above and a PhysVideo row below, showing three time-stamped frames per row: a beach ball on a rod swinging as a pendulum, and a basketball striking a second ball on a table.">
+      </div>
+      <figcaption><span class="lbl">Figure 1</span>Two prompts written for display, outside PhysSpec; both rows share the time stamps. Top: the text-to-video clip the judge picks of 8 — the ball stands on a pole, and a single ball drifts by with no collision. Bottom: PhysVideo, with the ball swinging on its rod and a struck ball that leaves at 0.919 of the incoming speed (prompt: 0.925). Frames are cropped.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/teaser.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub mid reveal">
+      <div class="figscroll"><img src="static/prompts4.png" loading="lazy" alt="Four prompts: pendulum, collision, collision then projectile, and bounce. Each cell shows four frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured value and the prompt's value printed below."></div>
+      <figcaption><b>Four prompts written for display,</b> outside PhysSpec. Four frames per cell, in reading order; each row is cropped to its own clip. Top: text-to-video, the judge’s pick of 8; bottom: ours, with what we measure in it below (the prompt’s value in brackets).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/prompts4.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="abstract" data-ch="Abstract" aria-labelledby="h-abstract">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bcard big reveal">
+        <p class="bk">On a sealed split of 300 tasks</p>
+        <p class="bnum"><b data-count>86.3%</b><span class="vs">vs</span><span class="lo" data-count>1.6%</span></p>
+        <div class="meters" role="img" aria-label="Pass rates on a sealed split of 300 tasks: PhysVideo 86.3%, PhysVideo under a verified check 55.7%, text-to-video generation 1.6% when a vision-language model picks the best of eight samples.">
+          <div class="meter"><div class="row"><span>PhysVideo</span><b>86.3%</b></div><div class="track"><div class="fill" style="--v:.863"></div></div></div>
+          <div class="meter soft"><div class="row"><span>PhysVideo, under a verified check</span><b>55.7%</b></div><div class="track"><div class="fill" style="--v:.557"></div></div></div>
+          <div class="meter t2v"><div class="row"><span>Text-to-video, best of eight picked by a vision-language model</span><b>1.6%</b></div><div class="track"><div class="fill" style="--v:.016"></div></div></div>
+        </div>
+        <p class="bcap">On a sealed split of 300 tasks, PhysVideo passes 86.3% (55.7% under a verified check), while text-to-video generation reaches 1.6% when a vision-language model picks the best of eight samples.</p>
+      </div>
+      <div class="bcard reveal">
+        <p class="bk">Generator calls</p>
+        <p class="bnum mid"><b data-count>1.3</b>&ndash;<b data-count>2.7</b><span class="vs">instead of</span>8</p>
+        <div class="pips" role="img" aria-label="PhysVideo uses 1.3 to 2.7 generator calls; picking the best of eight samples uses eight.">
+          <span>Best of eight</span><div class="pipbar"><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span><span class="pip"><i style="--f:1"></i></span></div>
+          <span>PhysVideo</span><div class="pipbar ours"><span class="pip"><i style="--f:1"></i></span><span class="pip split"><i style="--f:1"></i></span><span class="pip rng"><i style="--f:.7"></i></span><span class="pip"><i></i></span><span class="pip"><i></i></span><span class="pip"><i></i></span><span class="pip"><i></i></span><span class="pip"><i></i></span></div>
+        </div>
+        <p class="bcap">It uses 1.3 to 2.7 generator calls instead of eight.</p>
+      </div>
+      <div class="bcard reveal">
+        <p class="bk">With each of five planners</p>
+        <p class="bnum mid">+<b data-count>11.6</b> to +<b data-count>17.9</b> <span class="vs">points</span></p>
+        <div class="range" role="img" aria-label="A gain of 11.6 to 17.9 points, on an axis from 0 to 20 points." style="--a:.58; --b:.895">
+          <div class="axis"></div><div class="band"></div>
+          <span class="tk" style="left:0%">0</span><span class="tk" style="left:50%">10</span><span class="tk" style="left:100%">20</span>
+        </div>
+        <p class="bcap">With each of five planners, PhysVideo passes 11.6 to 17.9 points more single-event tasks under an independent measurer than an agent that checks only the simulation.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker"><span class="n">03</span>Abstract</span>
+      <h2 id="h-abstract">Every delivered video comes with a physics bill.</h2>
+      <p class="abstract">Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. Recent agents simulate the motion first and have a generator render it, but none checks the delivered video against its simulation, and the generator can drift from it. We introduce PhysVideo, an agent that also measures acceleration, period and rebound ratio in each generated video and reconciles them with its own simulation. Where the two disagree, it repairs a wrong program by simulating again, at no generator cost, and a drifted render with one more generator call. Every delivered video comes with a physics bill that lists the requested, simulated and measured values. To test it, we build PhysSpec, 600 rigid-body tasks with simulated reference outcomes. On a sealed split of 300 tasks, PhysVideo passes 86.3% (55.7% under a verified check), while text-to-video generation reaches 1.6% when a vision-language model picks the best of eight samples. The verified check requires a correct program and a video whose tracked motion follows the simulation recorded in its bill. With each of five planners, PhysVideo passes 11.6 to 17.9 points more single-event tasks under an independent measurer than an agent that checks only the simulation. It uses 1.3 to 2.7 generator calls instead of eight. Verifiable outcomes also pick better renders than learned judges and train a better open planner than a judge&#x27;s filter.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="method" data-ch="Method" aria-labelledby="h-method">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="n">04</span>Method</span>
+      <h2 id="h-method">Simulate, render, measure</h2>
+    </div>
+    <div class="sy" id="sy">
+      <div class="sy-steps">
+        <article class="sy-step" data-step="1"><span class="sn">1</span><h3>Simulate, then render</h3><p>Recent agents simulate the motion first and have a generator render it, but none checks the delivered video against its simulation, and the generator can drift from it.</p></article>
+        <article class="sy-step" data-step="2"><span class="sn">2</span><h3>Measure</h3><p>We introduce PhysVideo, an agent that also measures acceleration, period and rebound ratio in each generated video and reconciles them with its own simulation.</p></article>
+        <article class="sy-step" data-step="3"><span class="sn">3</span><h3>Repair</h3><p>Where the two disagree, it repairs a wrong program by simulating again, at no generator cost, and a drifted render with one more generator call.</p></article>
+        <article class="sy-step" data-step="4"><span class="sn">4</span><h3>Deliver with a physics bill</h3><p>Every delivered video comes with a physics bill that lists the requested, simulated and measured values.</p></article>
+      </div>
+      <div class="sy-stage">
+        <div class="sy-card">
+          <svg class="sy-svg" id="sy-svg" data-step="all" viewBox="0 0 560 470" role="img" aria-label="The loop: simulate, render, measure; a pass delivers the video with its physics bill, a disagreement goes back to simulating again or rendering again.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+            </defs>
+            <g class="node n1" transform="translate(16,16)">
+              <rect class="bx" width="230" height="170" rx="16"/>
+              <text class="nt" x="16" y="28">Simulate</text>
+              <line class="gnd" x1="22" y1="146" x2="208" y2="146"/>
+              <g transform="translate(0,26)"><path class="simp" d="M30 40 Q66 40 92 120 Q118 66 146 120 Q168 86 190 120"/><circle class="sball" r="7"/></g>
+            </g>
+            <g class="node n2" transform="translate(314,16)">
+              <rect class="bx" width="230" height="170" rx="16"/>
+              <text class="nt" x="16" y="28">Render</text>
+              <g transform="translate(20,50)">
+                <g class="fr f1"><rect class="frame" width="58" height="80" rx="6"/><circle class="fball" cx="18" cy="22" r="7"/></g>
+                <g class="fr f2" transform="translate(66,0)"><rect class="frame" width="58" height="80" rx="6"/><circle class="fball" cx="30" cy="60" r="7"/></g>
+                <g class="fr f3" transform="translate(132,0)"><rect class="frame" width="58" height="80" rx="6"/><circle class="fball" cx="42" cy="36" r="7"/></g>
+              </g>
+              <text class="sm" x="16" y="156">video generator</text>
+            </g>
+            <g class="node n3" transform="translate(314,284)">
+              <rect class="bx" width="230" height="170" rx="16"/>
+              <text class="nt" x="16" y="28">Measure</text>
+              <line class="gnd" x1="22" y1="146" x2="208" y2="146"/>
+              <g transform="translate(0,26)">
+                <path class="simp" d="M30 40 Q66 40 92 120 Q118 66 146 120 Q168 86 190 120"/>
+                <circle class="dot" cx="30" cy="40" r="4"/><circle class="dot" cx="58" cy="52" r="4" style="animation-delay:.15s"/><circle class="dot" cx="80" cy="88" r="4" style="animation-delay:.3s"/><circle class="dot" cx="92" cy="120" r="4" style="animation-delay:.45s"/><circle class="dot" cx="119" cy="94" r="4" style="animation-delay:.6s"/><circle class="dot" cx="146" cy="120" r="4" style="animation-delay:.75s"/><circle class="dot" cx="168" cy="104" r="4" style="animation-delay:.9s"/><circle class="dot" cx="190" cy="120" r="4" style="animation-delay:1.05s"/>
+              </g>
+              <text class="sm" x="120" y="28">video vs simulation</text>
+            </g>
+            <g class="node n4" transform="translate(16,284)">
+              <rect class="bx" width="230" height="170" rx="16"/>
+              <text class="nt" x="16" y="28">Deliver</text>
+              <g class="bill" transform="translate(18,48)">
+                <text class="sm" x="0" y="12">requested</text><rect class="ln r" x="78" y="4" width="112" height="9" rx="4"/>
+                <text class="sm" x="0" y="42">simulated</text><rect class="ln s" x="78" y="34" width="110" height="9" rx="4" style="animation-delay:.2s"/>
+                <text class="sm" x="0" y="72">measured</text><rect class="ln" x="78" y="64" width="111" height="9" rx="4" style="animation-delay:.4s"/>
+                <path class="chk" d="M150 92 l9 9 l18 -20"/>
+              </g>
+              <text class="sm" x="16" y="156">video + physics bill</text>
+            </g>
+            <g class="edge a12"><path d="M246 101 H312" marker-end="url(#ah)"/></g>
+            <g class="edge a23"><path d="M429 186 V282" marker-end="url(#ah)"/></g>
+            <g class="edge ok a34"><path d="M314 400 H248" marker-end="url(#ah)"/><text class="sm" x="262" y="392">pass</text></g>
+            <g class="edge rep r31"><path d="M330 300 C 300 262, 250 236, 200 190" marker-end="url(#ah)"/><text class="sm" x="196" y="228">simulate again</text></g>
+            <g class="edge rep r32"><path d="M520 284 C 548 250, 548 220, 520 188" marker-end="url(#ah)"/><text class="sm" x="430" y="240" text-anchor="end">one more call</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <figure class="sub mid reveal">
+      <div class="figscroll"><img src="static/method.png" loading="lazy" alt="Loop diagram. A, simulate then render: a task with a target period, a simulated pendulum curve that can be re-simulated for free, and a frozen renderer that turns the simulation depth into a video for one generator call. B, reconcile within budget: the measurer compares the period in the video with the simulation; a pass delivers the video with its physics bill, a failure goes to repair, which picks a new seed for a video fault or edits the program for a simulation fault. An LLM agent drives the loop."></div>
+      <figcaption>Simulation gives the right answer, and the agent checks the video against it. In the example, a prompt written for display, the agent with the Qwen3.5-397B planner passes at the first render; a failed check goes to repair (step 4).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub narrow reveal">
+      <div class="figscroll"><img src="static/measurer.png" loading="lazy" alt="(a) The measurer on one video: it detects the named ball, segments it and uses its known diameter as a ruler, checks that the camera does not move, and tracks and fits the bounces. (b) The physics bill of a delivered video: frames with the tracked ball, and a table of requested, simulated and measured rebound ratio and bounce interval with their confidence and the gate result."></div>
+      <figcaption><b>Measurer and physics bill.</b> (a) The measurer sees only the video, event type and objects; (b) a delivered video’s bill.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/measurer.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+
+<section class="band alt" id="results" data-ch="Results" aria-labelledby="h-results">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="n">05</span>Results</span>
+      <h2 id="h-results">More passes with fewer generator calls</h2>
+    </div>
+    <figure class="sub mid reveal">
+      <div class="figscroll"><img src="static/main_table.png" loading="lazy" alt="Main results table. Rows: text-to-video and video-only checkers, three agents on a 100-task subset, a checker agent, and four frontier LLM planners, each without and with our method. Columns: independent and verified pass rates, pass rates on the test, unseen and hard splits under our measurer, unmeasurable share and generator calls."></div>
+      <figcaption><b>Main results on PhysSpec</b> (pass %, <i>b</i> = 8; test split except Hard, Unseen). Indep. and Verified are read outside the agent’s stopping rule, and Test, Unseen and Hard are pass % under our measurer; ↑: gain over the planner’s first row (grey: CI spans 0); –: not applicable (no simulation program that we can check) or not reported; Unseen and Hard are always full splits.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/main_table.png">open it full size</a>.</p>
+    </figure>
+    <div class="figgrid">
+    <figure class="sub span2 reveal">
+      <div class="figscroll"><img src="static/selection.png" loading="lazy" alt="(a) Pass rate of the best of b candidates against generator calls per task, for measurement selection and for learned and simulation-based verifiers. (b) Horizontal bars of the videos each verifier keeps at b = 8, split into passes, out-of-tolerance, unmeasurable and gate failures, with what each verifier sees."></div>
+      <figcaption><b>Same generator, different verifier.</b> (a) Best of <i>b</i> from a pool of 16; (b) kept videos at <i>b</i> = 8 and what each verifier sees (diamonds: independent measurer; ticks: same, measurable only).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/selection.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub solo reveal">
+      <div class="figscroll"><img src="static/training.png" loading="lazy" alt="Bar charts of pass rates after training the planner with four filters, start, VLM filter, simulation filter and measurement filter, on the test and hard tasks (a) and on the hard tasks (b)."></div>
+      <figcaption><b>Training on verifiable outcomes</b> (pass %). Dots: checkpoints, all gain; Meas. filter: online; 120 tasks: main pool.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/training.png">open it full size</a>.</p>
+    </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="gallery" data-ch="Gallery" aria-labelledby="h-gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker"><span class="n">06</span>Gallery</span>
+      <h2 id="h-gallery">Delivered videos</h2>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Gallery">
+      <button role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">Test tasks</button>
+      <button role="tab" id="tab-unseen" aria-controls="panel-unseen" aria-selected="false" tabindex="-1">Unseen tasks</button>
+    </div>
+    <div class="tabpanel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+      <figure class="sub mid reveal">
+        <div class="figscroll"><img src="static/gallery_test.png" loading="lazy" alt="Four test tasks: collision then fall, collision, projectile and free fall. Each cell shows a grid of frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured and reference values printed below."></div>
+        <figcaption><b>Four test tasks, two methods.</b> Only our videos pass our measurer (bottom: measured, reference in parentheses).</figcaption>
+        <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_test.png">open it full size</a>.</p>
+      </figure>
+    </div>
+    <div class="tabpanel" id="panel-unseen" role="tabpanel" aria-labelledby="tab-unseen" hidden>
+      <figure class="sub narrow">
+        <div class="figscroll"><img src="static/gallery_unseen.png" loading="lazy" alt="Three unseen tasks: projectile, collision then projectile, and bounce. For each, four simulation frames above four delivered video frames, the set, simulated and measured values, and a plot of the measured path over the simulated path."></div>
+        <figcaption><b>Delivered videos on unseen tasks</b> (bottom), simulation (top). Solid / dashed: measured / simulated path; values: set / simulated / measured.</figcaption>
+        <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_unseen.png">open it full size</a>.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="band alt" id="cite" data-ch="Cite" aria-labelledby="h-cite">
+  <div class="wrap reveal">
+    <span class="kicker"><span class="n">07</span>Citation</span>
+    <h2 id="h-cite">BibTeX</h2>
+    <div class="codebox">
+<pre><code id="bib">@misc{li2026physvideo,
+  title  = {Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics},
+  author = {Li, Xin and Xie, Yuchen and Jiang, Hao and Chow, Wei and Bian, Jia-Wang and Yuen, Chau},
+  year   = {2026}
+}</code></pre>
+      <button class="copy" type="button" data-copy="bib" hidden>Copy</button>
+    </div>
+    <p class="note">The arXiv identifier will be filled in when the preprint goes online.</p>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>PhysVideo &middot; Nanyang Technological University &middot; National University of Singapore &middot; <a href="https://lixin.ai/">lixin.ai</a></p>
+  </div>
+</footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<dialog class="cbox" id="cbox" aria-label="Comparison at full size">
+  <div class="cb-head">
+    <span class="ev" id="cb-ev"></span><span class="cnt" id="cb-cnt"></span><span class="sp"></span>
+    <button class="cb-btn" type="button" id="cb-prev" aria-label="Previous prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="cb-btn" type="button" id="cb-next" aria-label="Next prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="cb-btn" type="button" id="cb-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="cb-body">
+    <div class="pair cb-pair" id="cb-pair">
+      <div class="cb-col"><h4>Text-to-video: the clip the judge picks of 8</h4><div class="clip"><video muted playsinline preload="none" width="832" height="480"></video></div></div>
+      <div class="cb-col ours"><h4>Ours</h4><div class="clip ours"><video muted playsinline preload="none" width="832" height="480"></video></div></div>
+      <div class="pair-bar"><button class="pp" type="button" aria-pressed="true" aria-label="Pause both clips"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><div class="tl" aria-hidden="true"><i></i></div></div>
+    </div>
+    <p class="cb-prompt">Prompt: <q id="cb-prompt"></q></p>
+  </div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Figure, full size">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-body"><img id="lb-img" alt=""><p class="lb-cap" id="lb-cap"></p></div>
+</dialog>
+
+<script type="application/json" id="cases">[{"id": "c01", "ev": "Pendulum"}, {"id": "c02", "ev": "Pendulum"}, {"id": "c03", "ev": "Pendulum"}, {"id": "c04", "ev": "Pendulum"}, {"id": "c05", "ev": "Pendulum"}, {"id": "c06", "ev": "Pendulum"}, {"id": "c07", "ev": "Pendulum"}, {"id": "c08", "ev": "Pendulum"}, {"id": "c09", "ev": "Pendulum"}, {"id": "c10", "ev": "Pendulum"}, {"id": "c11", "ev": "Pendulum"}, {"id": "c12", "ev": "Pendulum"}, {"id": "c13", "ev": "Collision"}, {"id": "c14", "ev": "Collision"}, {"id": "c15", "ev": "Collision"}, {"id": "c16", "ev": "Collision"}, {"id": "c17", "ev": "Collision"}, {"id": "c18", "ev": "Collision"}, {"id": "c19", "ev": "Collision"}, {"id": "c20", "ev": "Collision, then projectile"}, {"id": "c21", "ev": "Collision, then projectile"}, {"id": "c22", "ev": "Collision, then projectile"}, {"id": "c23", "ev": "Collision, then projectile"}, {"id": "c24", "ev": "Projectile"}, {"id": "c25", "ev": "Projectile"}, {"id": "c26", "ev": "Projectile"}, {"id": "c27", "ev": "Projectile"}, {"id": "c28", "ev": "Projectile"}, {"id": "c29", "ev": "Projectile"}, {"id": "c30", "ev": "Free fall"}, {"id": "c31", "ev": "Free fall"}, {"id": "c32", "ev": "Free fall"}, {"id": "c33", "ev": "Free fall"}, {"id": "c34", "ev": "Free fall"}, {"id": "c35", "ev": "Bounce"}, {"id": "c36", "ev": "Bounce"}, {"id": "c37", "ev": "Bounce"}, {"id": "c38", "ev": "Bounce"}, {"id": "c39", "ev": "Bounce"}, {"id": "c40", "ev": "Bounce"}]</script>
+<script>
+(function(){
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  /* phones and touch screens get pictures first and play on tap; desktops play what is on screen */
+  var fancy = !reduce && !saveData && window.matchMedia && matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches;
+  var probe = d.createElement('video');
+  var useWebm = root.hasAttribute('data-test-webm') && !probe.canPlayType('video/mp4; codecs="avc1.4d401e"');
+  function src(base){ return 'static/videos/' + base + (useWebm ? '.webm' : '.mp4'); }
+
+  /* light / dark: follows the system until the reader picks one */
+  var tb = d.getElementById('theme');
+  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+  if (tb) tb.addEventListener('click', function(){
+    var t = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', t);
+    try{ localStorage.setItem('pv-theme', t); }catch(e){}
+  });
+
+  /* scroll reveal */
+  var rv = d.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* headline numbers count up once; the final text is in the HTML, so it is right without JS */
+  if (!reduce && 'IntersectionObserver' in window){
+    d.querySelectorAll('[data-count]').forEach(function(el){
+      var t = el.textContent, m = t.match(/^([\d.]+)(.*)$/); if(!m) return;
+      el.dataset.final = t; el.dataset.v = m[1]; el.dataset.suf = m[2]; el.dataset.dec = (m[1].split('.')[1]||'').length;
+    });
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io2.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(function(el){
+          if(!el.dataset.final) return;
+          var v = parseFloat(el.dataset.v), dec = +el.dataset.dec, suf = el.dataset.suf, t0 = null, dur = 1300;
+          function step(ts){ if(t0===null) t0 = ts; var p = Math.min(1,(ts-t0)/dur), k = 1-Math.pow(1-p,3);
+            el.textContent = (v*k).toFixed(dec)+suf; if(p<1) requestAnimationFrame(step); else el.textContent = el.dataset.final; }
+          requestAnimationFrame(step);
+        });
+      });
+    }, {threshold:0.4});
+    d.querySelectorAll('.bcard').forEach(function(s){ io2.observe(s); });
+  }
+
+  /* chapter rail, built from the sections */
+  var rail = d.getElementById('rail'), chs = [].slice.call(d.querySelectorAll('main section[data-ch]')), rl = [];
+  chs.forEach(function(s, i){
+    var a = d.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', s.dataset.ch);
+    a.innerHTML = '<span class="rail-dot">' + ('0' + (i + 1)).slice(-2) + '</span><span class="rail-lbl">' + s.dataset.ch + '</span>';
+    rail.appendChild(a); rl.push(a);
+  });
+
+  /* top bar: border, reading progress, active section, back-to-top */
+  var bar = d.getElementById('topbar'), prog = d.getElementById('progress'), top = d.getElementById('totop');
+  var links = [].slice.call(d.querySelectorAll('.topnav a[href^="#"]'));
+  var secs = links.map(function(a){ return d.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY, h = root.scrollHeight - innerHeight;
+    bar.classList.toggle('scrolled', y > 8);
+    prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y/h) : 0) + ')';
+    top.classList.toggle('show', y > 900);
+    var cur = -1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i === cur); });
+    var rc = -1;
+    chs.forEach(function(s,i){ if(s.getBoundingClientRect().top < innerHeight * 0.45) rc = i; });
+    rl.forEach(function(a,i){ a.classList.toggle('active', i === rc); if(i === rc) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    ticking = false;
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* paired clips: one clock for both. They start together once both can play, hold together while either one buffers,
+     and when both have ended (each holds its last frame) they restart together. */
+  function Pair(el, auto){
+    var vs = [].slice.call(el.querySelectorAll('video')), tl = el.querySelector('.tl i'), btn = el.querySelector('.pp');
+    var want = false, user = auto, raf = 0, wait = 0, hold = true, fixAt = 0;
+    vs.forEach(function(v){ v.removeAttribute('controls'); v.loop = false; v.muted = true; });
+    function allEnded(){ return vs.every(function(v){ return v.ended; }); }
+    function ready(){ return vs.every(function(v){ return v.readyState >= 3 && !v.seeking; }); }
+    function go(){
+      var t = Math.min.apply(null, vs.map(function(v){ return v.currentTime; }));
+      vs.forEach(function(v){ if(Math.abs(v.currentTime - t) > 0.04) v.currentTime = t; var p = v.play();
+        if(p && p.catch) p.catch(function(err){ if(err && err.name === 'NotAllowedError'){ user = false; sync(); pause(); } }); });
+      hold = false;
+    }
+    function frame(){
+      if(!want){ raf = 0; return; }
+      if(hold){ if(ready()) go(); }
+      else if(!ready() && !allEnded() && vs.some(function(v){ return !v.ended && (v.readyState < 3 || v.seeking); })){
+        hold = true; vs.forEach(function(v){ v.pause(); });
+      } else {
+        var live = vs.filter(function(v){ return !v.ended; }), now = performance.now();
+        if(live.length > 1 && now - fixAt > 1500){
+          var hi = Math.max.apply(null, live.map(function(v){ return v.currentTime; }));
+          live.forEach(function(v){ if(hi - v.currentTime > 0.2){ v.currentTime = hi; fixAt = now; } });
+        }
+      }
+      var L = vs[0]; vs.forEach(function(v){ if((v.duration||0) > (L.duration||0)) L = v; });
+      if (tl && L.duration) tl.style.transform = 'scaleX(' + Math.min(1, L.currentTime / L.duration) + ')';
+      raf = requestAnimationFrame(frame);
+    }
+    function play(){
+      want = true; clearTimeout(wait);
+      if (allEnded()) vs.forEach(function(v){ v.currentTime = 0; });
+      vs.forEach(function(v){ if(v.preload !== 'auto'){ v.preload = 'auto'; if(v.readyState === 0 && (v.currentSrc || v.getAttribute('src') || v.querySelector('source'))) v.load(); } });
+      hold = true; vs.forEach(function(v){ if(!v.paused) v.pause(); });
+      if(!raf) raf = requestAnimationFrame(frame);
+    }
+    function pause(){ want = false; clearTimeout(wait); vs.forEach(function(v){ v.pause(); }); }
+    vs.forEach(function(v){ v.addEventListener('ended', function(){
+      if (want && allEnded()){ clearTimeout(wait); wait = setTimeout(function(){ if(want){ vs.forEach(function(x){ x.currentTime = 0; }); hold = true; } }, 700); }
+    }); });
+    function sync(){ if(btn){ btn.setAttribute('aria-pressed', user ? 'true' : 'false'); btn.setAttribute('aria-label', user ? 'Pause both clips' : 'Play both clips'); } }
+    if (btn) btn.addEventListener('click', function(){ user = !user; sync(); if(user) play(); else pause(); });
+    sync();
+    el.pairWanted = function(){ return user; };
+    el.pairSet = function(u){ user = u; sync(); };
+    el.pairPlay = play; el.pairPause = pause;
+    return el;
+  }
+  function onScreen(el){ var r = el.getBoundingClientRect(); return !el.closest('[hidden]') && r.bottom > innerHeight*0.15 && r.top < innerHeight*0.85; }
+
+  /* Figure 1 spotlight pairs: autoplay on desktops when on screen; a tap plays them elsewhere */
+  var spots = [].slice.call(d.querySelectorAll('.spot [data-pair]')).map(function(el){ return Pair(el, fancy); });
+  if ('IntersectionObserver' in window){
+    var io3 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ var el = e.target; if(e.isIntersecting && !el.closest('[hidden]') && el.pairWanted()) el.pairPlay(); else el.pairPause(); });
+    }, {threshold:0.35});
+    spots.forEach(function(p){ io3.observe(p); });
+  }
+
+  /* hero reel: pictures first; on desktops the videos fade in after the page has loaded */
+  var reel = d.getElementById('reel'), reelVs = [];
+  function startReel(){
+    if(!fancy || !reel) return;
+    reel.querySelectorAll('.rtile[data-v]').forEach(function(t){
+      var v = d.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto';
+      v.addEventListener('playing', function(){ v.classList.add('on'); }, {once:true});
+      v.src = src(t.dataset.v); t.appendChild(v); reelVs.push(v);
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+    });
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ reelVs.forEach(function(v){ if(e.isIntersecting && !d.hidden){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else v.pause(); }); }); }, {threshold:0.02}).observe(reel);
+    }
+  }
+  if (d.readyState === 'complete') setTimeout(startReel, 400); else addEventListener('load', function(){ setTimeout(startReel, 400); });
+
+  /* the wall: every tile is two pictures until it scrolls into view; then (desktops only) its two videos load and play in step */
+  var cases = []; try { cases = JSON.parse(d.getElementById('cases').textContent); } catch(e) {}
+  var wall = d.getElementById('wall'), tiles = wall ? [].slice.call(wall.querySelectorAll('.case')) : [];
+  function arm(tile){
+    if(tile.pairPlay) return tile;
+    tile.querySelectorAll('.cv').forEach(function(cv){
+      var v = d.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto';
+      v.addEventListener('playing', function(){ v.classList.add('on'); }, {once:true});
+      v.src = src(cv.dataset.v); cv.insertBefore(v, cv.querySelector('.tag'));
+    });
+    return Pair(tile, true);
+  }
+  var cboxOpen = false;
+  if (fancy && 'IntersectionObserver' in window){
+    var io4 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var t = e.target;
+        if(e.isIntersecting && !t.classList.contains('gone') && !cboxOpen && !d.hidden) arm(t).pairPlay();
+        else if(t.pairPause) t.pairPause();
+      });
+    }, {threshold:0.4});
+    tiles.forEach(function(t){ io4.observe(t); });
+  }
+  function replayVisible(){ if(!fancy) return; tiles.forEach(function(t){ if(!t.classList.contains('gone') && onScreen(t)) arm(t).pairPlay(); }); }
+  d.addEventListener('visibilitychange', function(){
+    var all = tiles.concat(spots);
+    if(d.hidden) all.forEach(function(t){ if(t.pairPause) t.pairPause(); }); else { replayVisible(); spots.forEach(function(p){ if(p.pairWanted() && onScreen(p)) p.pairPlay(); }); }
+  });
+
+  /* filters */
+  var chips = [].slice.call(d.querySelectorAll('.fchip'));
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      var ev = c.dataset.ev, k = 0;
+      tiles.forEach(function(t){
+        var on = ev === 'all' || t.dataset.ev === ev;
+        if(!on){ t.classList.add('gone'); if(t.pairPause) t.pairPause(); return; }
+        var was = t.classList.contains('gone'); t.classList.remove('gone');
+        if(!reduce){ t.classList.remove('enter'); void t.offsetWidth; t.style.animationDelay = Math.min(k, 12) * 35 + 'ms'; t.classList.add('enter'); }
+        k++;
+      });
+      setTimeout(replayVisible, 120);
+    });
+  });
+
+  /* the viewer: the two clips at full size, in step, with the prompt; arrows step through what the filter shows */
+  var cb = d.getElementById('cbox'), cbPair = d.getElementById('cb-pair'), cbVs = cbPair ? [].slice.call(cbPair.querySelectorAll('video')) : [];
+  var cbEv = d.getElementById('cb-ev'), cbCnt = d.getElementById('cb-cnt'), cbPrompt = d.getElementById('cb-prompt'), cur = 0, list = [];
+  if (cb && typeof cb.showModal === 'function' && cbPair){
+    Pair(cbPair, !reduce);
+    function show(k){
+      cur = (k + list.length) % list.length; var c = cases[list[cur]];
+      cbEv.textContent = c.ev; cbCnt.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + list.length).slice(-2); cbPrompt.textContent = tiles[list[cur]].querySelector('.cp').textContent;
+      cbPair.pairPause();
+      cbVs[0].poster = 'static/videos/' + c.id + '_t2v.jpg'; cbVs[1].poster = 'static/videos/' + c.id + '_ours.jpg';
+      cbVs[0].src = src(c.id + '_t2v'); cbVs[1].src = src(c.id + '_ours'); cbVs.forEach(function(v){ v.preload = 'auto'; v.load(); });
+      if(cbPair.pairWanted()) cbPair.pairPlay();
+    }
+    function open(tile){
+      list = tiles.filter(function(t){ return !t.classList.contains('gone'); }).map(function(t){ return +t.dataset.i; });
+      var k = list.indexOf(+tile.dataset.i); if(k < 0) return;
+      cboxOpen = true; tiles.forEach(function(t){ if(t.pairPause) t.pairPause(); });
+      cb.showModal(); show(k);
+    }
+    tiles.forEach(function(t){
+      t.addEventListener('click', function(){ open(t); });
+      t.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(t); } });
+    });
+    d.getElementById('cb-prev').addEventListener('click', function(){ show(cur - 1); });
+    d.getElementById('cb-next').addEventListener('click', function(){ show(cur + 1); });
+    d.getElementById('cb-close').addEventListener('click', function(){ cb.close(); });
+    cb.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft') show(cur - 1); else if(e.key === 'ArrowRight') show(cur + 1); });
+    cb.addEventListener('click', function(e){ if(e.target === cb) cb.close(); });
+    cb.addEventListener('close', function(){ cbPair.pairPause(); cboxOpen = false; setTimeout(replayVisible, 100); });
+  }
+
+  /* method: the step card in the middle of the screen lights up its part of the loop */
+  var sy = d.getElementById('sy'), sv = d.getElementById('sy-svg');
+  if (sy && sv && 'IntersectionObserver' in window){
+    var steps = [].slice.call(sy.querySelectorAll('.sy-step')), wide = window.matchMedia('(min-width: 1001px)');
+    function setStep(n){ steps.forEach(function(s){ s.classList.toggle('on', s.dataset.step === n); }); sv.setAttribute('data-step', n); }
+    var io5 = new IntersectionObserver(function(es){
+      if(!wide.matches) return;
+      es.forEach(function(e){ if(e.isIntersecting) setStep(e.target.dataset.step); });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    function armSy(){ if(wide.matches){ sy.classList.add('live'); if(sv.getAttribute('data-step') === 'all') setStep('1'); } else { sy.classList.remove('live'); steps.forEach(function(s){ s.classList.remove('on'); }); sv.setAttribute('data-step','all'); } }
+    steps.forEach(function(s){ io5.observe(s); });
+    if (wide.addEventListener) wide.addEventListener('change', armSy); armSy();
+    if (!reduce){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ sy.classList.toggle('play', e.isIntersecting && !d.hidden); }); }, {threshold:0.05}).observe(sy);
+    }
+  }
+
+  /* tabs (each tablist on its own) */
+  d.querySelectorAll('[role="tablist"]').forEach(function(lst){
+    var tabs = [].slice.call(lst.querySelectorAll('[role="tab"]'));
+    function select(tab){
+      tabs.forEach(function(t){
+        var on = t === tab, p = d.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+        p.querySelectorAll('[data-pair]').forEach(function(pr){ if(on && pr.pairWanted && pr.pairWanted() && onScreen(pr)) pr.pairPlay(); else if(!on && pr.pairPause) pr.pairPause(); });
+        if(on){ p.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+          if(!reduce){ p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } }
+      });
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if(k){ var n = tabs[(i + k + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  });
+
+  /* lightbox: click a figure to see it full size */
+  var lb = d.getElementById('lb'), lbImg = d.getElementById('lb-img'), lbCap = d.getElementById('lb-cap');
+  if (lb && typeof lb.showModal === 'function'){
+    var zoomSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    d.querySelectorAll('main figure').forEach(function(f){
+      var img = f.querySelector('img'), cap = f.querySelector('figcaption'); if(!img) return;
+      function openLb(){ lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.innerHTML = cap ? cap.innerHTML : ''; lb.showModal(); }
+      img.addEventListener('click', openLb);
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-label','View figure full size'); b.innerHTML = zoomSvg;
+      b.addEventListener('click', openLb); f.appendChild(b);
+    });
+    lb.querySelector('.lb-close').addEventListener('click', function(){ lb.close(); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
+  }
+
+  /* copy BibTeX */
+  d.querySelectorAll('[data-copy]').forEach(function(b){
+    if(!navigator.clipboard) return; b.hidden = false;
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(d.getElementById(b.dataset.copy).textContent).then(function(){
+        b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
