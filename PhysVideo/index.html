@@ -640,6 +640,151 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
   .reel-row{animation:none !important}
   .case:hover{transform:none}
 }
+
+/* ================= v3 ================= */
+/* ================= v3: the lower half, same theatre as the videos =================
+   Everything below Figure 1 runs on the dark surface the video sections use, in both themes.
+   The v1 sections are kept as they are and re-coloured through the variables they already read. */
+.lower{
+  --bg:#06080B; --bg-alt:#0A0E13; --surface:#0F151C; --surface-2:#0B1017;
+  --border:#1C2632; --border-strong:#2A3747;
+  --heading:#F3F7FB; --text:#C3CFDB; --muted:#8294A7;
+  --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
+  --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  --shadow-2:0 2px 8px rgba(0,0,0,.45), 0 24px 60px rgba(0,0,0,.5);
+  --code-bg:#070C12; --code-fg:#C9D8E6;
+  --hero-ink:rgba(79,191,178,.55);
+  --t2v:#8FA3B7; --warm:#E9A25A;
+  color-scheme:dark;
+  position:relative; background:var(--bg); color:var(--text);
+}
+.lower.alt{background:var(--bg-alt)}
+.lower .kicker{color:#5FD3C4}
+.lower .kicker .n{color:var(--muted)}
+.lower h2{color:var(--heading)}
+.lower::before{content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(900px 480px at 88% 6%, rgba(58,123,200,.09), transparent 70%),
+             radial-gradient(760px 440px at 2% 40%, rgba(20,143,134,.08), transparent 70%)}
+.lower > .wrap{position:relative; z-index:1}
+
+/* a paper figure keeps its own white paper, mounted on the dark surface */
+.lower figure.sub{background:transparent; border:0; box-shadow:none; padding:0; margin:0 0 42px}
+.lower .figscroll{background:#FFFFFF; border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:18px;
+  box-shadow:var(--shadow-2); position:relative; cursor:zoom-in}
+.lower .figscroll::after{content:""; position:absolute; inset:0; border-radius:18px; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(15,39,64,.07); transition:box-shadow .3s}
+.lower .figscroll:hover::after{box-shadow:inset 0 0 0 1px rgba(79,191,178,.5)}
+.lower .figscroll .fz{position:absolute; right:12px; bottom:12px; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+  background:rgba(6,8,11,.62); color:#fff; opacity:0; transition:opacity .25s; pointer-events:none}
+.lower .figscroll .fz svg{width:15px; height:15px}
+.lower .figscroll:hover .fz{opacity:1}
+.lower figcaption{color:var(--text); font-size:14px; line-height:1.6; margin-top:14px; max-width:104ch}
+.lower figcaption b{color:var(--heading)}
+.lower .swipe{color:var(--muted)}
+.lower .swipe a{color:var(--accent-ink)}
+
+/* figure viewer: one picture, full screen, dark surround */
+dialog.fbox{width:min(97vw,1800px); max-width:none; max-height:95vh; padding:0; border:1px solid var(--th-border,#1C2632); border-radius:18px;
+  background:#0A0E13; color:#C3CFDB; box-shadow:0 40px 120px rgba(0,0,0,.65); overflow:hidden}
+dialog.fbox::backdrop{background:rgba(3,5,8,.85); backdrop-filter:blur(8px)}
+.fb-head{display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid #1C2632}
+.fb-head .t{font-size:13px; font-weight:650; color:#DDE6EF; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.fb-body{overflow:auto; max-height:calc(95vh - 55px); background:#fff; padding:14px}
+.fb-body img{display:block; width:100%; height:auto}
+
+/* ---------- numbers ---------- */
+.lower .bento{margin-bottom:60px}
+.lower .bcard{background:rgba(15,21,28,.86); border-color:var(--border); backdrop-filter:blur(2px)}
+.lower .bcard::before{background:linear-gradient(90deg,#5FD3C4,#7FB3F0)}
+.lower .bk{color:var(--muted)}
+.lower .bnum{color:var(--heading)}
+.lower .bnum .lo{color:var(--t2v)}
+.lower .bnum .vs{color:var(--muted)}
+.lower .meters{background:rgba(7,12,18,.7); border-color:var(--border)}
+.lower .bcap{color:var(--muted)}
+.lower .abstract{color:var(--text)}
+
+/* ---------- method: the diagram leads, the steps follow ---------- */
+.lower .sy{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.lower .sy-stage{order:1}
+.lower .sy-steps{order:2}
+.lower .sy-card{background:rgba(15,21,28,.9); border-color:var(--border)}
+.lower .sy-step{background:rgba(15,21,28,.86); border-color:var(--border)}
+.lower .sy-svg .node rect.bx{fill:rgba(11,16,23,.9)}
+.lower .sy-svg .frame{fill:rgba(11,16,23,.9)}
+
+/* ---------- results: the table as a chart ---------- */
+.mt{background:rgba(15,21,28,.86); border:1px solid var(--border); border-radius:22px; padding:26px 28px 22px; box-shadow:var(--shadow-2); margin:0 0 30px}
+.mt-top{display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px 22px; margin:0 0 4px}
+.mt-top h3{margin:0; font-size:19px; font-weight:740; color:var(--heading); letter-spacing:-.015em}
+.mt-top .sp{flex:1}
+.mt-sub{margin:6px 0 20px; font-size:13.5px; color:var(--muted); max-width:92ch}
+.mt-chips{display:flex; flex-wrap:wrap; gap:7px}
+.mt-chips button{font:inherit; font-size:13px; font-weight:620; color:#AEBBCA; background:rgba(255,255,255,.03); border:1px solid var(--border);
+  border-radius:999px; padding:6px 13px; cursor:pointer; transition:background .25s, color .25s, border-color .25s}
+.mt-chips button:hover{border-color:#3A4A5D; color:#fff}
+.mt-chips button[aria-pressed="true"]{background:#F3F7FB; color:#06080B; border-color:#F3F7FB}
+.mt-scale{display:grid; grid-template-columns:var(--lab) 1fr var(--gain); gap:0 16px; align-items:center;
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; color:var(--muted); margin:0 0 6px}
+.mt-scale .ax{position:relative; height:14px}
+.mt-scale .ax span{position:absolute; top:0; transform:translateX(-50%)}
+.mt{--lab:168px; --gain:74px}
+.mt-rows{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.mt-rows li{display:grid; grid-template-columns:var(--lab) 1fr var(--gain); gap:0 16px; align-items:center; padding:8px 0; border-radius:10px}
+.mt-rows li.ref{opacity:.72}
+.mt-rows li + li.ref{margin-top:8px; border-top:1px dashed var(--border); padding-top:14px}
+.mt-rows .who{font-size:14px; font-weight:620; color:var(--heading); line-height:1.3}
+.mt-rows li.ref .who{color:var(--t2v); font-weight:560}
+.mt-rows .tr{position:relative; height:30px}
+.mt-rows .tr::before{content:""; position:absolute; left:0; right:0; top:14.5px; height:1px; background:var(--border)}
+.mt-rows .seg{position:absolute; top:13px; height:4px; border-radius:2px; background:linear-gradient(90deg,rgba(79,191,178,.25),rgba(79,191,178,.8));
+  left:var(--x1); width:var(--w); transition:left .6s var(--ease), width .6s var(--ease)}
+.mt-rows .pt{position:absolute; top:5px; width:20px; height:20px; margin-left:-10px; left:var(--x); border-radius:50%; transition:left .6s var(--ease)}
+.mt-rows .pt.base{background:var(--t2v); box-shadow:0 0 0 3px rgba(6,8,11,.85)}
+.mt-rows .pt.ours{background:#5FD3C4; box-shadow:0 0 0 3px rgba(6,8,11,.85), 0 0 18px rgba(95,211,196,.55)}
+.mt-rows .pt b{position:absolute; left:50%; top:-20px; transform:translateX(-50%); font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:11.5px; font-weight:600; color:var(--heading); background:rgba(6,8,11,.8); border-radius:5px; padding:1px 5px; white-space:nowrap}
+.mt-rows .pt.base b{color:var(--t2v); top:auto; bottom:-20px}
+.mt-rows .gain{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:13px; font-weight:600; color:#5FD3C4; text-align:right}
+.mt-rows .gain.grey{color:var(--muted)}
+.mt-rows .gain.down{color:#7FB3F0}
+.mt-key{display:flex; flex-wrap:wrap; gap:8px 20px; margin:20px 0 0; padding-top:16px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted)}
+.mt-key i{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:7px; vertical-align:-1px}
+.mt-key i.b{background:var(--t2v)} .mt-key i.o{background:#5FD3C4}
+.mt-note{margin:14px 0 0; font-size:13px; line-height:1.6; color:var(--muted); max-width:104ch}
+details.full{margin:0 0 42px; border:1px solid var(--border); border-radius:16px; background:rgba(15,21,28,.6); overflow:hidden}
+details.full > summary{cursor:pointer; list-style:none; padding:14px 20px; font-size:14px; font-weight:620; color:#AEBBCA; display:flex; align-items:center; gap:10px}
+details.full > summary::-webkit-details-marker{display:none}
+details.full > summary::before{content:"+"; font-family:"JetBrains Mono",ui-monospace,monospace; color:#5FD3C4; font-size:16px}
+details.full[open] > summary::before{content:"\2212"}
+details.full > summary:hover{color:#fff}
+details.full .in{padding:0 20px 20px}
+details.full figure.sub{margin:0}
+
+/* ---------- gallery tabs on dark ---------- */
+.lower .tabs button{color:var(--muted)}
+.lower .tabs button[aria-selected="true"]{color:var(--heading)}
+
+@media (max-width:980px){
+  .lower .sy{grid-template-columns:1fr}
+  .mt{--lab:116px; --gain:62px; padding:20px 18px 18px}
+  .mt-rows .pt b{font-size:10.5px}
+}
+@media (max-width:640px){
+  .mt{--lab:92px; --gain:54px}
+  .mt-rows .who{font-size:12.5px}
+  .lower .figscroll{padding:10px; border-radius:14px}
+}
+
+/* every paper figure on the dark surface gets the same width, so the column reads as one stack */
+.lower .figgrid{display:block; margin:0}
+.lower .figgrid figure.sub, .lower .figgrid figure.span2, .lower .figgrid figure.solo{
+  grid-column:auto; width:100%; max-width:none; justify-self:auto; margin:0 0 42px}
+.lower figure.sub.mid, .lower figure.sub.narrow{max-width:none; margin-left:0; margin-right:0}
+.lower .bento{align-items:stretch}
+.lower .bcard{display:flex; flex-direction:column}
+.lower .bcard .bcap{margin-top:auto}
 </style>
 </head>
 <body>
@@ -802,7 +947,7 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
   </div>
 </section>
 
-<section class="band alt" id="abstract" data-ch="Abstract" aria-labelledby="h-abstract">
+<section class="lower alt" id="abstract" data-ch="Abstract" aria-labelledby="h-abstract">
   <div class="wrap">
     <div class="bento">
       <div class="bcard big reveal">
@@ -843,7 +988,7 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
 </section>
 
 
-<section class="band" id="method" data-ch="Method" aria-labelledby="h-method">
+<section class="lower" id="method" data-ch="Method" aria-labelledby="h-method">
   <div class="wrap">
     <div class="reveal">
       <span class="kicker"><span class="n">04</span>Method</span>
@@ -909,12 +1054,12 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
       </div>
     </div>
     <figure class="sub mid reveal">
-      <div class="figscroll"><img src="static/method.png" width="2400" height="1013" loading="lazy" alt="Loop diagram. A, simulate then render: a task with a target period, a simulated pendulum curve that can be re-simulated for free, and a frozen renderer that turns the simulation depth into a video for one generator call. B, reconcile within budget: the measurer compares the period in the video with the simulation; a pass delivers the video with its physics bill, a failure goes to repair, which picks a new seed for a video fault or edits the program for a simulation fault. An LLM agent drives the loop."></div>
+      <div class="figscroll"><img src="static/method.png" width="2400" height="1013" loading="lazy" alt="Loop diagram. A, simulate then render: a task with a target period, a simulated pendulum curve that can be re-simulated for free, and a frozen renderer that turns the simulation depth into a video for one generator call. B, reconcile within budget: the measurer compares the period in the video with the simulation; a pass delivers the video with its physics bill, a failure goes to repair, which picks a new seed for a video fault or edits the program for a simulation fault. An LLM agent drives the loop."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
       <figcaption>Simulation gives the right answer, and the agent checks the video against it. In the example, a prompt written for display, the agent with the Qwen3.5-397B planner passes at the first render; a failed check goes to repair (step 4).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
     </figure>
     <figure class="sub narrow reveal">
-      <div class="figscroll"><img src="static/measurer.png" width="1280" height="706" loading="lazy" alt="(a) The measurer on one video: it detects the named ball, segments it and uses its known diameter as a ruler, checks that the camera does not move, and tracks and fits the bounces. (b) The physics bill of a delivered video: frames with the tracked ball, and a table of requested, simulated and measured rebound ratio and bounce interval with their confidence and the gate result."></div>
+      <div class="figscroll"><img src="static/measurer.png" width="1280" height="706" loading="lazy" alt="(a) The measurer on one video: it detects the named ball, segments it and uses its known diameter as a ruler, checks that the camera does not move, and tracks and fits the bounces. (b) The physics bill of a delivered video: frames with the tracked ball, and a table of requested, simulated and measured rebound ratio and bounce interval with their confidence and the gate result."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
       <figcaption><b>Measurer and physics bill.</b> (a) The measurer sees only the video, event type and objects; (b) a delivered video’s bill.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/measurer.png">open it full size</a>.</p>
     </figure>
@@ -922,25 +1067,50 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
 </section>
 
 
-<section class="band alt" id="results" data-ch="Results" aria-labelledby="h-results">
+<section class="lower alt" id="results" data-ch="Results" aria-labelledby="h-results">
   <div class="wrap">
     <div class="reveal">
       <span class="kicker"><span class="n">05</span>Results</span>
       <h2 id="h-results">More passes with fewer generator calls</h2>
     </div>
-    <figure class="sub mid reveal">
-      <div class="figscroll"><img src="static/main_table.png" width="2248" height="1221" loading="lazy" alt="Main results table. Rows: text-to-video and video-only checkers, three agents on a 100-task subset, a checker agent, and four frontier LLM planners, each without and with our method. Columns: independent and verified pass rates, pass rates on the test, unseen and hard splits under our measurer, unmeasurable share and generator calls."></div>
+    <div class="mt reveal" id="mt" data-col="unseen">
+      <div class="mt-top">
+        <h3>Main results on PhysSpec</h3>
+        <div class="sp"></div>
+        <div class="mt-chips" role="group" aria-label="Column"><button type="button" data-col="unseen" aria-pressed="true">Unseen ↑</button><button type="button" data-col="test" aria-pressed="false">Test ↑</button><button type="button" data-col="hard" aria-pressed="false">Hard ↑</button><button type="button" data-col="indep" aria-pressed="false">Indep. ↑</button><button type="button" data-col="verified" aria-pressed="false">Verified ↑</button><button type="button" data-col="unmeas" aria-pressed="false">Unmeas. ↓</button><button type="button" data-col="calls" aria-pressed="false">Calls</button></div>
+      </div>
+      <p class="mt-sub">(pass %, <i>b</i> = 8; test split except Hard, Unseen). Indep. and Verified are read outside the agent’s stopping rule, and Test, Unseen and Hard are pass % under our measurer; ↑: gain over the planner’s first row (grey: CI spans 0); –: not applicable (no simulation program that we can check) or not reported; Unseen and Hard are always full splits.</p>
+      <div class="mt-scale"><span></span><span class="ax"></span><span class="mt-unit"></span></div>
+      <ol class="mt-rows">
+        <li><span class="who">Qwen3.5-397B</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+        <li><span class="who">GPT-6 Astra</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+        <li><span class="who">GPT-6.1 Sol</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+        <li><span class="who">Opus 5.5</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+        <li><span class="who">Gemini 4 Argon</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+        <li class="ref"><span class="who">T2V + VLM judge</span><span class="tr"><i class="seg"></i><span class="pt base"><b></b></span><span class="pt ours"><b></b></span></span><span class="gain"></span></li>
+      </ol>
+      <p class="mt-key"><span><i class="b"></i>Planner</span><span><i class="o"></i>+ Ours</span>
+        <span>The chart draws the planner rows; every row of the table is in the picture below.</span></p>
+    </div>
+    <script type="application/json" id="mt-data">{"columns": {"unseen": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "pass %"}, "test": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "pass %"}, "hard": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "pass %"}, "indep": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "pass %"}, "verified": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "pass %"}, "unmeas": {"min": 0, "max": 100, "ticks": [0, 25, 50, 75, 100], "unit": "% of videos"}, "calls": {"min": 0, "max": 8, "ticks": [0, 2, 4, 6, 8], "unit": "generator calls per task"}}, "rows": [{"who": "Qwen3.5-397B", "v": {"unseen": 86.3, "test": 86.0, "hard": 65.8, "indep": 60.8, "verified": 60.7, "unmeas": 2.7, "calls": 2.72}, "b": {"unseen": 56.7, "test": 57.7, "hard": 10.5, "indep": 49.2, "verified": 55.0, "unmeas": 20.0, "calls": 7.97}, "t": {"unseen": "86.3", "test": "86.0", "hard": "65.8", "indep": "60.8", "verified": "60.7", "unmeas": "2.7", "calls": "2.72"}, "tb": {"unseen": "56.7", "test": "57.7", "hard": "10.5", "indep": "49.2", "verified": "55.0", "unmeas": "20.0", "calls": "7.97"}, "g": {"unseen": {"t": "↑29.6", "grey": false, "down": false}, "test": {"t": "↑28.3", "grey": false, "down": false}, "hard": {"t": "↑55.3", "grey": false, "down": false}, "indep": {"t": "↑11.6", "grey": false, "down": false}, "verified": {"t": "↑5.7", "grey": true, "down": false}, "unmeas": null, "calls": null}, "ref": false}, {"who": "GPT-6 Astra", "v": {"unseen": 93.0, "test": 94.3, "hard": 86.8, "indep": 77.1, "verified": 89.0, "unmeas": 0.0, "calls": 1.95}, "b": {"unseen": 77.3, "test": 80.3, "hard": 31.6, "indep": 65.4, "verified": 84.0, "unmeas": 3.7, "calls": 8.0}, "t": {"unseen": "93.0", "test": "94.3", "hard": "86.8", "indep": "77.1", "verified": "89.0", "unmeas": "0.0", "calls": "1.95"}, "tb": {"unseen": "77.3", "test": "80.3", "hard": "31.6", "indep": "65.4", "verified": "84.0", "unmeas": "3.7", "calls": "8.00"}, "g": {"unseen": {"t": "↑15.7", "grey": false, "down": false}, "test": {"t": "↑14.0", "grey": false, "down": false}, "hard": {"t": "↑55.2", "grey": false, "down": false}, "indep": {"t": "↑11.7", "grey": false, "down": false}, "verified": {"t": "↑5.0", "grey": false, "down": false}, "unmeas": null, "calls": null}, "ref": false}, {"who": "GPT-6.1 Sol", "v": {"unseen": 92.0, "test": 93.0, "hard": 88.2, "indep": 82.5, "verified": 85.3, "unmeas": 0.0, "calls": 1.94}, "b": {"unseen": 74.7, "test": 79.3, "hard": 39.5, "indep": 64.6, "verified": 80.7, "unmeas": 3.0, "calls": 8.0}, "t": {"unseen": "92.0", "test": "93.0", "hard": "88.2", "indep": "82.5", "verified": "85.3", "unmeas": "0.0", "calls": "1.94"}, "tb": {"unseen": "74.7", "test": "79.3", "hard": "39.5", "indep": "64.6", "verified": "80.7", "unmeas": "3.0", "calls": "8.00"}, "g": {"unseen": {"t": "↑17.3", "grey": false, "down": false}, "test": {"t": "↑13.7", "grey": false, "down": false}, "hard": {"t": "↑48.7", "grey": false, "down": false}, "indep": {"t": "↑17.9", "grey": false, "down": false}, "verified": {"t": "↑4.6", "grey": true, "down": false}, "unmeas": null, "calls": null}, "ref": false}, {"who": "Opus 5.5", "v": {"unseen": 98.7, "test": 98.7, "hard": 97.4, "indep": 83.8, "verified": 87.3, "unmeas": 0.0, "calls": 1.37}, "b": {"unseen": 78.7, "test": 81.0, "hard": 56.6, "indep": 66.7, "verified": 82.3, "unmeas": 3.7, "calls": 8.0}, "t": {"unseen": "98.7", "test": "98.7", "hard": "97.4", "indep": "83.8", "verified": "87.3", "unmeas": "0.0", "calls": "1.37"}, "tb": {"unseen": "78.7", "test": "81.0", "hard": "56.6", "indep": "66.7", "verified": "82.3", "unmeas": "3.7", "calls": "8.00"}, "g": {"unseen": {"t": "↑20.0", "grey": false, "down": false}, "test": {"t": "↑17.7", "grey": false, "down": false}, "hard": {"t": "↑40.8", "grey": false, "down": false}, "indep": {"t": "↑17.1", "grey": false, "down": false}, "verified": {"t": "↑5.0", "grey": true, "down": false}, "unmeas": null, "calls": null}, "ref": false}, {"who": "Gemini 4 Argon", "v": {"unseen": 100.0, "test": 99.3, "hard": 96.1, "indep": 82.5, "verified": 91.0, "unmeas": 0.0, "calls": 1.32}, "b": {"unseen": 81.7, "test": 81.3, "hard": 56.6, "indep": 69.6, "verified": 83.3, "unmeas": 6.0, "calls": 8.0}, "t": {"unseen": "100.0", "test": "99.3", "hard": "96.1", "indep": "82.5", "verified": "91.0", "unmeas": "0.0", "calls": "1.32"}, "tb": {"unseen": "81.7", "test": "81.3", "hard": "56.6", "indep": "69.6", "verified": "83.3", "unmeas": "6.0", "calls": "8.00"}, "g": {"unseen": {"t": "↑18.3", "grey": false, "down": false}, "test": {"t": "↑18.0", "grey": false, "down": false}, "hard": {"t": "↑39.5", "grey": false, "down": false}, "indep": {"t": "↑12.9", "grey": false, "down": false}, "verified": {"t": "↑7.7", "grey": false, "down": false}, "unmeas": null, "calls": null}, "ref": false}, {"who": "T2V + VLM judge", "v": {"unseen": 1.6, "test": 1.3, "hard": 0.0, "indep": 0.9, "verified": null, "unmeas": 77.3, "calls": 8.0}, "b": {"unseen": null, "test": null, "hard": null, "indep": null, "verified": null, "unmeas": null, "calls": null}, "t": {"unseen": "1.6", "test": "1.3", "hard": "0.0", "indep": "0.9", "verified": null, "unmeas": "77.3", "calls": "8.00"}, "tb": {"unseen": null, "test": null, "hard": null, "indep": null, "verified": null, "unmeas": null, "calls": null}, "g": {"unseen": null, "test": null, "hard": null, "indep": null, "verified": null, "unmeas": null, "calls": null}, "ref": true}]}</script>
+    <details class="full reveal">
+      <summary>Full table<span class="sp"></span></summary>
+      <div class="in">
+    <figure class="sub mid">
+      <div class="figscroll"><img src="static/main_table.png" width="2248" height="1221" loading="lazy" alt="Main results table. Rows: text-to-video and video-only checkers, three agents on a 100-task subset, a checker agent, and four frontier LLM planners, each without and with our method. Columns: independent and verified pass rates, pass rates on the test, unseen and hard splits under our measurer, unmeasurable share and generator calls."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
       <figcaption><b>Main results on PhysSpec</b> (pass %, <i>b</i> = 8; test split except Hard, Unseen). Indep. and Verified are read outside the agent’s stopping rule, and Test, Unseen and Hard are pass % under our measurer; ↑: gain over the planner’s first row (grey: CI spans 0); –: not applicable (no simulation program that we can check) or not reported; Unseen and Hard are always full splits.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/main_table.png">open it full size</a>.</p>
     </figure>
+      </div>
+    </details>
     <div class="figgrid">
     <figure class="sub span2 reveal">
-      <div class="figscroll"><img src="static/selection.png" width="2400" height="696" loading="lazy" alt="(a) Pass rate of the best of b candidates against generator calls per task, for measurement selection and for learned and simulation-based verifiers. (b) Horizontal bars of the videos each verifier keeps at b = 8, split into passes, out-of-tolerance, unmeasurable and gate failures, with what each verifier sees."></div>
+      <div class="figscroll"><img src="static/selection.png" width="2400" height="696" loading="lazy" alt="(a) Pass rate of the best of b candidates against generator calls per task, for measurement selection and for learned and simulation-based verifiers. (b) Horizontal bars of the videos each verifier keeps at b = 8, split into passes, out-of-tolerance, unmeasurable and gate failures, with what each verifier sees."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
       <figcaption><b>Same generator, different verifier.</b> (a) Best of <i>b</i> from a pool of 16; (b) kept videos at <i>b</i> = 8 and what each verifier sees (diamonds: independent measurer; ticks: same, measurable only).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/selection.png">open it full size</a>.</p>
     </figure>
     <figure class="sub solo reveal">
-      <div class="figscroll"><img src="static/training.png" width="1325" height="593" loading="lazy" alt="Bar charts of pass rates after training the planner with four filters, start, VLM filter, simulation filter and measurement filter, on the test and hard tasks (a) and on the hard tasks (b)."></div>
+      <div class="figscroll"><img src="static/training.png" width="1325" height="593" loading="lazy" alt="Bar charts of pass rates after training the planner with four filters, start, VLM filter, simulation filter and measurement filter, on the test and hard tasks (a) and on the hard tasks (b)."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
       <figcaption><b>Training on verifiable outcomes</b> (pass %). Dots: checkpoints, all gain; Meas. filter: online; 120 tasks: main pool.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/training.png">open it full size</a>.</p>
     </figure>
@@ -949,7 +1119,7 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
 </section>
 
 
-<section class="band" id="gallery" data-ch="Gallery" aria-labelledby="h-gallery">
+<section class="lower" id="gallery" data-ch="Gallery" aria-labelledby="h-gallery">
   <div class="wrap">
     <div class="reveal">
       <span class="kicker"><span class="n">06</span>Gallery</span>
@@ -961,14 +1131,14 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
     </div>
     <div class="tabpanel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
       <figure class="sub mid reveal">
-        <div class="figscroll"><img src="static/gallery_test.png" width="2400" height="619" loading="lazy" alt="Four test tasks: collision then fall, collision, projectile and free fall. Each cell shows a grid of frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured and reference values printed below."></div>
+        <div class="figscroll"><img src="static/gallery_test.png" width="2400" height="619" loading="lazy" alt="Four test tasks: collision then fall, collision, projectile and free fall. Each cell shows a grid of frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured and reference values printed below."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
         <figcaption><b>Four test tasks, two methods.</b> Only our videos pass our measurer (bottom: measured, reference in parentheses).</figcaption>
         <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_test.png">open it full size</a>.</p>
       </figure>
     </div>
     <div class="tabpanel" id="panel-unseen" role="tabpanel" aria-labelledby="tab-unseen" hidden>
       <figure class="sub narrow">
-        <div class="figscroll"><img src="static/gallery_unseen.png" width="1336" height="1055" loading="lazy" alt="Three unseen tasks: projectile, collision then projectile, and bounce. For each, four simulation frames above four delivered video frames, the set, simulated and measured values, and a plot of the measured path over the simulated path."></div>
+        <div class="figscroll"><img src="static/gallery_unseen.png" width="1336" height="1055" loading="lazy" alt="Three unseen tasks: projectile, collision then projectile, and bounce. For each, four simulation frames above four delivered video frames, the set, simulated and measured values, and a plot of the measured path over the simulated path."><span class="fz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
         <figcaption><b>Delivered videos on unseen tasks</b> (bottom), simulation (top). Solid / dashed: measured / simulated path; values: set / simulated / measured.</figcaption>
         <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_unseen.png">open it full size</a>.</p>
       </figure>
@@ -1004,6 +1174,10 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
 
 <a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
+<dialog class="fbox" id="fbox" aria-label="Figure at full size">
+  <div class="fb-head"><span class="t"></span><button class="cb-btn fb-x" type="button" aria-label="Close">&times;</button></div>
+  <div class="fb-body"><img src="" alt=""></div>
+</dialog>
 <dialog class="cbox" id="cbox" aria-label="Comparison at full size">
   <div class="cb-head">
     <span class="ev" id="cb-ev"></span><span class="cnt" id="cb-cnt"></span><span class="sp"></span>
@@ -1322,6 +1496,88 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
   });
 })();
 
+</script>
+<script>
+/* ===== v3: the lower half ===== */
+(function () {
+  'use strict';
+
+  /* ---- the main table drawn as a chart: one column at a time ---- */
+  var host = document.getElementById('mt');
+  if (host) {
+    var D = JSON.parse(document.getElementById('mt-data').textContent);
+    var rows = host.querySelector('.mt-rows'), axis = host.querySelector('.ax');
+    var state = host.dataset.col || 'unseen';
+
+    function col() { return D.columns[state]; }
+
+    function draw() {
+      var c = col(), lo = c.min, hi = c.max, span = hi - lo;
+      var pos = function (v) { return (Math.round((v - lo) / span * 1e5) / 1e3) + '%'; };
+      axis.innerHTML = c.ticks.map(function (t) {
+        return '<span style="left:' + pos(t) + '">' + t + '</span>';
+      }).join('');
+      host.querySelector('.mt-unit').textContent = c.unit;
+      D.rows.forEach(function (r, i) {
+        var li = rows.children[i], a = r.v[state], b = r.b[state];
+        var po = li.querySelector('.pt.ours'), pb = li.querySelector('.pt.base'), sg = li.querySelector('.seg');
+        if (a === null || a === undefined) {
+          /* the table prints one grey dash here: keep the row, say so, draw nothing */
+          po.hidden = true; pb.hidden = true; sg.hidden = true;
+          li.querySelector('.gain').textContent = '\u2013';
+          li.querySelector('.gain').className = 'gain grey';
+          return;
+        }
+        po.hidden = false;
+        po.style.setProperty('--x', pos(a)); po.querySelector('b').textContent = r.t[state];
+        if (b === null || b === undefined) {
+          pb.hidden = true; sg.hidden = true;
+        } else {
+          pb.hidden = false; sg.hidden = false;
+          pb.style.setProperty('--x', pos(b)); pb.querySelector('b').textContent = r.tb[state];
+          sg.style.setProperty('--x1', pos(Math.min(a, b)));
+          sg.style.setProperty('--w', (Math.abs(a - b) / span * 100) + '%');
+        }
+        var g = li.querySelector('.gain'), gv = r.g[state];
+        g.textContent = gv ? gv.t : '';
+        g.className = 'gain' + (gv && gv.grey ? ' grey' : '') + (gv && gv.down ? ' down' : '');
+      });
+    }
+
+    host.querySelectorAll('.mt-chips button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        host.querySelectorAll('.mt-chips button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        state = b.dataset.col; draw();
+      });
+    });
+    draw();
+  }
+
+  /* ---- a paper figure opens full size ---- */
+  var fb = document.getElementById('fbox');
+  if (fb) {
+    var img = fb.querySelector('img'), ttl = fb.querySelector('.t');
+    document.querySelectorAll('.lower .figscroll').forEach(function (fs) {
+      var im = fs.querySelector('img');
+      if (!im) return;
+      fs.setAttribute('role', 'button');
+      fs.setAttribute('tabindex', '0');
+      fs.setAttribute('aria-label', 'Open this figure at full size');
+      var open = function () {
+        img.src = im.getAttribute('src'); img.alt = im.getAttribute('alt') || '';
+        var cap = fs.closest('figure') && fs.closest('figure').querySelector('figcaption');
+        ttl.textContent = cap ? cap.textContent.trim().slice(0, 120) : '';
+        if (fb.showModal) fb.showModal();
+      };
+      fs.addEventListener('click', function (e) { if (!e.target.closest('a')) open(); });
+      fs.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+    fb.querySelector('.fb-x').addEventListener('click', function () { fb.close(); });
+    fb.addEventListener('click', function (e) { if (e.target === fb) fb.close(); });
+  }
+})();
 </script>
 </body>
 </html>
