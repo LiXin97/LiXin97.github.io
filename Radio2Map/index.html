@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor</title>
+<meta name="description" content="Radio2Map fine-tunes an open-weight image editor with low-rank adapters to turn the power recorded along a few drives into samples of the 3D city at the scale of 16 m blocks.">
+<meta property="og:title" content="Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor">
+<meta property="og:description" content="Turning the power recorded along a few drives into samples of the 3D city, at the scale of 16 m blocks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lixin.ai/Radio2Map/">
+<meta property="og:image" content="https://lixin.ai/Radio2Map/static/teaser.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lixin.ai/Radio2Map/">
+<meta name="theme-color" content="#FAFBFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FAFBFC; --bg-alt:#F3F6F9; --surface:#FFFFFF; --surface-2:#F4F7FA;
+  --border:#E1E8EF; --border-strong:#C9D4DF;
+  --heading:#112B45; --text:#2A3F55; --muted:#56697D;
+  --teal:#148F86; --teal-ink:#0D6F67; --teal-wash:rgba(20,143,134,.09);
+  --code-bg:#0E1C2A; --code-fg:#D5E1EC;
+  --maxw:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E1620; --bg-alt:#131D29; --surface:#17222F; --surface-2:#1C2938;
+    --border:#263546; --border-strong:#35485D;
+    --heading:#EAF1F8; --text:#C7D5E3; --muted:#92A5B8;
+    --teal:#4FBFB2; --teal-ink:#7FD6CA; --teal-wash:rgba(79,191,178,.12);
+    --code-bg:#0A131D; --code-fg:#CBDAE8;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+a{color:var(--teal-ink)}
+.skip-link{position:absolute; left:-9999px}
+.skip-link:focus{left:16px; top:16px; background:var(--surface); padding:10px 14px; border-radius:8px; z-index:50}
+
+/* header */
+.topbar{
+  position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--border);
+}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:58px; gap:16px}
+.brand{font-weight:800; color:var(--heading); text-decoration:none; letter-spacing:-.01em}
+.topnav{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+.topnav a{color:var(--muted); text-decoration:none; font-size:15px; font-weight:550}
+.topnav a:hover{color:var(--teal-ink)}
+
+/* hero */
+.hero{padding:64px 0 28px; background:
+   radial-gradient(900px 420px at 18% -8%, var(--teal-wash), transparent 70%),
+   radial-gradient(760px 360px at 92% 2%, rgba(62,131,181,.10), transparent 72%);}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600;
+  color:var(--muted); background:var(--surface); border:1px solid var(--border);
+  border-radius:999px; padding:6px 14px; margin:0 0 20px;
+}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--teal)}
+h1{
+  margin:0 0 18px; color:var(--heading); font-weight:800; letter-spacing:-.025em;
+  font-size:clamp(30px, 4.6vw, 50px); line-height:1.12; max-width:17ch;
+}
+h1 .grad{color:var(--teal-ink)}
+.lede{margin:0 0 26px; font-size:clamp(17px,1.9vw,20px); color:var(--text); max-width:62ch}
+.authors{margin:0 0 6px; font-size:17.5px; font-weight:600; color:var(--heading); display:flex; flex-wrap:wrap; gap:4px 20px}
+.affils{margin:0 0 26px; font-size:15.5px; color:var(--muted)}
+.cta{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 6px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  font-size:15px; font-weight:650; border-radius:10px; padding:10px 16px;
+  border:1px solid var(--border-strong); color:var(--heading); background:var(--surface);
+}
+.btn:hover{border-color:var(--teal); color:var(--teal-ink)}
+.btn-soon{
+  color:var(--muted); background:var(--surface-2); border-style:dashed; cursor:default;
+}
+.btn-soon:hover{border-color:var(--border-strong); color:var(--muted)}
+.btn-soon .soon{font-weight:500; font-size:13px; opacity:.85}
+
+/* figure */
+.figwrap{padding:14px 0 10px}
+figure{
+  margin:0; background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; padding:18px; overflow:hidden;
+}
+figure img{display:block; width:100%; height:auto; border-radius:8px; background:#FFFFFF}
+figcaption{margin-top:14px; font-size:14.5px; line-height:1.6; color:var(--muted)}
+figcaption .lbl{
+  font-weight:700; color:var(--teal-ink); background:var(--teal-wash);
+  border-radius:5px; padding:2px 7px; margin-right:8px; font-size:12.5px; letter-spacing:.03em;
+}
+
+/* sections */
+section.band{padding:52px 0; border-top:1px solid var(--border)}
+section.band.alt{background:var(--bg-alt)}
+h2{
+  margin:0 0 18px; color:var(--heading); font-weight:750; letter-spacing:-.015em;
+  font-size:clamp(22px,2.6vw,29px); line-height:1.25;
+}
+.kicker{
+  display:block; font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--teal-ink); margin-bottom:10px;
+}
+.abstract{max-width:76ch; font-size:17px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:0 0 34px}
+.stat{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px}
+.stat .figs{margin:0 0 6px; font-size:clamp(24px,3.1vw,32px); font-weight:800; color:var(--heading); letter-spacing:-.02em}
+.stat .figs b{color:var(--teal-ink); font-weight:800}
+.stat .cap{margin:0; font-size:14.5px; line-height:1.55; color:var(--muted)}
+pre{
+  margin:0; background:var(--code-bg); color:var(--code-fg); border-radius:12px;
+  padding:18px 20px; overflow-x:auto; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px; line-height:1.65;
+}
+.note{margin:14px 0 0; font-size:14.5px; color:var(--muted)}
+
+footer{padding:34px 0 54px; border-top:1px solid var(--border); color:var(--muted); font-size:14.5px}
+footer a{color:var(--muted)}
+/* wide 4-panel figure: let it scroll instead of shrinking to illegibility */
+.figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.figscroll img{min-width:100%}
+.swipe{display:none; margin:10px 0 0; font-size:13.5px; color:var(--muted)}
+.swipe a{color:var(--teal-ink)}
+@media (max-width:860px){
+  .figscroll img{min-width:820px}
+  .swipe{display:block}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:40px 0 20px}
+  .topbar .wrap{height:auto; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:4px 14px}
+  .topnav{gap:14px}
+  .topnav a{font-size:14px}
+  figure{padding:12px; border-radius:13px}
+  h1{max-width:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Radio2Map</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#cite">Cite</a>
+      <a href="https://lixin.ai/">Author</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Radio2Map-Bench &middot; 50 cities on five continents &middot; 2026</p>
+    <h1><span class="grad">Radio2Map:</span> Reading 3D Cities from Sparse Radio Measurements with an Image Editor</h1>
+    <p class="lede">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing.</p>
+
+    <p class="authors">
+      <span><a href="https://lixin.ai/">Xin Li</a></span><span>Yiyang Zhu</span><span>Chau Yuen</span>
+    </p>
+    <p class="affils">Nanyang Technological University</p>
+
+    <div class="cta">
+      <span class="btn btn-soon">arXiv <span class="soon">&mdash; coming soon</span></span>
+      <span class="btn btn-soon">Code &amp; data <span class="soon">&mdash; coming soon</span></span>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+  </div>
+</section>
+
+<section class="figwrap" id="overview" aria-labelledby="h-overview">
+  <div class="wrap">
+    <h2 id="h-overview" class="sr-only" hidden>Overview</h2>
+    <figure>
+      <div class="figscroll">
+      <img src="static/teaser.png" alt="Four panels. (a) The power recorded along four drives through one city tile, with the transmitter marked. (b) The true 3D city beside one sample from a task-specific model and one from Radio2Map. (c) Streets near the transmitter coloured by the mean error between ray-traced power for each predicted city and for the true city. (d) A bar chart of forward-consistency skill on the three test sets.">
+      </div>
+      <figcaption><span class="lbl">Figure 1</span>From four drives in a held-out city (a), Radio2Map and the best task-specific model each sample 16 possible 3D cities; (b) shows one of each next to the true city at twice their scale. After ray tracing, each street near the transmitter (dashed box, half the tile width) is colored by its mean error to ray-traced power over the 16 samples (c), and (d) gives the forward-consistency (FC) skill per test set (empty tile 0%, true city 100%; ID: in-distribution).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/teaser.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="abstract" aria-labelledby="h-abstract">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <p class="figs"><b>41%</b>, <b>46%</b> and <b>35%</b></p>
+        <p class="cap">&hellip;of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network.</p>
+      </div>
+      <div class="stat">
+        <p class="figs"><b>2.34</b>, <b>4.86</b> and <b>2.75</b>&thinsp;m</p>
+        <p class="cap">The continuous ranked probability score (CRPS) on 16&nbsp;m blocks, against 2.77, 5.27 and 3.08&nbsp;m.</p>
+      </div>
+    </div>
+    <span class="kicker">Abstract</span>
+    <h2 id="h-abstract">Many different cities fit the same measurements.</h2>
+    <p class="abstract">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing. A receiver driven along a few streets records the power of a transmitter, but recovering 3D geometry from such sparse readings is ill-posed, since many different cities fit the same measurements. Most existing methods reduce this ambiguity by relying on known building footprints, small areas or binary layouts. This leads us to ask whether image editors can use their prior on urban scenes to narrow down the cities that fit the measurements. We introduce Radio2Map, which fine-tunes an image editor with open weights through low-rank adapters. Radio2Map turns the power along a few drives into samples of the 3D city at the scale of 16 m blocks. To test it, we build Radio2Map-Bench, which spans 50 cities on five continents, 39 of them test-only. We re-simulate each predicted city with a ray tracer to compare its power with ray-traced power on unseen streets. In distribution, in held-out cities and in new cities, Radio2Map closes 41%, 46% and 35% of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network. Its building heights are also more accurate: the continuous ranked probability score (CRPS) on 16 m blocks is 2.34, 4.86 and 2.75 m, against 2.77, 5.27 and 3.08 m. At the same training budget, it matches the power on unseen streets 7.4 dB more closely than the same model given only the measurement locations (6.2 dB in held-out cities). The gain persists under a simulator with diffraction. We will release the model, the benchmark, the simulator settings and the evaluation code.</p>
+  </div>
+</section>
+
+<section class="band alt" id="cite" aria-labelledby="h-cite">
+  <div class="wrap">
+    <span class="kicker">Citation</span>
+    <h2 id="h-cite">BibTeX</h2>
+<pre><code>@article{li2026radio2map,
+  title   = {Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor},
+  author  = {Li, Xin and Zhu, Yiyang and Yuen, Chau},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+    <p class="note">The arXiv identifier will be filled in when the preprint goes online.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Radio2Map &middot; Nanyang Technological University &middot; <a href="https://lixin.ai/">lixin.ai</a></p>
+  </div>
+</footer>
+</body>
+</html>
