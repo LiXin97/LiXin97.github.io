@@ -12,154 +12,296 @@
 <meta property="og:image" content="https://lixin.ai/Radio2Map/static/teaser.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lixin.ai/Radio2Map/">
-<meta name="theme-color" content="#FAFBFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B131C" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+/* ===== shared visual language for project pages ===== */
 :root{
-  --bg:#FAFBFC; --bg-alt:#F3F6F9; --surface:#FFFFFF; --surface-2:#F4F7FA;
-  --border:#E1E8EF; --border-strong:#C9D4DF;
-  --heading:#112B45; --text:#2A3F55; --muted:#56697D;
-  --teal:#148F86; --teal-ink:#0D6F67; --teal-wash:rgba(20,143,134,.09);
-  --code-bg:#0E1C2A; --code-fg:#D5E1EC;
-  --maxw:1080px;
+  --bg:#F7F9FB; --bg-alt:#EFF3F7; --surface:#FFFFFF; --surface-2:#F3F6F9;
+  --border:#E0E7EE; --border-strong:#C7D2DD;
+  --heading:#0F2740; --text:#2A3F55; --muted:#5A6D80;
+  --accent:#148F86; --accent-ink:#0B6C64; --accent-2:#3A7BC8;
+  --accent-wash:rgba(20,143,134,.10); --accent-2-wash:rgba(58,123,200,.10);
+  --shadow-1:0 1px 2px rgba(15,39,64,.05), 0 4px 14px rgba(15,39,64,.06);
+  --shadow-2:0 2px 6px rgba(15,39,64,.06), 0 18px 46px rgba(15,39,64,.12);
+  --code-bg:#0D1B29; --code-fg:#D3E0EC;
+  --hero-ink:rgba(20,143,134,.55);
+  --maxw:1100px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0E1620; --bg-alt:#131D29; --surface:#17222F; --surface-2:#1C2938;
-    --border:#263546; --border-strong:#35485D;
-    --heading:#EAF1F8; --text:#C7D5E3; --muted:#92A5B8;
-    --teal:#4FBFB2; --teal-ink:#7FD6CA; --teal-wash:rgba(79,191,178,.12);
-    --code-bg:#0A131D; --code-fg:#CBDAE8;
+    --bg:#0B131C; --bg-alt:#101A25; --surface:#141F2B; --surface-2:#192634;
+    --border:#233344; --border-strong:#324659;
+    --heading:#EBF2F9; --text:#C5D3E1; --muted:#8FA3B7;
+    --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
+    --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
+    --shadow-1:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 18px 46px rgba(0,0,0,.45);
+    --code-bg:#08111A; --code-fg:#C9D8E6;
+    --hero-ink:rgba(79,191,178,.55);
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:72px}
 body{
   margin:0; background:var(--bg); color:var(--text);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  font-size:17px; line-height:1.68; -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01";
 }
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
-a{color:var(--teal-ink)}
+a{color:var(--accent-ink)}
 .skip-link{position:absolute; left:-9999px}
-.skip-link:focus{left:16px; top:16px; background:var(--surface); padding:10px 14px; border-radius:8px; z-index:50}
+.skip-link:focus{left:16px; top:16px; background:var(--surface); padding:10px 14px; border-radius:8px; z-index:80}
 
-/* header */
+/* top bar + reading progress */
 .topbar{
-  position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(1.5) blur(12px); -webkit-backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s;
 }
-.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:58px; gap:16px}
-.brand{font-weight:800; color:var(--heading); text-decoration:none; letter-spacing:-.01em}
-.topnav{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
-.topnav a{color:var(--muted); text-decoration:none; font-size:15px; font-weight:550}
-.topnav a:hover{color:var(--teal-ink)}
+.topbar.scrolled{border-bottom-color:var(--border); box-shadow:0 6px 24px rgba(15,39,64,.05)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:60px; gap:18px}
+.brand{font-weight:800; color:var(--heading); text-decoration:none; letter-spacing:-.015em; display:flex; align-items:center; gap:9px; white-space:nowrap}
+.brand .mark{width:22px; height:22px; flex:none}
+.topnav{display:flex; gap:4px; align-items:center}
+.topnav a{
+  color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:560;
+  padding:6px 11px; border-radius:8px; transition:color .2s, background .2s; white-space:nowrap;
+}
+.topnav a:hover{color:var(--heading); background:var(--surface-2)}
+.topnav a.active{color:var(--accent-ink); background:var(--accent-wash)}
+.progress{position:absolute; left:0; bottom:-1px; height:2px; width:100%; transform-origin:0 50%; transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 
 /* hero */
-.hero{padding:64px 0 28px; background:
-   radial-gradient(900px 420px at 18% -8%, var(--teal-wash), transparent 70%),
-   radial-gradient(760px 360px at 92% 2%, rgba(62,131,181,.10), transparent 72%);}
+.hero{position:relative; overflow:hidden; padding:78px 0 120px;
+  background:
+   radial-gradient(1000px 480px at 12% -10%, var(--accent-wash), transparent 70%),
+   radial-gradient(820px 420px at 95% 0%, var(--accent-2-wash), transparent 72%);
+}
+.hero .wrap{position:relative; z-index:2}
+.hero-art{position:absolute; z-index:1; right:-60px; top:-30px; width:640px; height:640px; pointer-events:none; color:var(--hero-ink)}
+.hero-art .ring{fill:none; stroke:currentColor; stroke-width:1.2; transform-origin:430px 250px; opacity:0}
+.hero-art .grid line{stroke:currentColor; stroke-width:.6; opacity:.16}
+.hero-art .route{fill:none; stroke:var(--accent-2); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.55;
+  stroke-dasharray:900; stroke-dashoffset:0}
+.hero-art .tx{fill:var(--accent)}
+.hero-art .bldg{fill:currentColor; opacity:.10}
 .eyebrow{
   display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600;
-  color:var(--muted); background:var(--surface); border:1px solid var(--border);
-  border-radius:999px; padding:6px 14px; margin:0 0 20px;
+  color:var(--muted); background:color-mix(in srgb, var(--surface) 80%, transparent); border:1px solid var(--border);
+  border-radius:999px; padding:6px 14px; margin:0 0 22px; backdrop-filter:blur(6px);
 }
-.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--teal)}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent)}
 h1{
-  margin:0 0 18px; color:var(--heading); font-weight:800; letter-spacing:-.025em;
-  font-size:clamp(30px, 4.6vw, 50px); line-height:1.12; max-width:17ch;
+  margin:0 0 20px; color:var(--heading); font-weight:800; letter-spacing:-.03em;
+  font-size:clamp(32px, 5vw, 56px); line-height:1.08; max-width:18ch;
 }
-h1 .grad{color:var(--teal-ink)}
-.lede{margin:0 0 26px; font-size:clamp(17px,1.9vw,20px); color:var(--text); max-width:62ch}
-.authors{margin:0 0 6px; font-size:17.5px; font-weight:600; color:var(--heading); display:flex; flex-wrap:wrap; gap:4px 20px}
-.affils{margin:0 0 26px; font-size:15.5px; color:var(--muted)}
-.cta{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 6px}
+h1 .grad{background:linear-gradient(100deg,var(--accent) 10%,var(--accent-2) 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{margin:0 0 30px; font-size:clamp(17px,1.9vw,20.5px); color:var(--text); max-width:58ch}
+.authors{margin:0 0 6px; font-size:17.5px; font-weight:620; color:var(--heading); display:flex; flex-wrap:wrap; gap:4px 22px}
+.authors a{color:var(--heading); text-decoration:none; background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat; transition:background-size .3s var(--ease)}
+.authors a:hover{background-size:100% 2px}
+.affils{margin:0 0 28px; font-size:15.5px; color:var(--muted)}
+.cta{display:flex; flex-wrap:wrap; gap:10px}
 .btn{
   display:inline-flex; align-items:center; gap:8px; text-decoration:none;
-  font-size:15px; font-weight:650; border-radius:10px; padding:10px 16px;
+  font-size:15px; font-weight:650; border-radius:11px; padding:10px 17px;
   border:1px solid var(--border-strong); color:var(--heading); background:var(--surface);
+  transition:transform .2s var(--ease), box-shadow .2s, border-color .2s, color .2s;
 }
-.btn:hover{border-color:var(--teal); color:var(--teal-ink)}
-.btn-soon{
-  color:var(--muted); background:var(--surface-2); border-style:dashed; cursor:default;
-}
-.btn-soon:hover{border-color:var(--border-strong); color:var(--muted)}
+.btn svg{width:16px; height:16px; flex:none}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-1); border-color:var(--accent); color:var(--accent-ink)}
+.btn-primary{background:var(--heading); color:var(--bg); border-color:var(--heading)}
+.btn-primary:hover{color:var(--bg); border-color:var(--heading); background:color-mix(in srgb, var(--heading) 88%, var(--accent))}
+.btn-soon{color:var(--muted); background:var(--surface-2); border-style:dashed; cursor:default}
+.btn-soon:hover{transform:none; box-shadow:none; border-color:var(--border-strong); color:var(--muted)}
 .btn-soon .soon{font-weight:500; font-size:13px; opacity:.85}
 
-/* figure */
-.figwrap{padding:14px 0 10px}
+/* hero load-in (CSS only, does not wait for images) */
+.js .hero .rise{opacity:0; transform:translateY(14px); animation:rise .8s var(--ease) forwards}
+.js .hero .rise:nth-child(2){animation-delay:.08s}
+.js .hero .rise:nth-child(3){animation-delay:.16s}
+.js .hero .rise:nth-child(4){animation-delay:.24s}
+.js .hero .rise:nth-child(5){animation-delay:.30s}
+.js .hero .rise:nth-child(6){animation-delay:.36s}
+@keyframes rise{to{opacity:1; transform:none}}
+.js .rise-late{opacity:0; transform:translateY(18px); animation:rise .9s var(--ease) .42s forwards}
+.hero-art .ring{animation:ping 4.8s cubic-bezier(.3,.6,.4,1) infinite}
+.hero-art .ring.r2{animation-delay:1.6s}
+.hero-art .ring.r3{animation-delay:3.2s}
+@keyframes ping{0%{transform:scale(.08); opacity:.85} 80%{opacity:.12} 100%{transform:scale(1); opacity:0}}
+.hero-art .route{animation:drive 6s var(--ease) .4s both}
+@keyframes drive{from{stroke-dashoffset:900} to{stroke-dashoffset:0}}
+.eyebrow .dot{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)} 70%,100%{box-shadow:0 0 0 8px transparent}}
+
+/* teaser lifts out of the hero */
+.teaser{margin-top:-84px; position:relative; z-index:3; padding-bottom:12px}
+.teaser figure{box-shadow:var(--shadow-2)}
+
+/* figure cards */
 figure{
   margin:0; background:var(--surface); border:1px solid var(--border);
-  border-radius:16px; padding:18px; overflow:hidden;
+  border-radius:18px; padding:18px; overflow:hidden; position:relative;
+  box-shadow:var(--shadow-1); transition:box-shadow .3s var(--ease), transform .3s var(--ease);
 }
-figure img{display:block; width:100%; height:auto; border-radius:8px; background:#FFFFFF}
-figcaption{margin-top:14px; font-size:14.5px; line-height:1.6; color:var(--muted)}
+figure:hover{box-shadow:var(--shadow-2)}
+figure img{display:block; width:100%; height:auto; border-radius:9px; background:#FFFFFF; cursor:zoom-in}
+.zoom{
+  position:absolute; top:28px; right:28px; z-index:2; width:36px; height:36px; border-radius:10px;
+  display:grid; place-items:center; border:1px solid var(--border); background:color-mix(in srgb, var(--surface) 88%, transparent);
+  color:var(--heading); cursor:pointer; opacity:0; transform:scale(.92); transition:opacity .2s, transform .2s; backdrop-filter:blur(6px);
+}
+.zoom svg{width:17px; height:17px}
+figure:hover .zoom, .zoom:focus-visible{opacity:1; transform:none}
+figcaption{margin-top:15px; font-size:14.5px; line-height:1.62; color:var(--muted); max-width:92ch}
+figcaption b{color:var(--heading)}
 figcaption .lbl{
-  font-weight:700; color:var(--teal-ink); background:var(--teal-wash);
-  border-radius:5px; padding:2px 7px; margin-right:8px; font-size:12.5px; letter-spacing:.03em;
+  font-weight:700; color:var(--accent-ink); background:var(--accent-wash);
+  border-radius:6px; padding:2px 8px; margin-right:8px; font-size:12.5px; letter-spacing:.03em;
 }
-
-/* sections */
-section.band{padding:52px 0; border-top:1px solid var(--border)}
-section.band.alt{background:var(--bg-alt)}
-h2{
-  margin:0 0 18px; color:var(--heading); font-weight:750; letter-spacing:-.015em;
-  font-size:clamp(22px,2.6vw,29px); line-height:1.25;
-}
-.kicker{
-  display:block; font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--teal-ink); margin-bottom:10px;
-}
-.abstract{max-width:76ch; font-size:17px}
-.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:0 0 34px}
-.stat{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px}
-.stat .figs{margin:0 0 6px; font-size:clamp(24px,3.1vw,32px); font-weight:800; color:var(--heading); letter-spacing:-.02em}
-.stat .figs b{color:var(--teal-ink); font-weight:800}
-.stat .cap{margin:0; font-size:14.5px; line-height:1.55; color:var(--muted)}
-pre{
-  margin:0; background:var(--code-bg); color:var(--code-fg); border-radius:12px;
-  padding:18px 20px; overflow-x:auto; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:13.5px; line-height:1.65;
-}
-.note{margin:14px 0 0; font-size:14.5px; color:var(--muted)}
-
-footer{padding:34px 0 54px; border-top:1px solid var(--border); color:var(--muted); font-size:14.5px}
-footer a{color:var(--muted)}
-/* extra figures */
-figure.sub{margin:0 0 22px}
-figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
-.lead-p{max-width:76ch; font-size:17px; margin:0 0 24px}
-/* wide 4-panel figure: let it scroll instead of shrinking to illegibility */
-.figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+figure.sub{margin:0 0 26px}
+figure.narrow{max-width:840px; margin-left:auto; margin-right:auto}
+.figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:9px}
 .figscroll img{min-width:100%}
 .swipe{display:none; margin:10px 0 0; font-size:13.5px; color:var(--muted)}
-.swipe a{color:var(--teal-ink)}
-@media (max-width:860px){
+.swipe a{color:var(--accent-ink)}
+
+/* sections */
+section.band{padding:84px 0}
+section.band.alt{background:var(--bg-alt)}
+section.band + section.band{border-top:1px solid var(--border)}
+h2{
+  margin:0 0 22px; color:var(--heading); font-weight:780; letter-spacing:-.022em;
+  font-size:clamp(25px,3vw,36px); line-height:1.18; max-width:28ch;
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-ink); margin-bottom:12px;
+}
+.kicker .n{font-family:"JetBrains Mono",ui-monospace,monospace; letter-spacing:0; font-weight:500; color:var(--muted)}
+.kicker::after{content:""; width:36px; height:1px; background:currentColor; opacity:.5}
+.abstract{max-width:74ch; font-size:17.5px; margin:0}
+.lead-p{max-width:74ch; font-size:17.5px; margin:0 0 30px}
+
+/* headline numbers */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin:0 0 56px}
+.stat{
+  position:relative; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px 26px 22px;
+  box-shadow:var(--shadow-1); overflow:hidden;
+}
+.stat::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.stat .figs{margin:0 0 8px; font-size:clamp(26px,3.3vw,36px); font-weight:800; color:var(--heading); letter-spacing:-.025em; line-height:1.15; font-variant-numeric:tabular-nums}
+.stat .figs b{color:var(--accent-ink); font-weight:800}
+.stat .cap{margin:0; font-size:14.5px; line-height:1.58; color:var(--muted)}
+
+/* segmented tabs */
+.tabs{display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); margin:0 0 22px}
+.tabs button{
+  font:inherit; font-size:14.5px; font-weight:620; color:var(--muted); background:transparent; border:0;
+  padding:8px 16px; border-radius:9px; cursor:pointer; transition:color .2s, background .25s, box-shadow .25s;
+}
+.tabs button:hover{color:var(--heading)}
+.tabs button[aria-selected="true"]{color:var(--heading); background:var(--surface); box-shadow:var(--shadow-1)}
+.tabpanel[hidden]{display:none}
+.tabpanel.enter{animation:fadein .45s var(--ease)}
+@keyframes fadein{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+/* code */
+.codebox{position:relative}
+pre{
+  margin:0; background:var(--code-bg); color:var(--code-fg); border-radius:14px;
+  padding:22px 24px; overflow-x:auto; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px; line-height:1.7; box-shadow:var(--shadow-1);
+}
+.copy{
+  position:absolute; top:12px; right:12px; font:inherit; font-size:13px; font-weight:600; color:#D3E0EC;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:8px; padding:5px 11px; cursor:pointer;
+  transition:background .2s;
+}
+.copy:hover{background:rgba(255,255,255,.16)}
+.note{margin:14px 0 0; font-size:14.5px; color:var(--muted)}
+
+footer{padding:40px 0 60px; border-top:1px solid var(--border); color:var(--muted); font-size:14.5px}
+footer a{color:var(--muted)}
+.totop{
+  position:fixed; right:22px; bottom:22px; z-index:45; width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; background:var(--surface); color:var(--heading); border:1px solid var(--border);
+  box-shadow:var(--shadow-2); text-decoration:none; opacity:0; transform:translateY(10px); pointer-events:none;
+  transition:opacity .3s, transform .3s var(--ease);
+}
+.totop.show{opacity:1; transform:none; pointer-events:auto}
+.totop svg{width:18px; height:18px}
+
+/* lightbox */
+dialog.lb{
+  width:min(96vw,1680px); max-width:none; max-height:94vh; padding:0; border:0; border-radius:16px;
+  background:var(--surface); color:var(--text); box-shadow:0 30px 90px rgba(0,0,0,.45); overflow:hidden;
+}
+dialog.lb::backdrop{background:rgba(6,12,20,.72); backdrop-filter:blur(4px)}
+dialog.lb[open]{animation:lbin .3s var(--ease)}
+@keyframes lbin{from{opacity:0; transform:scale(.97)} to{opacity:1; transform:none}}
+.lb-body{max-height:94vh; overflow:auto; padding:18px}
+.lb-body img{display:block; width:100%; height:auto; background:#fff; border-radius:8px}
+.lb-cap{margin:14px 2px 2px; font-size:14.5px; color:var(--muted); line-height:1.6}
+.lb-close{
+  position:absolute; top:12px; right:12px; width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); color:var(--heading); font-size:22px; line-height:1; cursor:pointer; box-shadow:var(--shadow-1);
+}
+
+/* scroll reveal: only hidden when JS runs, so a reader without JS sees everything */
+.js .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.js .reveal.in{opacity:1; transform:none}
+
+@media (max-width:900px){
   .figscroll img{min-width:820px}
   .swipe{display:block}
+  .hero-art{right:-220px; top:-60px; opacity:.6}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .hero{padding:40px 0 20px}
-  .topbar .wrap{height:auto; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:4px 14px}
-  .topnav{gap:14px}
-  .topnav a{font-size:14px}
-  figure{padding:12px; border-radius:13px}
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 96px}
+  .topbar .wrap{height:54px}
+  .topnav{overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{font-size:13.5px; padding:5px 8px}
+  .brand .txt{display:none}
+  section.band{padding:56px 0}
+  figure{padding:12px; border-radius:14px}
+  .zoom{display:none}
   h1{max-width:none}
+  .hero-art{right:-300px; top:-120px; opacity:.45}
+  .stats{grid-template-columns:1fr}
+  .lb-body{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .js .reveal{opacity:1; transform:none}
+  .js .hero .rise, .js .rise-late{opacity:1; transform:none}
+  .hero-art .ring{opacity:.25; transform:scale(.6)}
+  .hero-art .ring.r2{transform:scale(.8); opacity:.15}
+  .hero-art .ring.r3{transform:scale(1); opacity:.08}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="wrap">
-    <a class="brand" href="#top">Radio2Map</a>
+    <a class="brand" href="#top" aria-label="Radio2Map, back to top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="var(--accent)"/><circle cx="12" cy="12" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6" opacity=".55"/><circle cx="12" cy="12" r="11" fill="none" stroke="var(--accent-2)" stroke-width="1.4" opacity=".35"/></svg>
+      <span class="txt">Radio2Map</span>
+    </a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#overview">Overview</a>
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#benchmark">Benchmark</a>
@@ -169,35 +311,51 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
       <a href="https://lixin.ai/">Author</a>
     </nav>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
 
 <section class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 640 640" aria-hidden="true">
+    <g class="grid">
+      <line x1="40" y1="120" x2="620" y2="120"/><line x1="40" y1="250" x2="620" y2="250"/><line x1="40" y1="380" x2="620" y2="380"/><line x1="40" y1="510" x2="620" y2="510"/>
+      <line x1="170" y1="20" x2="170" y2="620"/><line x1="300" y1="20" x2="300" y2="620"/><line x1="430" y1="20" x2="430" y2="620"/><line x1="560" y1="20" x2="560" y2="620"/>
+    </g>
+    <g>
+      <rect class="bldg" x="186" y="136" width="96" height="98" rx="4"/><rect class="bldg" x="316" y="136" width="98" height="52" rx="4"/>
+      <rect class="bldg" x="446" y="136" width="98" height="98" rx="4"/><rect class="bldg" x="186" y="266" width="44" height="98" rx="4"/>
+      <rect class="bldg" x="240" y="266" width="44" height="98" rx="4"/><rect class="bldg" x="446" y="266" width="98" height="40" rx="4"/>
+      <rect class="bldg" x="316" y="396" width="98" height="98" rx="4"/><rect class="bldg" x="186" y="396" width="98" height="60" rx="4"/>
+      <rect class="bldg" x="446" y="396" width="98" height="98" rx="4"/>
+    </g>
+    <circle class="ring" cx="430" cy="250" r="300"/>
+    <circle class="ring r2" cx="430" cy="250" r="300"/>
+    <circle class="ring r3" cx="430" cy="250" r="300"/>
+    <path class="route" d="M60 380 H300 V120 H560 V510 H170 V250"/>
+    <circle class="tx" cx="430" cy="250" r="6"/>
+  </svg>
   <div class="wrap">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Radio2Map-Bench &middot; 50 cities on five continents &middot; 2026</p>
-    <h1><span class="grad">Radio2Map:</span> Reading 3D Cities from Sparse Radio Measurements with an Image Editor</h1>
-    <p class="lede">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing.</p>
-
-    <p class="authors">
+    <p class="eyebrow rise"><span class="dot" aria-hidden="true"></span>Radio2Map-Bench &middot; 50 cities on five continents &middot; 2026</p>
+    <h1 class="rise"><span class="grad">Radio2Map:</span> Reading 3D Cities from Sparse Radio Measurements with an Image Editor</h1>
+    <p class="lede rise">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing.</p>
+    <p class="authors rise">
       <span><a href="https://lixin.ai/">Xin Li</a></span><span>Yiyang Zhu</span><span>Chau Yuen</span>
     </p>
-    <p class="affils">Nanyang Technological University</p>
-
-    <div class="cta">
-      <span class="btn btn-soon">arXiv <span class="soon">&mdash; coming soon</span></span>
-      <span class="btn btn-soon">Code &amp; data <span class="soon">&mdash; coming soon</span></span>
-      <a class="btn" href="#cite">BibTeX</a>
+    <p class="affils rise">Nanyang Technological University</p>
+    <div class="cta rise">
+      <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>arXiv <span class="soon">&mdash; coming soon</span></span>
+      <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code &amp; data <span class="soon">&mdash; coming soon</span></span>
+      <a class="btn btn-primary" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v2c-3 0-4-2-4-5zM13 7h4v4h-3c0 2 1 3 3 3v2c-3 0-4-2-4-5z"/></svg>BibTeX</a>
     </div>
   </div>
 </section>
 
-<section class="figwrap" id="overview" aria-labelledby="h-overview">
+<section class="teaser" id="overview" aria-label="Overview figure">
   <div class="wrap">
-    <h2 id="h-overview" class="sr-only" hidden>Overview</h2>
-    <figure>
+    <figure class="rise-late">
       <div class="figscroll">
-      <img src="static/teaser.png" alt="Four panels. (a) The power recorded along four drives through one city tile, with the transmitter marked. (b) The true 3D city beside one sample from a task-specific model and one from Radio2Map. (c) Streets near the transmitter coloured by the mean error between ray-traced power for each predicted city and for the true city. (d) A bar chart of forward-consistency skill on the three test sets.">
+      <img src="static/teaser.png" fetchpriority="high" alt="Four panels. (a) The power recorded along four drives through one city tile, with the transmitter marked. (b) The true 3D city beside one sample from a task-specific model and one from Radio2Map. (c) Streets near the transmitter coloured by the mean error between ray-traced power for each predicted city and for the true city. (d) A bar chart of forward-consistency skill on the three test sets.">
       </div>
       <figcaption><span class="lbl">Figure 1</span>From four drives in a held-out city (a), Radio2Map and the best task-specific model each sample 16 possible 3D cities; (b) shows one of each next to the true city at twice their scale. After ray tracing, each street near the transmitter (dashed box, half the tile width) is colored by its mean error to ray-traced power over the 16 samples (c), and (d) gives the forward-consistency (FC) skill per test set (empty tile 0%, true city 100%; ID: in-distribution).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/teaser.png">open it full size</a>.</p>
@@ -208,26 +366,30 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
 <section class="band" id="abstract" aria-labelledby="h-abstract">
   <div class="wrap">
     <div class="stats">
-      <div class="stat">
-        <p class="figs"><b>41%</b>, <b>46%</b> and <b>35%</b></p>
+      <div class="stat reveal">
+        <p class="figs"><b data-count>41%</b>, <b data-count>46%</b> and <b data-count>35%</b></p>
         <p class="cap">&hellip;of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network.</p>
       </div>
-      <div class="stat">
-        <p class="figs"><b>2.34</b>, <b>4.86</b> and <b>2.75</b>&thinsp;m</p>
+      <div class="stat reveal">
+        <p class="figs"><b data-count>2.34</b>, <b data-count>4.86</b> and <b data-count>2.75</b>&thinsp;m</p>
         <p class="cap">The continuous ranked probability score (CRPS) on 16&nbsp;m blocks, against 2.77, 5.27 and 3.08&nbsp;m.</p>
       </div>
     </div>
-    <span class="kicker">Abstract</span>
-    <h2 id="h-abstract">Many different cities fit the same measurements.</h2>
-    <p class="abstract">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing. A receiver driven along a few streets records the power of a transmitter, but recovering 3D geometry from such sparse readings is ill-posed, since many different cities fit the same measurements. Most existing methods reduce this ambiguity by relying on known building footprints, small areas or binary layouts. This leads us to ask whether image editors can use their prior on urban scenes to narrow down the cities that fit the measurements. We introduce Radio2Map, which fine-tunes an image editor with open weights through low-rank adapters. Radio2Map turns the power along a few drives into samples of the 3D city at the scale of 16 m blocks. To test it, we build Radio2Map-Bench, which spans 50 cities on five continents, 39 of them test-only. We re-simulate each predicted city with a ray tracer to compare its power with ray-traced power on unseen streets. In distribution, in held-out cities and in new cities, Radio2Map closes 41%, 46% and 35% of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network. Its building heights are also more accurate: the continuous ranked probability score (CRPS) on 16 m blocks is 2.34, 4.86 and 2.75 m, against 2.77, 5.27 and 3.08 m. At the same training budget, it matches the power on unseen streets 7.4 dB more closely than the same model given only the measurement locations (6.2 dB in held-out cities). The gain persists under a simulator with diffraction. We will release the model, the benchmark, the simulator settings and the evaluation code.</p>
+    <div class="reveal">
+      <span class="kicker"><span class="n">01</span>Abstract</span>
+      <h2 id="h-abstract">Many different cities fit the same measurements.</h2>
+      <p class="abstract">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing. A receiver driven along a few streets records the power of a transmitter, but recovering 3D geometry from such sparse readings is ill-posed, since many different cities fit the same measurements. Most existing methods reduce this ambiguity by relying on known building footprints, small areas or binary layouts. This leads us to ask whether image editors can use their prior on urban scenes to narrow down the cities that fit the measurements. We introduce Radio2Map, which fine-tunes an image editor with open weights through low-rank adapters. Radio2Map turns the power along a few drives into samples of the 3D city at the scale of 16 m blocks. To test it, we build Radio2Map-Bench, which spans 50 cities on five continents, 39 of them test-only. We re-simulate each predicted city with a ray tracer to compare its power with ray-traced power on unseen streets. In distribution, in held-out cities and in new cities, Radio2Map closes 41%, 46% and 35% of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network. Its building heights are also more accurate: the continuous ranked probability score (CRPS) on 16 m blocks is 2.34, 4.86 and 2.75 m, against 2.77, 5.27 and 3.08 m. At the same training budget, it matches the power on unseen streets 7.4 dB more closely than the same model given only the measurement locations (6.2 dB in held-out cities). The gain persists under a simulator with diffraction. We will release the model, the benchmark, the simulator settings and the evaluation code.</p>
+    </div>
   </div>
 </section>
 
 <section class="band alt" id="method" aria-labelledby="h-method">
   <div class="wrap">
-    <span class="kicker">Method</span>
-    <h2 id="h-method">Radio2Map reads a city as an image edit.</h2>
-    <figure class="sub">
+    <div class="reveal">
+      <span class="kicker"><span class="n">02</span>Method</span>
+      <h2 id="h-method">Radio2Map reads a city as an image edit.</h2>
+    </div>
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/method.png" loading="lazy" alt="Pipeline diagram: the route power is drawn as a reference image by a color interface, encoded and passed with a task instruction to a frozen diffusion transformer with trainable LoRA adapters, which outputs 16 RGB edits that a color decoder turns into height fields."></div>
       <figcaption>A color interface draws the powers measured along the routes as an image for a frozen editor; only its LoRA adapters are trained, and its <i>K</i> outputs decode to building heights.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
@@ -237,20 +399,22 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
 
 <section class="band" id="benchmark" aria-labelledby="h-benchmark">
   <div class="wrap">
-    <span class="kicker">Benchmark</span>
-    <h2 id="h-benchmark">Radio2Map-Bench</h2>
-    <p class="lead-p">Radio2Map-Bench pairs every city tile with ray-traced radio maps and measurement routes, so every city that a method reads is scored against the true heights and can be re-simulated.</p>
-    <figure class="sub">
+    <div class="reveal">
+      <span class="kicker"><span class="n">03</span>Benchmark</span>
+      <h2 id="h-benchmark">Radio2Map-Bench</h2>
+      <p class="lead-p">Radio2Map-Bench pairs every city tile with ray-traced radio maps and measurement routes, so every city that a method reads is scored against the true heights and can be re-simulated.</p>
+    </div>
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/overview.png" loading="lazy" alt="(a) A world map of the 50 cities marked as in-distribution, held-out or new test-only cities, with a bar chart of tiles per city. (b) A held-out Philadelphia tile with its four given drives, and the ray-traced power of the true city. (c) One Radio2Map sample of the same tile and its ray-traced power, with the median power error on held-out streets between them."></div>
       <figcaption><b>Radio2Map-Bench.</b> (a) ID, held-out and new cities; (b) a held-out tile where Radio2Map gains most, with four given drives; (c) our sample. Bottom row: both cities ray-traced to check that ours reproduces the true power; FC is the median |&Delta;<i>P</i>| on held-out streets.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/overview.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub narrow">
+    <figure class="sub narrow reveal">
       <div class="figscroll"><img src="static/routes_signal.png" loading="lazy" alt="Two rows, Philadelphia and Tokyo. Left: building heights and the transmitter. Middle: the ray-traced received power map. Right: the powers recorded along the four given drives."></div>
       <figcaption><b>What the model receives.</b> For two held-out-city tiles (Philadelphia, Tokyo): building heights and the transmitter (left), the ray-traced received power of that transmitter (middle), and the powers recorded on the four given drives, which together with their mask form the inverse input (right; darker is stronger, clipped to [&minus;120,&nbsp;&minus;70]&nbsp;dBm). The transmitter is marked for the reader only; it is not part of the standard inverse input.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/routes_signal.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub narrow">
+    <figure class="sub narrow reveal">
       <div class="figscroll"><img src="static/routes_gallery.png" loading="lazy" alt="A grid of twelve map tiles from cities including Paris, London, Tokyo, Singapore, Manhattan, Shanghai, Beijing, Boston and Berlin, each showing four orange drive routes over grey building footprints."></div>
       <figcaption><b>Measurement drives across cities.</b> The four given drives (orange) over building footprints (grey) in twelve tiles from eleven cities (&dagger;&nbsp;held-out city). Each tile is 256&nbsp;&times;&nbsp;256&nbsp;m with north up; below each tile, the fraction of pixels the drives visit and their total length.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/routes_gallery.png">open it full size</a>.</p>
@@ -260,24 +424,26 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
 
 <section class="band alt" id="results" aria-labelledby="h-results">
   <div class="wrap">
-    <span class="kicker">Results</span>
-    <h2 id="h-results">Radio2Map is more accurate on most tiles.</h2>
-    <figure class="sub">
+    <div class="reveal">
+      <span class="kicker"><span class="n">04</span>Results</span>
+      <h2 id="h-results">Radio2Map is more accurate on most tiles.</h2>
+    </div>
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/tilescatter.png" loading="lazy" alt="Two log-log scatter plots of block CRPS per tile, task-specific model on the x axis and Radio2Map on the y axis, for held-out cities and for new cities; most points lie below the diagonal."></div>
       <figcaption>Block CRPS per tile of the strongest task-specific model (<i>x</i>) and Radio2Map (<i>y</i>) on all 2,606 held-out-city (a) and 2,592 new-city tiles (b); dots below the diagonal favor Radio2Map.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/tilescatter.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub">
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/findings.png" loading="lazy" alt="(a) Block CRPS against training GPU-hours for Radio2Map and for diffusion models trained from scratch, in distribution and in held-out cities. (b) The share of tiles whose CRPS gain from the powers exceeds a threshold."></div>
       <figcaption><b>What helps reading.</b> (a) Block CRPS against training GPU-hours of Radio2Map (blue) and of diffusion from scratch (grey; rightmost: a 1.0B U-Net at 1,723 GPU-hours); (b) share of tiles whose CRPS gain from the powers exceeds <i>x</i>. Solid: in distribution; dashed: held-out cities.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/findings.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub">
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/density.png" loading="lazy" alt="(a) Block CRPS of Radio2Map against the number of samples K. (b) Block CRPS against the number of given drives, for Radio2Map and for the locations-only model."></div>
       <figcaption><b>Samples and drives.</b> Block CRPS of Radio2Map (blue) against (a) the number of samples <i>K</i> and (b) the number of given drives, where grey is the locations-only model. Filled: in distribution; open: held-out cities.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/density.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub">
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/blockscale.png" loading="lazy" alt="Block CRPS against block size from 1 m to 256 m, in distribution and in held-out cities, for Radio2Map, Occupancy then height, other ranked models, an empty tile and another tile."></div>
       <figcaption>Block CRPS against block size, from one pixel (1&nbsp;m) to the whole tile (256&nbsp;m); bands are 95% intervals for Radio2Map and &ldquo;Occupancy, then height&rdquo;. Radio2Map is lowest at every block size; at 256&nbsp;m in held-out cities three ranked models are statistically tied with it.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/blockscale.png">open it full size</a>.</p>
@@ -287,31 +453,44 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
 
 <section class="band" id="gallery" aria-labelledby="h-gallery">
   <div class="wrap">
-    <span class="kicker">Gallery</span>
-    <h2 id="h-gallery">Reading held-out cities.</h2>
-    <figure class="sub narrow">
-      <div class="figscroll"><img src="static/gallery_heldout.png" loading="lazy" alt="Four held-out tiles from Paris, Tokyo and Philadelphia. Columns: the drives over the true city, Occupancy then height, Radio2Map, and a map of 16 m blocks colored by which model is better."></div>
-      <figcaption>Tiles from among those where Radio2Map gains most over Occupancy, then height; grey lines: true buildings; numbers: block CRPS (lower in bold). Right: the better model per 16&nbsp;m block (blue: Radio2Map; grey: Occupancy, then height; white: tie).</figcaption>
-      <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_heldout.png">open it full size</a>.</p>
-    </figure>
-    <figure class="sub">
-      <div class="figscroll"><img src="static/gallery_newcities.png" loading="lazy" alt="Eight pairs of tiles, one per region: Stockholm, S&atilde;o Paulo, Johannesburg, Bangkok, Hong Kong, Istanbul, Delhi and Vancouver. Each pair shows the true city with its drives and a Radio2Map sample."></div>
-      <figcaption><b>Reading cities in new regions.</b> One tile per region of the 36 test-only cities, picked by one rule: the true city with the given drives (left) and a sample of Radio2Map (right).</figcaption>
-      <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_newcities.png">open it full size</a>.</p>
-    </figure>
+    <div class="reveal">
+      <span class="kicker"><span class="n">05</span>Gallery</span>
+      <h2 id="h-gallery">Reading held-out cities.</h2>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Gallery">
+      <button role="tab" id="tab-heldout" aria-controls="panel-heldout" aria-selected="true">Held-out cities</button>
+      <button role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" tabindex="-1">New cities</button>
+    </div>
+    <div class="tabpanel" id="panel-heldout" role="tabpanel" aria-labelledby="tab-heldout">
+      <figure class="sub narrow reveal">
+        <div class="figscroll"><img src="static/gallery_heldout.png" loading="lazy" alt="Four held-out tiles from Paris, Tokyo and Philadelphia. Columns: the drives over the true city, Occupancy then height, Radio2Map, and a map of 16 m blocks colored by which model is better."></div>
+        <figcaption>Tiles from among those where Radio2Map gains most over Occupancy, then height; grey lines: true buildings; numbers: block CRPS (lower in bold). Right: the better model per 16&nbsp;m block (blue: Radio2Map; grey: Occupancy, then height; white: tie).</figcaption>
+        <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_heldout.png">open it full size</a>.</p>
+      </figure>
+    </div>
+    <div class="tabpanel" id="panel-new" role="tabpanel" aria-labelledby="tab-new" hidden>
+      <figure class="sub">
+        <div class="figscroll"><img src="static/gallery_newcities.png" loading="lazy" alt="Eight pairs of tiles, one per region: Stockholm, S&atilde;o Paulo, Johannesburg, Bangkok, Hong Kong, Istanbul, Delhi and Vancouver. Each pair shows the true city with its drives and a Radio2Map sample."></div>
+        <figcaption><b>Reading cities in new regions.</b> One tile per region of the 36 test-only cities, picked by one rule: the true city with the given drives (left) and a sample of Radio2Map (right).</figcaption>
+        <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_newcities.png">open it full size</a>.</p>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section class="band alt" id="cite" aria-labelledby="h-cite">
-  <div class="wrap">
-    <span class="kicker">Citation</span>
+  <div class="wrap reveal">
+    <span class="kicker"><span class="n">06</span>Citation</span>
     <h2 id="h-cite">BibTeX</h2>
-<pre><code>@article{li2026radio2map,
+    <div class="codebox">
+<pre><code id="bib">@article{li2026radio2map,
   title   = {Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor},
   author  = {Li, Xin and Zhu, Yiyang and Yuen, Chau},
   journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year    = {2026}
 }</code></pre>
+      <button class="copy" type="button" data-copy="bib" hidden>Copy</button>
+    </div>
     <p class="note">The arXiv identifier will be filled in when the preprint goes online.</p>
   </div>
 </section>
@@ -323,5 +502,111 @@ figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
     <p>Radio2Map &middot; Nanyang Technological University &middot; <a href="https://lixin.ai/">lixin.ai</a></p>
   </div>
 </footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<dialog class="lb" id="lb" aria-label="Figure, full size">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-body"><img id="lb-img" alt=""><p class="lb-cap" id="lb-cap"></p></div>
+</dialog>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = document;
+
+  /* scroll reveal */
+  var rv = d.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* headline numbers count up once; the final text is in the HTML, so it is right without JS */
+  if (!reduce && 'IntersectionObserver' in window){
+    var nums = d.querySelectorAll('[data-count]');
+    nums.forEach(function(el){
+      var t = el.textContent, m = t.match(/^([\d.]+)(.*)$/); if(!m) return;
+      el.dataset.final = t; el.dataset.v = m[1]; el.dataset.suf = m[2];
+      el.dataset.dec = (m[1].split('.')[1]||'').length;
+    });
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io2.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(function(el){
+          var v = parseFloat(el.dataset.v), dec = +el.dataset.dec, suf = el.dataset.suf, t0 = null, dur = 1100;
+          function step(ts){ if(t0===null) t0 = ts; var p = Math.min(1,(ts-t0)/dur), k = 1-Math.pow(1-p,3);
+            el.textContent = (v*k).toFixed(dec)+suf; if(p<1) requestAnimationFrame(step); else el.textContent = el.dataset.final; }
+          requestAnimationFrame(step);
+        });
+      });
+    }, {threshold:0.5});
+    d.querySelectorAll('.stat').forEach(function(s){ io2.observe(s); });
+  }
+
+  /* top bar: border, reading progress, active section, back-to-top */
+  var bar = d.getElementById('topbar'), prog = d.getElementById('progress'), top = d.getElementById('totop');
+  var links = [].slice.call(d.querySelectorAll('.topnav a[href^="#"]'));
+  var secs = links.map(function(a){ return d.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY, h = d.documentElement.scrollHeight - innerHeight;
+    bar.classList.toggle('scrolled', y > 8);
+    prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y/h) : 0) + ')';
+    top.classList.toggle('show', y > 900);
+    var cur = -1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i === cur); });
+    ticking = false;
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* gallery tabs */
+  var tabs = [].slice.call(d.querySelectorAll('[role="tab"]'));
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab, p = d.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+      if(on){ p.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+        if(!reduce){ p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } }
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(k){ var n = tabs[(i + k + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+
+  /* lightbox: click a figure to see it full size */
+  var lb = d.getElementById('lb'), lbImg = d.getElementById('lb-img'), lbCap = d.getElementById('lb-cap');
+  if (lb && typeof lb.showModal === 'function'){
+    var zoomSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    d.querySelectorAll('main figure').forEach(function(f){
+      var img = f.querySelector('img'), cap = f.querySelector('figcaption'); if(!img) return;
+      function open(){ lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.innerHTML = cap ? cap.innerHTML : ''; lb.showModal(); }
+      img.addEventListener('click', open);
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'zoom'; b.setAttribute('aria-label','View figure full size'); b.innerHTML = zoomSvg;
+      b.addEventListener('click', open); f.appendChild(b);
+    });
+    lb.querySelector('.lb-close').addEventListener('click', function(){ lb.close(); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
+  }
+
+  /* copy BibTeX */
+  d.querySelectorAll('[data-copy]').forEach(function(b){
+    if(!navigator.clipboard) return; b.hidden = false;
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(d.getElementById(b.dataset.copy).textContent).then(function(){
+        b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
