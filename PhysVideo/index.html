@@ -741,6 +741,13 @@ details.full figure.sub{margin:0}
 
 /* grey that carries meaning (interval includes 0 / no value), kept apart from the accent */
 .mt-rows .gain.grey{color:#8697AB}
+
+/* the headline number fades and lifts in; its text never changes (tools/pv_numbers.py).  The
+   resting state is visible, so a reader sees the numbers whether or not the entrance ever plays --
+   no JS, no IntersectionObserver, reduced motion, or a callback that simply does not run. */
+@keyframes numIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.js .bcard.num-in .bnum{animation:numIn .55s var(--ease) both}
+@media (prefers-reduced-motion:reduce){ .js .bcard.num-in .bnum{animation:none} }
 </style>
 </head>
 <body>
@@ -1176,25 +1183,17 @@ details.full figure.sub{margin:0}
     rv.forEach(function(el){ io.observe(el); });
   } else { rv.forEach(function(el){ el.classList.add('in'); }); }
 
-  /* headline numbers count up once; the final text is in the HTML, so it is right without JS */
+  /* headline numbers never animate: the value in the HTML is the value on screen, at every moment,
+     so no screenshot of this page can show a number the paper does not have.  The card still has an
+     entrance -- the number fades and lifts into place -- which moves the element, not the value. */
   if (!reduce && 'IntersectionObserver' in window){
-    d.querySelectorAll('[data-count]').forEach(function(el){
-      var t = el.textContent, m = t.match(/^([\d.]+)(.*)$/); if(!m) return;
-      el.dataset.final = t; el.dataset.v = m[1]; el.dataset.suf = m[2]; el.dataset.dec = (m[1].split('.')[1]||'').length;
-    });
     var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return; io2.unobserve(e.target);
-        e.target.querySelectorAll('[data-count]').forEach(function(el){
-          if(!el.dataset.final) return;
-          var v = parseFloat(el.dataset.v), dec = +el.dataset.dec, suf = el.dataset.suf, t0 = null, dur = 1300;
-          function step(ts){ if(t0===null) t0 = ts; var p = Math.min(1,(ts-t0)/dur), k = 1-Math.pow(1-p,3);
-            el.textContent = (v*k).toFixed(dec)+suf; if(p<1) requestAnimationFrame(step); else el.textContent = el.dataset.final; }
-          requestAnimationFrame(step);
-        });
-      });
-    }, {threshold:0.4});
+      es.forEach(function(e){ if(e.isIntersecting){ io2.unobserve(e.target); e.target.classList.add('num-in'); } });
+    }, {threshold:0.15});   /* the tall card is 505 px: at 0.4 it needs 202 px on screen before it plays */
     d.querySelectorAll('.bcard').forEach(function(s){ io2.observe(s); });
+  } else {
+    /* no observer, or the reader asked for less motion: the numbers are simply there */
+    d.querySelectorAll('.bcard').forEach(function(s){ s.classList.add('num-in'); });
   }
 
   /* chapter rail, built from the sections */
