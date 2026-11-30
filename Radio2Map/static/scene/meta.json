@@ -1,0 +1,19 @@
+{
+ "tile": "paris/paris_00611",
+ "figure": "Figure 1",
+ "cells": 128,
+ "cell_m": 2,
+ "height_step_m": 0.25,
+ "height_cap_m": 50,
+ "tx_rc": [
+  191.0,
+  143.0
+ ],
+ "tx_z_m": 25.0,
+ "power_dbm_range": [
+  -120,
+  -70
+ ],
+ "ours_sample_k": 2,
+ "n_drive_points": 735
+}

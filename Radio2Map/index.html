@@ -85,7 +85,7 @@ a{color:var(--accent-ink)}
    radial-gradient(820px 420px at 95% 0%, var(--accent-2-wash), transparent 72%);
 }
 .hero .wrap{position:relative; z-index:2}
-.hero-art{position:absolute; z-index:1; right:-60px; top:-30px; width:640px; height:640px; pointer-events:none; color:var(--hero-ink)}
+.hero-art{display:none; position:absolute; z-index:1; right:-60px; top:-30px; width:640px; height:640px; pointer-events:none; color:var(--hero-ink)}
 .hero-art .ring{fill:none; stroke:currentColor; stroke-width:1.2; transform-origin:430px 250px; opacity:0}
 .hero-art .grid line{stroke:currentColor; stroke-width:.6; opacity:.16}
 .hero-art .route{fill:none; stroke:var(--accent-2); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.55;
@@ -141,6 +141,39 @@ h1 .grad{background:linear-gradient(100deg,var(--accent) 10%,var(--accent-2) 90%
 .eyebrow .dot{animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)} 70%,100%{box-shadow:0 0 0 8px transparent}}
 
+/* hero with the 3D scene */
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:40px; align-items:center}
+.scene-card{position:relative; aspect-ratio:1/1; width:100%; border-radius:22px; overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb,var(--surface) 92%,transparent), color-mix(in srgb,var(--bg-alt) 80%,transparent));
+  border:1px solid var(--border); box-shadow:var(--shadow-2)}
+.scene-card canvas{position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none}
+.scene-card canvas:active{cursor:grabbing}
+.scene-card .poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s}
+.scene-card.live .poster{opacity:0; pointer-events:none}
+.scene-ui{position:absolute; left:14px; right:14px; bottom:12px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px; z-index:2; pointer-events:none}
+.scene-ui > *{pointer-events:auto}
+.scene-ui .tabs{margin:0; background:color-mix(in srgb,var(--surface) 86%,transparent); backdrop-filter:blur(8px)}
+.scene-ui .tabs button{font-size:13px; padding:6px 11px}
+.scene-ui .tabs[hidden]{display:none}
+.scene-key{font-size:11.5px; line-height:1.35; color:var(--muted); background:color-mix(in srgb,var(--surface) 86%,transparent); backdrop-filter:blur(8px);
+  border:1px solid var(--border); border-radius:10px; padding:7px 9px; min-width:132px}
+.scene-key .bar{height:7px; border-radius:4px; margin:4px 0 2px; background:linear-gradient(90deg,#fdebd6,#b6410f)}
+.scene-key .ends{display:flex; justify-content:space-between}
+.scene-note{position:absolute; left:14px; top:12px; z-index:2; font-size:12px; color:var(--muted); background:color-mix(in srgb,var(--surface) 86%,transparent);
+  border:1px solid var(--border); border-radius:999px; padding:4px 10px; backdrop-filter:blur(8px)}
+.scene-hint{position:absolute; right:14px; top:12px; z-index:2; font-size:12px; color:var(--muted); opacity:0; transition:opacity .4s}
+.scene-card.live .scene-hint{opacity:.9}
+.scene-cap{margin:10px 2px 0; font-size:13px; color:var(--muted); line-height:1.5}
+.dark-only{display:none}
+
+/* compact figure layouts: two per row on wide screens */
+.figgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; margin:0 0 26px}
+.figgrid figure.sub{margin:0}
+.figgrid figure.span2{grid-column:1 / -1; width:100%; max-width:900px; justify-self:center}
+.figgrid figure.solo{grid-column:1 / -1; width:calc(50% - 11px); justify-self:center}
+.figgrid figcaption{font-size:13.8px}
+figure.mid{max-width:900px; margin-left:auto; margin-right:auto}
+
 /* teaser lifts out of the hero */
 .teaser{margin-top:-84px; position:relative; z-index:3; padding-bottom:12px}
 .teaser figure{box-shadow:var(--shadow-2)}
@@ -167,7 +200,7 @@ figcaption .lbl{
   border-radius:6px; padding:2px 8px; margin-right:8px; font-size:12.5px; letter-spacing:.03em;
 }
 figure.sub{margin:0 0 26px}
-figure.narrow{max-width:840px; margin-left:auto; margin-right:auto}
+figure.narrow{max-width:720px; margin-left:auto; margin-right:auto}
 .figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:9px}
 .figscroll img{min-width:100%}
 .swipe{display:none; margin:10px 0 0; font-size:13.5px; color:var(--muted)}
@@ -208,7 +241,7 @@ h2{
   padding:8px 16px; border-radius:9px; cursor:pointer; transition:color .2s, background .25s, box-shadow .25s;
 }
 .tabs button:hover{color:var(--heading)}
-.tabs button[aria-selected="true"]{color:var(--heading); background:var(--surface); box-shadow:var(--shadow-1)}
+.tabs button[aria-selected="true"], .tabs button[aria-pressed="true"]{color:var(--heading); background:var(--surface); box-shadow:var(--shadow-1)}
 .tabpanel[hidden]{display:none}
 .tabpanel.enter{animation:fadein .45s var(--ease)}
 @keyframes fadein{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -259,8 +292,15 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
 .js .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease)}
 .js .reveal.in{opacity:1; transform:none}
 
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .scene-wrap{max-width:560px}
+  .figgrid{grid-template-columns:1fr}
+  .figgrid figure.solo{width:100%}
+}
 @media (max-width:900px){
   .figscroll img{min-width:820px}
+  .figgrid .figscroll img{min-width:640px}
   .swipe{display:block}
   .hero-art{right:-220px; top:-60px; opacity:.6}
 }
@@ -335,7 +375,8 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
     <path class="route" d="M60 380 H300 V120 H560 V510 H170 V250"/>
     <circle class="tx" cx="430" cy="250" r="6"/>
   </svg>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div class="hero-text">
     <p class="eyebrow rise"><span class="dot" aria-hidden="true"></span>Radio2Map-Bench &middot; 50 cities on five continents &middot; 2026</p>
     <h1 class="rise"><span class="grad">Radio2Map:</span> Reading 3D Cities from Sparse Radio Measurements with an Image Editor</h1>
     <p class="lede rise">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing.</p>
@@ -348,6 +389,19 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code &amp; data <span class="soon">&mdash; coming soon</span></span>
       <a class="btn btn-primary" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v2c-3 0-4-2-4-5zM13 7h4v4h-3c0 2 1 3 3 3v2c-3 0-4-2-4-5z"/></svg>BibTeX</a>
     </div>
+   </div>
+   <div class="scene-wrap rise">
+    <div class="scene-card" id="scene" role="img" aria-label="3D view of the held-out Paris tile of Figure 1: the four given drives coloured by measured power, the transmitter, the buildings, and the ray-traced power on the ground.">
+      <img class="poster" src="static/scene/poster.jpg" alt="" width="972" height="972" fetchpriority="high">
+      <span class="scene-note">Held-out tile of Figure 1</span>
+      <span class="scene-hint">Drag to rotate</span>
+      <div class="scene-ui">
+        <span></span>
+        <div class="scene-key" aria-hidden="true">Power (dBm)<div class="bar"></div><div class="ends"><span>&minus;120</span><span>&minus;70</span></div></div>
+      </div>
+    </div>
+    <p class="scene-cap">Ground: ray-traced ground truth for this tile; Figure&nbsp;1(a) prints only the drive-route samples.</p>
+   </div>
   </div>
 </section>
 
@@ -389,7 +443,7 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       <span class="kicker"><span class="n">02</span>Method</span>
       <h2 id="h-method">Radio2Map reads a city as an image edit.</h2>
     </div>
-    <figure class="sub reveal">
+    <figure class="sub mid reveal">
       <div class="figscroll"><img src="static/method.png" loading="lazy" alt="Pipeline diagram: the route power is drawn as a reference image by a color interface, encoded and passed with a task instruction to a frozen diffusion transformer with trainable LoRA adapters, which outputs 16 RGB edits that a color decoder turns into height fields."></div>
       <figcaption>A color interface draws the powers measured along the routes as an image for a frozen editor; only its LoRA adapters are trained, and its <i>K</i> outputs decode to building heights.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
@@ -404,21 +458,23 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       <h2 id="h-benchmark">Radio2Map-Bench</h2>
       <p class="lead-p">Radio2Map-Bench pairs every city tile with ray-traced radio maps and measurement routes, so every city that a method reads is scored against the true heights and can be re-simulated.</p>
     </div>
-    <figure class="sub reveal">
+    <figure class="sub mid reveal">
       <div class="figscroll"><img src="static/overview.png" loading="lazy" alt="(a) A world map of the 50 cities marked as in-distribution, held-out or new test-only cities, with a bar chart of tiles per city. (b) A held-out Philadelphia tile with its four given drives, and the ray-traced power of the true city. (c) One Radio2Map sample of the same tile and its ray-traced power, with the median power error on held-out streets between them."></div>
       <figcaption><b>Radio2Map-Bench.</b> (a) ID, held-out and new cities; (b) a held-out tile where Radio2Map gains most, with four given drives; (c) our sample. Bottom row: both cities ray-traced to check that ours reproduces the true power; FC is the median |&Delta;<i>P</i>| on held-out streets.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/overview.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub narrow reveal">
+    <div class="figgrid">
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/routes_signal.png" loading="lazy" alt="Two rows, Philadelphia and Tokyo. Left: building heights and the transmitter. Middle: the ray-traced received power map. Right: the powers recorded along the four given drives."></div>
       <figcaption><b>What the model receives.</b> For two held-out-city tiles (Philadelphia, Tokyo): building heights and the transmitter (left), the ray-traced received power of that transmitter (middle), and the powers recorded on the four given drives, which together with their mask form the inverse input (right; darker is stronger, clipped to [&minus;120,&nbsp;&minus;70]&nbsp;dBm). The transmitter is marked for the reader only; it is not part of the standard inverse input.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/routes_signal.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub narrow reveal">
+    <figure class="sub reveal">
       <div class="figscroll"><img src="static/routes_gallery.png" loading="lazy" alt="A grid of twelve map tiles from cities including Paris, London, Tokyo, Singapore, Manhattan, Shanghai, Beijing, Boston and Berlin, each showing four orange drive routes over grey building footprints."></div>
       <figcaption><b>Measurement drives across cities.</b> The four given drives (orange) over building footprints (grey) in twelve tiles from eleven cities (&dagger;&nbsp;held-out city). Each tile is 256&nbsp;&times;&nbsp;256&nbsp;m with north up; below each tile, the fraction of pixels the drives visit and their total length.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/routes_gallery.png">open it full size</a>.</p>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -428,6 +484,7 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       <span class="kicker"><span class="n">04</span>Results</span>
       <h2 id="h-results">Radio2Map is more accurate on most tiles.</h2>
     </div>
+    <div class="figgrid">
     <figure class="sub reveal">
       <div class="figscroll"><img src="static/tilescatter.png" loading="lazy" alt="Two log-log scatter plots of block CRPS per tile, task-specific model on the x axis and Radio2Map on the y axis, for held-out cities and for new cities; most points lie below the diagonal."></div>
       <figcaption>Block CRPS per tile of the strongest task-specific model (<i>x</i>) and Radio2Map (<i>y</i>) on all 2,606 held-out-city (a) and 2,592 new-city tiles (b); dots below the diagonal favor Radio2Map.</figcaption>
@@ -438,16 +495,17 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       <figcaption><b>What helps reading.</b> (a) Block CRPS against training GPU-hours of Radio2Map (blue) and of diffusion from scratch (grey; rightmost: a 1.0B U-Net at 1,723 GPU-hours); (b) share of tiles whose CRPS gain from the powers exceeds <i>x</i>. Solid: in distribution; dashed: held-out cities.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/findings.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub reveal">
+    <figure class="sub solo reveal">
       <div class="figscroll"><img src="static/density.png" loading="lazy" alt="(a) Block CRPS of Radio2Map against the number of samples K. (b) Block CRPS against the number of given drives, for Radio2Map and for the locations-only model."></div>
       <figcaption><b>Samples and drives.</b> Block CRPS of Radio2Map (blue) against (a) the number of samples <i>K</i> and (b) the number of given drives, where grey is the locations-only model. Filled: in distribution; open: held-out cities.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/density.png">open it full size</a>.</p>
     </figure>
-    <figure class="sub reveal">
+    <figure class="sub span2 reveal">
       <div class="figscroll"><img src="static/blockscale.png" loading="lazy" alt="Block CRPS against block size from 1 m to 256 m, in distribution and in held-out cities, for Radio2Map, Occupancy then height, other ranked models, an empty tile and another tile."></div>
       <figcaption>Block CRPS against block size, from one pixel (1&nbsp;m) to the whole tile (256&nbsp;m); bands are 95% intervals for Radio2Map and &ldquo;Occupancy, then height&rdquo;. Radio2Map is lowest at every block size; at 256&nbsp;m in held-out cities three ranked models are statistically tied with it.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/blockscale.png">open it full size</a>.</p>
     </figure>
+    </div>
   </div>
 </section>
 
@@ -469,7 +527,7 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
       </figure>
     </div>
     <div class="tabpanel" id="panel-new" role="tabpanel" aria-labelledby="tab-new" hidden>
-      <figure class="sub">
+      <figure class="sub mid">
         <div class="figscroll"><img src="static/gallery_newcities.png" loading="lazy" alt="Eight pairs of tiles, one per region: Stockholm, S&atilde;o Paulo, Johannesburg, Bangkok, Hong Kong, Istanbul, Delhi and Vancouver. Each pair shows the true city with its drives and a Radio2Map sample."></div>
         <figcaption><b>Reading cities in new regions.</b> One tile per region of the 36 test-only cities, picked by one rule: the true city with the given drives (left) and a sample of Radio2Map (right).</figcaption>
         <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_newcities.png">open it full size</a>.</p>
@@ -607,6 +665,16 @@ dialog.lb[open]{animation:lbin .3s var(--ease)}
     });
   });
 })();
+</script>
+<script type="module">
+  const host = document.getElementById('scene');
+  const ok = host && matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (ok) {
+    const start = () => import('./static/scene.js').then(m => m.mount(host))
+      .then(() => host.classList.add('live')).catch(e => console.warn('scene unavailable', e));
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
+  }
 </script>
 </body>
 </html>
