@@ -17,51 +17,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('pv-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>
+<script>document.documentElement.classList.add('js');</script>
 <style>
 
 /* ===== shared visual language for project pages ===== */
 :root{
-  --bg:#F7F9FB; --bg-alt:#EFF3F7; --surface:#FFFFFF; --surface-2:#F3F6F9;
-  --border:#E0E7EE; --border-strong:#C7D2DD;
-  --heading:#0F2740; --text:#2A3F55; --muted:#5A6D80;
-  --accent:#148F86; --accent-ink:#0B6C64; --accent-2:#3A7BC8;
-  --accent-wash:rgba(20,143,134,.10); --accent-2-wash:rgba(58,123,200,.10);
-  --shadow-1:0 1px 2px rgba(15,39,64,.05), 0 4px 14px rgba(15,39,64,.06);
-  --shadow-2:0 2px 6px rgba(15,39,64,.06), 0 18px 46px rgba(15,39,64,.12);
-  --code-bg:#0D1B29; --code-fg:#D3E0EC;
-  --hero-ink:rgba(20,143,134,.55);
-  --t2v:#8A96A3; --warm:#D9822B;
+  --bg:#06080B; --bg-alt:#0A0E13; --surface:#0F151C; --surface-2:#0B1017;
+  --border:#1F2A37; --border-strong:#33424F;
+  --heading:#F3F7FB; --text:#C9D6E2; --muted:#93A5B8;
+  --accent:#5FD3C4; --accent-ink:#8FE3D7; --accent-2:#8FBDF2;
+  --accent-wash:rgba(95,211,196,.14); --accent-2-wash:rgba(143,189,242,.13);
+  --shadow-1:0 1px 2px rgba(0,0,0,.45), 0 4px 16px rgba(0,0,0,.35);
+  --shadow-2:0 2px 8px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.55);
+  --code-bg:#070C12; --code-fg:#CFDCE9;
+  --hero-ink:rgba(95,211,196,.55);
+  --t2v:#9AACBE; --warm:#F0AD68;
   --maxw:1100px; --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#0B131C; --bg-alt:#101A25; --surface:#141F2B; --surface-2:#192634;
-  --border:#233344; --border-strong:#324659;
-  --heading:#EBF2F9; --text:#C5D3E1; --muted:#8FA3B7;
-  --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
-  --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
-  --shadow-1:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
-  --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 18px 46px rgba(0,0,0,.45);
-  --code-bg:#08111A; --code-fg:#C9D8E6;
-  --hero-ink:rgba(79,191,178,.55);
-  --t2v:#8FA3B7; --warm:#E9A25A;
   color-scheme:dark;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0B131C; --bg-alt:#101A25; --surface:#141F2B; --surface-2:#192634;
-    --border:#233344; --border-strong:#324659;
-    --heading:#EBF2F9; --text:#C5D3E1; --muted:#8FA3B7;
-    --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
-    --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
-    --shadow-1:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
-    --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 18px 46px rgba(0,0,0,.45);
-    --code-bg:#08111A; --code-fg:#C9D8E6;
-    --hero-ink:rgba(79,191,178,.55);
-    --t2v:#8FA3B7; --warm:#E9A25A;
-    color-scheme:dark;
-  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:72px}
@@ -94,14 +66,7 @@ a{color:var(--accent-ink)}
 }
 .topnav a:hover{color:var(--heading); background:var(--surface-2)}
 .topnav a.active{color:var(--accent-ink); background:var(--accent-wash)}
-.theme-btn{flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
   border:1px solid var(--border); background:var(--surface); color:var(--heading); transition:border-color .2s, color .2s, transform .3s var(--ease)}
-.theme-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
-.theme-btn svg{width:17px; height:17px}
-.theme-btn .sun{display:none}
-:root[data-theme="dark"] .theme-btn .sun{display:block}
-:root[data-theme="dark"] .theme-btn .moon{display:none}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .theme-btn .sun{display:block} :root:not([data-theme="light"]) .theme-btn .moon{display:none} }
 .progress{position:absolute; left:0; bottom:-1px; height:2px; width:100%; transform-origin:0 50%; transform:scaleX(0);
   background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 
@@ -498,8 +463,6 @@ section.band{padding:104px 0}
 .topnav a{color:#9AA9BA}
 .topnav a:hover{color:#fff; background:rgba(255,255,255,.07)}
 .topnav a.active{color:#7DD7CB; background:rgba(79,191,178,.14)}
-.theme-btn{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12); color:#E6EDF5}
-.theme-btn:hover{border-color:#4FBFB2; color:#7DD7CB}
 
 /* hero: full-bleed, dark, a slow reel of delivered videos behind the title */
 .hero.xh{min-height:min(96vh,1000px); margin-top:-61px; display:flex; align-items:center; padding:170px 0 140px; background:var(--th-bg); color:var(--th-text)}
@@ -646,16 +609,6 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
    Everything below Figure 1 runs on the dark surface the video sections use, in both themes.
    The v1 sections are kept as they are and re-coloured through the variables they already read. */
 .lower{
-  --bg:#06080B; --bg-alt:#0A0E13; --surface:#0F151C; --surface-2:#0B1017;
-  --border:#1C2632; --border-strong:#2A3747;
-  --heading:#F3F7FB; --text:#C3CFDB; --muted:#8294A7;
-  --accent:#4FBFB2; --accent-ink:#7DD7CB; --accent-2:#78A9E6;
-  --accent-wash:rgba(79,191,178,.13); --accent-2-wash:rgba(120,169,230,.12);
-  --shadow-1:0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
-  --shadow-2:0 2px 8px rgba(0,0,0,.45), 0 24px 60px rgba(0,0,0,.5);
-  --code-bg:#070C12; --code-fg:#C9D8E6;
-  --hero-ink:rgba(79,191,178,.55);
-  --t2v:#8FA3B7; --warm:#E9A25A;
   color-scheme:dark;
   position:relative; background:var(--bg); color:var(--text);
 }
@@ -785,6 +738,9 @@ details.full figure.sub{margin:0}
 .lower .bento{align-items:stretch}
 .lower .bcard{display:flex; flex-direction:column}
 .lower .bcard .bcap{margin-top:auto}
+
+/* grey that carries meaning (interval includes 0 / no value), kept apart from the accent */
+.mt-rows .gain.grey{color:#8697AB}
 </style>
 </head>
 <body>
@@ -807,7 +763,6 @@ details.full figure.sub{margin:0}
         <a href="#cite">Cite</a>
         <a href="https://lixin.ai/">Author</a>
       </nav>
-      <button class="theme-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -1211,14 +1166,6 @@ details.full figure.sub{margin:0}
   var probe = d.createElement('video');
   var useWebm = root.hasAttribute('data-test-webm') && !probe.canPlayType('video/mp4; codecs="avc1.4d401e"');
   function src(base){ return 'static/videos/' + base + (useWebm ? '.webm' : '.mp4'); }
-
-  /* light / dark: follows the system until the reader picks one */
-  var tb = d.getElementById('theme');
-  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
-  if (tb) tb.addEventListener('click', function(){
-    var t = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', t);
-    try{ localStorage.setItem('pv-theme', t); }catch(e){}
-  });
 
   /* scroll reveal */
   var rv = d.querySelectorAll('.reveal');
