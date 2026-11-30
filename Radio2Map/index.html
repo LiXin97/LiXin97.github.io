@@ -128,6 +128,10 @@ pre{
 
 footer{padding:34px 0 54px; border-top:1px solid var(--border); color:var(--muted); font-size:14.5px}
 footer a{color:var(--muted)}
+/* extra figures */
+figure.sub{margin:0 0 22px}
+figure.narrow{max-width:820px; margin-left:auto; margin-right:auto}
+.lead-p{max-width:76ch; font-size:17px; margin:0 0 24px}
 /* wide 4-panel figure: let it scroll instead of shrinking to illegibility */
 .figscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
 .figscroll img{min-width:100%}
@@ -157,6 +161,10 @@ footer a{color:var(--muted)}
     <nav class="topnav" aria-label="Sections">
       <a href="#overview">Overview</a>
       <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a>
+      <a href="#gallery">Gallery</a>
       <a href="#cite">Cite</a>
       <a href="https://lixin.ai/">Author</a>
     </nav>
@@ -212,6 +220,85 @@ footer a{color:var(--muted)}
     <span class="kicker">Abstract</span>
     <h2 id="h-abstract">Many different cities fit the same measurements.</h2>
     <p class="abstract">Mapping the buildings of a city from radio measurements is a long-standing goal in wireless sensing. A receiver driven along a few streets records the power of a transmitter, but recovering 3D geometry from such sparse readings is ill-posed, since many different cities fit the same measurements. Most existing methods reduce this ambiguity by relying on known building footprints, small areas or binary layouts. This leads us to ask whether image editors can use their prior on urban scenes to narrow down the cities that fit the measurements. We introduce Radio2Map, which fine-tunes an image editor with open weights through low-rank adapters. Radio2Map turns the power along a few drives into samples of the 3D city at the scale of 16 m blocks. To test it, we build Radio2Map-Bench, which spans 50 cities on five continents, 39 of them test-only. We re-simulate each predicted city with a ray tracer to compare its power with ray-traced power on unseen streets. In distribution, in held-out cities and in new cities, Radio2Map closes 41%, 46% and 35% of the power gap between an empty tile and the true city, against 11%, 33% and 14% for the strongest task-specific network. Its building heights are also more accurate: the continuous ranked probability score (CRPS) on 16 m blocks is 2.34, 4.86 and 2.75 m, against 2.77, 5.27 and 3.08 m. At the same training budget, it matches the power on unseen streets 7.4 dB more closely than the same model given only the measurement locations (6.2 dB in held-out cities). The gain persists under a simulator with diffraction. We will release the model, the benchmark, the simulator settings and the evaluation code.</p>
+  </div>
+</section>
+
+<section class="band alt" id="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <span class="kicker">Method</span>
+    <h2 id="h-method">Radio2Map reads a city as an image edit.</h2>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/method.png" loading="lazy" alt="Pipeline diagram: the route power is drawn as a reference image by a color interface, encoded and passed with a task instruction to a frozen diffusion transformer with trainable LoRA adapters, which outputs 16 RGB edits that a color decoder turns into height fields."></div>
+      <figcaption>A color interface draws the powers measured along the routes as an image for a frozen editor; only its LoRA adapters are trained, and its <i>K</i> outputs decode to building heights.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="benchmark" aria-labelledby="h-benchmark">
+  <div class="wrap">
+    <span class="kicker">Benchmark</span>
+    <h2 id="h-benchmark">Radio2Map-Bench</h2>
+    <p class="lead-p">Radio2Map-Bench pairs every city tile with ray-traced radio maps and measurement routes, so every city that a method reads is scored against the true heights and can be re-simulated.</p>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/overview.png" loading="lazy" alt="(a) A world map of the 50 cities marked as in-distribution, held-out or new test-only cities, with a bar chart of tiles per city. (b) A held-out Philadelphia tile with its four given drives, and the ray-traced power of the true city. (c) One Radio2Map sample of the same tile and its ray-traced power, with the median power error on held-out streets between them."></div>
+      <figcaption><b>Radio2Map-Bench.</b> (a) ID, held-out and new cities; (b) a held-out tile where Radio2Map gains most, with four given drives; (c) our sample. Bottom row: both cities ray-traced to check that ours reproduces the true power; FC is the median |&Delta;<i>P</i>| on held-out streets.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/overview.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub narrow">
+      <div class="figscroll"><img src="static/routes_signal.png" loading="lazy" alt="Two rows, Philadelphia and Tokyo. Left: building heights and the transmitter. Middle: the ray-traced received power map. Right: the powers recorded along the four given drives."></div>
+      <figcaption><b>What the model receives.</b> For two held-out-city tiles (Philadelphia, Tokyo): building heights and the transmitter (left), the ray-traced received power of that transmitter (middle), and the powers recorded on the four given drives, which together with their mask form the inverse input (right; darker is stronger, clipped to [&minus;120,&nbsp;&minus;70]&nbsp;dBm). The transmitter is marked for the reader only; it is not part of the standard inverse input.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/routes_signal.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub narrow">
+      <div class="figscroll"><img src="static/routes_gallery.png" loading="lazy" alt="A grid of twelve map tiles from cities including Paris, London, Tokyo, Singapore, Manhattan, Shanghai, Beijing, Boston and Berlin, each showing four orange drive routes over grey building footprints."></div>
+      <figcaption><b>Measurement drives across cities.</b> The four given drives (orange) over building footprints (grey) in twelve tiles from eleven cities (&dagger;&nbsp;held-out city). Each tile is 256&nbsp;&times;&nbsp;256&nbsp;m with north up; below each tile, the fraction of pixels the drives visit and their total length.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/routes_gallery.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="results" aria-labelledby="h-results">
+  <div class="wrap">
+    <span class="kicker">Results</span>
+    <h2 id="h-results">Radio2Map is more accurate on most tiles.</h2>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/tilescatter.png" loading="lazy" alt="Two log-log scatter plots of block CRPS per tile, task-specific model on the x axis and Radio2Map on the y axis, for held-out cities and for new cities; most points lie below the diagonal."></div>
+      <figcaption>Block CRPS per tile of the strongest task-specific model (<i>x</i>) and Radio2Map (<i>y</i>) on all 2,606 held-out-city (a) and 2,592 new-city tiles (b); dots below the diagonal favor Radio2Map.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/tilescatter.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/findings.png" loading="lazy" alt="(a) Block CRPS against training GPU-hours for Radio2Map and for diffusion models trained from scratch, in distribution and in held-out cities. (b) The share of tiles whose CRPS gain from the powers exceeds a threshold."></div>
+      <figcaption><b>What helps reading.</b> (a) Block CRPS against training GPU-hours of Radio2Map (blue) and of diffusion from scratch (grey; rightmost: a 1.0B U-Net at 1,723 GPU-hours); (b) share of tiles whose CRPS gain from the powers exceeds <i>x</i>. Solid: in distribution; dashed: held-out cities.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/findings.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/density.png" loading="lazy" alt="(a) Block CRPS of Radio2Map against the number of samples K. (b) Block CRPS against the number of given drives, for Radio2Map and for the locations-only model."></div>
+      <figcaption><b>Samples and drives.</b> Block CRPS of Radio2Map (blue) against (a) the number of samples <i>K</i> and (b) the number of given drives, where grey is the locations-only model. Filled: in distribution; open: held-out cities.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/density.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/blockscale.png" loading="lazy" alt="Block CRPS against block size from 1 m to 256 m, in distribution and in held-out cities, for Radio2Map, Occupancy then height, other ranked models, an empty tile and another tile."></div>
+      <figcaption>Block CRPS against block size, from one pixel (1&nbsp;m) to the whole tile (256&nbsp;m); bands are 95% intervals for Radio2Map and &ldquo;Occupancy, then height&rdquo;. Radio2Map is lowest at every block size; at 256&nbsp;m in held-out cities three ranked models are statistically tied with it.</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/blockscale.png">open it full size</a>.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="gallery" aria-labelledby="h-gallery">
+  <div class="wrap">
+    <span class="kicker">Gallery</span>
+    <h2 id="h-gallery">Reading held-out cities.</h2>
+    <figure class="sub narrow">
+      <div class="figscroll"><img src="static/gallery_heldout.png" loading="lazy" alt="Four held-out tiles from Paris, Tokyo and Philadelphia. Columns: the drives over the true city, Occupancy then height, Radio2Map, and a map of 16 m blocks colored by which model is better."></div>
+      <figcaption>Tiles from among those where Radio2Map gains most over Occupancy, then height; grey lines: true buildings; numbers: block CRPS (lower in bold). Right: the better model per 16&nbsp;m block (blue: Radio2Map; grey: Occupancy, then height; white: tie).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_heldout.png">open it full size</a>.</p>
+    </figure>
+    <figure class="sub">
+      <div class="figscroll"><img src="static/gallery_newcities.png" loading="lazy" alt="Eight pairs of tiles, one per region: Stockholm, S&atilde;o Paulo, Johannesburg, Bangkok, Hong Kong, Istanbul, Delhi and Vancouver. Each pair shows the true city with its drives and a Radio2Map sample."></div>
+      <figcaption><b>Reading cities in new regions.</b> One tile per region of the 36 test-only cities, picked by one rule: the true city with the given drives (left) and a sample of Radio2Map (right).</figcaption>
+      <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_newcities.png">open it full size</a>.</p>
+    </figure>
   </div>
 </section>
 
