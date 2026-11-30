@@ -789,13 +789,13 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
     </div>
     <figure class="sub mid reveal">
       <div class="figscroll">
-      <img src="static/teaser.png" loading="lazy" alt="Two prompts, each with a text-to-video row above and a PhysVideo row below, showing three time-stamped frames per row: a beach ball on a rod swinging as a pendulum, and a basketball striking a second ball on a table.">
+      <img src="static/teaser.png" width="2063" height="575" loading="lazy" alt="Two prompts, each with a text-to-video row above and a PhysVideo row below, showing three time-stamped frames per row: a beach ball on a rod swinging as a pendulum, and a basketball striking a second ball on a table.">
       </div>
       <figcaption><span class="lbl">Figure 1</span>Two prompts written for display, outside PhysSpec; both rows share the time stamps. Top: the text-to-video clip the judge picks of 8 — the ball stands on a pole, and a single ball drifts by with no collision. Bottom: PhysVideo, with the ball swinging on its rod and a struck ball that leaves at 0.919 of the incoming speed (prompt: 0.925). Frames are cropped.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/teaser.png">open it full size</a>.</p>
     </figure>
     <figure class="sub mid reveal">
-      <div class="figscroll"><img src="static/prompts4.png" loading="lazy" alt="Four prompts: pendulum, collision, collision then projectile, and bounce. Each cell shows four frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured value and the prompt's value printed below."></div>
+      <div class="figscroll"><img src="static/prompts4.png" width="2400" height="779" loading="lazy" alt="Four prompts: pendulum, collision, collision then projectile, and bounce. Each cell shows four frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured value and the prompt's value printed below."></div>
       <figcaption><b>Four prompts written for display,</b> outside PhysSpec. Four frames per cell, in reading order; each row is cropped to its own clip. Top: text-to-video, the judge’s pick of 8; bottom: ours, with what we measure in it below (the prompt’s value in brackets).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/prompts4.png">open it full size</a>.</p>
     </figure>
@@ -909,12 +909,12 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
       </div>
     </div>
     <figure class="sub mid reveal">
-      <div class="figscroll"><img src="static/method.png" loading="lazy" alt="Loop diagram. A, simulate then render: a task with a target period, a simulated pendulum curve that can be re-simulated for free, and a frozen renderer that turns the simulation depth into a video for one generator call. B, reconcile within budget: the measurer compares the period in the video with the simulation; a pass delivers the video with its physics bill, a failure goes to repair, which picks a new seed for a video fault or edits the program for a simulation fault. An LLM agent drives the loop."></div>
+      <div class="figscroll"><img src="static/method.png" width="2400" height="1013" loading="lazy" alt="Loop diagram. A, simulate then render: a task with a target period, a simulated pendulum curve that can be re-simulated for free, and a frozen renderer that turns the simulation depth into a video for one generator call. B, reconcile within budget: the measurer compares the period in the video with the simulation; a pass delivers the video with its physics bill, a failure goes to repair, which picks a new seed for a video fault or edits the program for a simulation fault. An LLM agent drives the loop."></div>
       <figcaption>Simulation gives the right answer, and the agent checks the video against it. In the example, a prompt written for display, the agent with the Qwen3.5-397B planner passes at the first render; a failed check goes to repair (step 4).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/method.png">open it full size</a>.</p>
     </figure>
     <figure class="sub narrow reveal">
-      <div class="figscroll"><img src="static/measurer.png" loading="lazy" alt="(a) The measurer on one video: it detects the named ball, segments it and uses its known diameter as a ruler, checks that the camera does not move, and tracks and fits the bounces. (b) The physics bill of a delivered video: frames with the tracked ball, and a table of requested, simulated and measured rebound ratio and bounce interval with their confidence and the gate result."></div>
+      <div class="figscroll"><img src="static/measurer.png" width="1280" height="706" loading="lazy" alt="(a) The measurer on one video: it detects the named ball, segments it and uses its known diameter as a ruler, checks that the camera does not move, and tracks and fits the bounces. (b) The physics bill of a delivered video: frames with the tracked ball, and a table of requested, simulated and measured rebound ratio and bounce interval with their confidence and the gate result."></div>
       <figcaption><b>Measurer and physics bill.</b> (a) The measurer sees only the video, event type and objects; (b) a delivered video’s bill.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/measurer.png">open it full size</a>.</p>
     </figure>
@@ -929,18 +929,18 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
       <h2 id="h-results">More passes with fewer generator calls</h2>
     </div>
     <figure class="sub mid reveal">
-      <div class="figscroll"><img src="static/main_table.png" loading="lazy" alt="Main results table. Rows: text-to-video and video-only checkers, three agents on a 100-task subset, a checker agent, and four frontier LLM planners, each without and with our method. Columns: independent and verified pass rates, pass rates on the test, unseen and hard splits under our measurer, unmeasurable share and generator calls."></div>
+      <div class="figscroll"><img src="static/main_table.png" width="2248" height="1221" loading="lazy" alt="Main results table. Rows: text-to-video and video-only checkers, three agents on a 100-task subset, a checker agent, and four frontier LLM planners, each without and with our method. Columns: independent and verified pass rates, pass rates on the test, unseen and hard splits under our measurer, unmeasurable share and generator calls."></div>
       <figcaption><b>Main results on PhysSpec</b> (pass %, <i>b</i> = 8; test split except Hard, Unseen). Indep. and Verified are read outside the agent’s stopping rule, and Test, Unseen and Hard are pass % under our measurer; ↑: gain over the planner’s first row (grey: CI spans 0); –: not applicable (no simulation program that we can check) or not reported; Unseen and Hard are always full splits.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/main_table.png">open it full size</a>.</p>
     </figure>
     <div class="figgrid">
     <figure class="sub span2 reveal">
-      <div class="figscroll"><img src="static/selection.png" loading="lazy" alt="(a) Pass rate of the best of b candidates against generator calls per task, for measurement selection and for learned and simulation-based verifiers. (b) Horizontal bars of the videos each verifier keeps at b = 8, split into passes, out-of-tolerance, unmeasurable and gate failures, with what each verifier sees."></div>
+      <div class="figscroll"><img src="static/selection.png" width="2400" height="696" loading="lazy" alt="(a) Pass rate of the best of b candidates against generator calls per task, for measurement selection and for learned and simulation-based verifiers. (b) Horizontal bars of the videos each verifier keeps at b = 8, split into passes, out-of-tolerance, unmeasurable and gate failures, with what each verifier sees."></div>
       <figcaption><b>Same generator, different verifier.</b> (a) Best of <i>b</i> from a pool of 16; (b) kept videos at <i>b</i> = 8 and what each verifier sees (diamonds: independent measurer; ticks: same, measurable only).</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/selection.png">open it full size</a>.</p>
     </figure>
     <figure class="sub solo reveal">
-      <div class="figscroll"><img src="static/training.png" loading="lazy" alt="Bar charts of pass rates after training the planner with four filters, start, VLM filter, simulation filter and measurement filter, on the test and hard tasks (a) and on the hard tasks (b)."></div>
+      <div class="figscroll"><img src="static/training.png" width="1325" height="593" loading="lazy" alt="Bar charts of pass rates after training the planner with four filters, start, VLM filter, simulation filter and measurement filter, on the test and hard tasks (a) and on the hard tasks (b)."></div>
       <figcaption><b>Training on verifiable outcomes</b> (pass %). Dots: checkpoints, all gain; Meas. filter: online; 120 tasks: main pool.</figcaption>
       <p class="swipe">Swipe the figure sideways, or <a href="static/training.png">open it full size</a>.</p>
     </figure>
@@ -961,14 +961,14 @@ dialog.cbox[open]{animation:lbin .35s var(--ease)}
     </div>
     <div class="tabpanel" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
       <figure class="sub mid reveal">
-        <div class="figscroll"><img src="static/gallery_test.png" loading="lazy" alt="Four test tasks: collision then fall, collision, projectile and free fall. Each cell shows a grid of frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured and reference values printed below."></div>
+        <div class="figscroll"><img src="static/gallery_test.png" width="2400" height="619" loading="lazy" alt="Four test tasks: collision then fall, collision, projectile and free fall. Each cell shows a grid of frames; the top row is text-to-video and the bottom row is PhysVideo, with the measured and reference values printed below."></div>
         <figcaption><b>Four test tasks, two methods.</b> Only our videos pass our measurer (bottom: measured, reference in parentheses).</figcaption>
         <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_test.png">open it full size</a>.</p>
       </figure>
     </div>
     <div class="tabpanel" id="panel-unseen" role="tabpanel" aria-labelledby="tab-unseen" hidden>
       <figure class="sub narrow">
-        <div class="figscroll"><img src="static/gallery_unseen.png" loading="lazy" alt="Three unseen tasks: projectile, collision then projectile, and bounce. For each, four simulation frames above four delivered video frames, the set, simulated and measured values, and a plot of the measured path over the simulated path."></div>
+        <div class="figscroll"><img src="static/gallery_unseen.png" width="1336" height="1055" loading="lazy" alt="Three unseen tasks: projectile, collision then projectile, and bounce. For each, four simulation frames above four delivered video frames, the set, simulated and measured values, and a plot of the measured path over the simulated path."></div>
         <figcaption><b>Delivered videos on unseen tasks</b> (bottom), simulation (top). Solid / dashed: measured / simulated path; values: set / simulated / measured.</figcaption>
         <p class="swipe">Swipe the figure sideways, or <a href="static/gallery_unseen.png">open it full size</a>.</p>
       </figure>
