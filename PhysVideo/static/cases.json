@@ -1,0 +1,282 @@
+[
+  {
+    "idx": 0,
+    "id": "c02",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Show a large yellow tennis-textured ball (0.37 m in diameter) swinging on a rigid rod beneath a support on an outdoor tennis court in bright daylight on Earth. It starts at rest 21° from vertical; one complete back-and-forth swing should last 2.47 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 1,
+    "id": "c04",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "In a bright gymnasium with a wooden floor on Earth, a white volleyball on a light rigid rod (bob diameter 0.37 m) is pulled 21° to the side and let go. Each full swing should take 2.38 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 2,
+    "id": "c05",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Make a pendulum in a woodworking workshop with the lights on on Earth: a blue-and-white beach ball with a diameter of 0.36 m on a rigid rod, released at 24° from vertical, period 1.82 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 3,
+    "id": "c06",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "On an outdoor basketball court on a sunny day on Earth, a large yellow tennis-textured ball on a light rigid rod (bob diameter 0.36 m) is pulled 11° to the side and let go. Each full swing should take 2.35 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 4,
+    "id": "c07",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Make a pendulum on an outdoor tennis court in bright daylight where gravity is 6.99 m/s²: a red rubber ball with a diameter of 0.37 m on a rigid rod, released at 21° from vertical, period 2.09 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 5,
+    "id": "c08",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Show a white volleyball (0.47 m in diameter) swinging on a rigid rod beneath a support on the stone paving of a sunny park on Earth. It starts at rest 20° from vertical; one complete back-and-forth swing should last 2.41 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 6,
+    "id": "c09",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "A pendulum with a blue-and-white beach ball bob (0.40 m across) on a thin rigid rod hangs from a fixed support in a bright gymnasium with a wooden floor where gravity is 9.13 m/s². It is released from rest at 18° from vertical and should swing with a period of 1.96 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 7,
+    "id": "c11",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "On an outdoor basketball court on a sunny day on Earth, a red rubber ball on a light rigid rod (bob diameter 0.41 m) is pulled 17° to the side and let go. Each full swing should take 1.87 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 8,
+    "id": "c01",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "On an outdoor basketball court on a sunny day on Earth, a bright orange basketball on a light rigid rod (bob diameter 0.39 m) is pulled 16° to the side and let go. Each full swing should take 1.83 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 9,
+    "id": "c03",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Make a pendulum on the stone paving of a sunny park where gravity is 9.40 m/s²: a red rubber ball with a diameter of 0.41 m on a rigid rod, released at 14° from vertical, period 1.93 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 10,
+    "id": "c10",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Make a pendulum in a woodworking workshop with the lights on on Earth: a bright orange basketball with a diameter of 0.48 m on a rigid rod, released at 10° from vertical, period 2.37 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 11,
+    "id": "c12",
+    "slug": "pendulum",
+    "ev": "Pendulum",
+    "prompt": "Show a white volleyball (0.40 m in diameter) swinging on a rigid rod beneath a support on an outdoor tennis court in bright daylight on Earth. It starts at rest 19° from vertical; one complete back-and-forth swing should last 2.35 s. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 12,
+    "id": "c13",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Collision on a smooth floor on an outdoor basketball court on a sunny day: incoming bright orange basketball (0.45 m across) at 1.04 m/s, struck bright orange basketball (0.47 m across) at rest. Struck ball's speed after impact divided by the incoming speed = 0.801. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 13,
+    "id": "c14",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "On an outdoor tennis court in bright daylight, a large yellow tennis-textured ball with a diameter of 0.35 m slides toward another large yellow tennis-textured ball, 0.50 m across, that sits still on a smooth floor. The incoming ball moves at 2.06 m/s; right after impact the struck ball should travel at 0.507 of that speed. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 14,
+    "id": "c15",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Show a red rubber ball (0.43 m in diameter) sliding at 2.18 m/s across a polished floor on the stone paving of a sunny park until it knocks a stationary red rubber ball (0.46 m in diameter) straight ahead. The struck ball should leave at 0.699 times the incoming speed. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 15,
+    "id": "c16",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Collision on a smooth floor in a bright gymnasium with a wooden floor: incoming white volleyball (0.35 m across) at 1.74 m/s, struck white volleyball (0.50 m across) at rest. Struck ball's speed after impact divided by the incoming speed = 0.419. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 16,
+    "id": "c17",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Collision on a smooth floor in a woodworking workshop with the lights on: incoming blue-and-white beach ball (0.36 m across) at 2.19 m/s, struck blue-and-white beach ball (0.38 m across) at rest. Struck ball's speed after impact divided by the incoming speed = 0.718. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 17,
+    "id": "c18",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Collision on a smooth floor on an outdoor tennis court in bright daylight: incoming red rubber ball (0.40 m across) at 1.81 m/s, struck red rubber ball (0.42 m across) at rest. Struck ball's speed after impact divided by the incoming speed = 0.847. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 18,
+    "id": "c19",
+    "slug": "collision",
+    "ev": "Collision",
+    "prompt": "Collision on a smooth floor on the stone paving of a sunny park: incoming white volleyball (0.35 m across) at 2.84 m/s, struck white volleyball (0.50 m across) at rest. Struck ball's speed after impact divided by the incoming speed = 0.495. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 19,
+    "id": "c20",
+    "slug": "collision-then-projectile",
+    "ev": "Collision, then projectile",
+    "prompt": "Table collision on an outdoor basketball court on a sunny day: table height 0.94 m, incoming bright orange basketball (0.40 m across) at 0.831 m/s, struck bright orange basketball (0.41 m across) at rest; struck ball's speed divided by the incoming speed = 0.925; the struck ball then slides off the edge and falls. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 20,
+    "id": "c21",
+    "slug": "collision-then-projectile",
+    "ev": "Collision, then projectile",
+    "prompt": "On a long smooth table 0.83 m high on an outdoor tennis court in bright daylight, a red rubber ball 0.38 m across slides at 0.843 m/s into a resting red rubber ball 0.40 m across. The struck ball should move off at 0.762 times the incoming speed, slide off the end of the table and fall to the floor. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 21,
+    "id": "c23",
+    "slug": "collision-then-projectile",
+    "ev": "Collision, then projectile",
+    "prompt": "Table collision in a bright gymnasium with a wooden floor: table height 0.91 m, incoming blue-and-white beach ball (0.41 m across) at 1.13 m/s, struck blue-and-white beach ball (0.45 m across) at rest; struck ball's speed divided by the incoming speed = 0.831; the struck ball then slides off the edge and falls. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 22,
+    "id": "c22",
+    "slug": "collision-then-projectile",
+    "ev": "Collision, then projectile",
+    "prompt": "Show a white volleyball (0.35 m across) sliding at 1.04 m/s along a smooth 0.91 m tall table on the stone paving of a sunny park until it knocks a stationary white volleyball (0.50 m across), which leaves at 0.452 times the incoming speed, slides off the end and falls to the floor. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 23,
+    "id": "c25",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "A red rubber ball (0.43 m across) is launched from the ground on the stone paving of a sunny park where gravity is 6.06 m/s². The highest point of its flight should be 0.243 times its horizontal range, and it should be in the air for 1.90 s before landing in sand. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 24,
+    "id": "c26",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "Show a white volleyball (0.44 m in diameter) flying in an arc in a bright gymnasium with a wooden floor where gravity is 9.00 m/s². It leaves the ground and comes down in sand after 1.62 s; the ratio of its maximum height to its range should be 0.556. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 25,
+    "id": "c28",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "Throw a red rubber ball with a diameter of 0.45 m from the ground on an outdoor tennis court in bright daylight where gravity is 3.39 m/s²: flight time 1.46 s, and peak height divided by range = 0.230. It lands in sand and does not bounce. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 26,
+    "id": "c29",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "Show a white volleyball (0.41 m in diameter) flying in an arc on the stone paving of a sunny park where gravity is 4.96 m/s². It leaves the ground and comes down in sand after 1.92 s; the ratio of its maximum height to its range should be 0.593. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 27,
+    "id": "c24",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "Throw a large yellow tennis-textured ball with a diameter of 0.39 m from the ground on an outdoor tennis court in bright daylight on Earth: flight time 1.83 s, and peak height divided by range = 0.631. It lands in sand and does not bounce. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 28,
+    "id": "c27",
+    "slug": "projectile",
+    "ev": "Projectile",
+    "prompt": "A blue-and-white beach ball (0.47 m across) is launched from the ground in a woodworking workshop with the lights on where gravity is 4.62 m/s². The highest point of its flight should be 0.204 times its horizontal range, and it should be in the air for 1.93 s before landing in sand. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 29,
+    "id": "c30",
+    "slug": "free-fall",
+    "ev": "Free fall",
+    "prompt": "A large yellow tennis-textured ball is released from rest 6.53 m above the floor on an outdoor tennis court in bright daylight. It should fall with a constant acceleration of 12.0 m/s². The ball is 0.47 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 30,
+    "id": "c31",
+    "slug": "free-fall",
+    "ev": "Free fall",
+    "prompt": "Show a red rubber ball with a diameter of 0.43 m falling from rest from 4.76 m up on the stone paving of a sunny park. Its acceleration during the fall should be 4.99 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 31,
+    "id": "c33",
+    "slug": "free-fall",
+    "ev": "Free fall",
+    "prompt": "Drop a red rubber ball (0.48 m in diameter) from a height of 4.14 m on an outdoor tennis court in bright daylight; while falling it should accelerate at 6.29 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 32,
+    "id": "c34",
+    "slug": "free-fall",
+    "ev": "Free fall",
+    "prompt": "A white volleyball is released from rest 5.59 m above the floor on the stone paving of a sunny park. It should fall with a constant acceleration of 10.3 m/s². The ball is 0.39 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 33,
+    "id": "c32",
+    "slug": "free-fall",
+    "ev": "Free fall",
+    "prompt": "Drop a blue-and-white beach ball (0.39 m in diameter) from a height of 5.98 m in a woodworking workshop with the lights on; while falling it should accelerate at 5.77 m/s². Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 34,
+    "id": "c35",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "On an outdoor basketball court on a sunny day on Earth, release a bright orange basketball (0.48 m across) from rest 2.60 m above the court surface. The time from the first to the second impact should be 1.07 s, and every bounce should rise to 0.543 of the height of the one before. Show at least three rebounds. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 35,
+    "id": "c36",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "Show a large yellow tennis-textured ball (0.49 m in diameter) bouncing on the hard court surface on an outdoor tennis court in bright daylight on Earth after being dropped from 2.91 m. Each bounce peaks at 0.770 of the previous peak, and the first two impacts are 1.35 s apart. Show at least three rebounds. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 36,
+    "id": "c37",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "A white volleyball is dropped from 2.21 m onto the wooden gym floor in a bright gymnasium with a wooden floor on Earth. Each rebound should reach about 0.779 of the previous height, and the ball should take about 1.19 s between its first and second bounce. Show at least three rebounds. The ball is 0.49 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 37,
+    "id": "c39",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "Drop a blue-and-white beach ball with a diameter of 0.47 m from a height of 3.63 m in a bright gymnasium with a wooden floor on Earth. Rebound height ratio: 0.542. Interval between the first and second bounce: 1.27 s. At least three rebounds must be visible. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 38,
+    "id": "c40",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "A bright orange basketball is dropped from 3.81 m onto the workshop floor in a woodworking workshop with the lights on on Earth. Each rebound should reach about 0.732 of the previous height, and the ball should take about 1.51 s between its first and second bounce. Show at least three rebounds. The ball is 0.38 m across. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  },
+  {
+    "idx": 39,
+    "id": "c38",
+    "slug": "bounce",
+    "ev": "Bounce",
+    "prompt": "Drop a blue-and-white beach ball with a diameter of 0.44 m from a height of 3.97 m in a woodworking workshop with the lights on on Earth. Rebound height ratio: 0.540. Interval between the first and second bounce: 1.32 s. At least three rebounds must be visible. Frame the shot so that the ball is large in the picture and the whole motion stays in view."
+  }
+]
