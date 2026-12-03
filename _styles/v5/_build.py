@@ -27,7 +27,8 @@ P = [
        title="Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics", short="PhysVideo",
        authors="Xin Li, Yuchen Xie, Hao Jiang, Wei Chow, Jia-Wang Bian, Chau Yuen",
        venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="first of 6",
-       links=[("Project", "https://lixin.ai/PhysVideo/"), ("Paper", "https://arxiv.org/abs/2612.03471")],
+       links=[("Project", "https://lixin.ai/PhysVideo/"), ("Paper", "https://arxiv.org/abs/2612.03471"),
+              ("Code", "https://github.com/LiXin97/PhysVideo")],
        fig=("86.3%", "sealed-split pass rate (55.7% verified) vs. 1.6% T2V", False),
        claim="Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. "
              "PhysVideo simulates the motion first, renders with depth control, measures acceleration, period and rebound ratio "
@@ -40,7 +41,8 @@ P = [
        title="Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor", short="Radio2Map",
        authors="Xin Li, Yiyang Zhu, Chau Yuen",
        venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="first of 3",
-       links=[("Project", "https://lixin.ai/Radio2Map/"), ("Paper", "https://arxiv.org/abs/2612.03464")],
+       links=[("Project", "https://lixin.ai/Radio2Map/"), ("Paper", "https://arxiv.org/abs/2612.03464"),
+              ("Code", "https://github.com/LiXin97/Radio2Map")],
        fig=("41–46%", "unseen-street power gap closed in ID and held-out cities", False),
        claim="Fine-tunes an open-weight image editor with LoRA to turn sparse drive-route radio power readings into 3D city samples "
              "at 16 m block scale, evaluated on Radio2Map-Bench across 50 cities on five continents (39 test-only). "

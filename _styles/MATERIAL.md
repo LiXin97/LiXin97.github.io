@@ -46,7 +46,7 @@ Marked `*` = equal contribution. "position" is his place in the author list.
 **Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics** (PhysVideo)
 arXiv preprint, 2026 · position: first of 6
 Xin Li, Yuchen Xie, Hao Jiang, Wei Chow, Jia-Wang Bian, Chau Yuen
-https://lixin.ai/PhysVideo/ · https://arxiv.org/abs/2612.03471
+https://lixin.ai/PhysVideo/ · https://arxiv.org/abs/2612.03471 · https://github.com/LiXin97/PhysVideo
 RESULT: an agent that simulates motion, renders with depth control, measures acceleration, period
 and rebound ratio in each generated video, and reconciles them with its own simulation—delivering
 a physics bill with every video. On a sealed split of 300 PhysSpec rigid-body tasks, PhysVideo
@@ -56,7 +56,7 @@ best-of-8 judge, using **1.3–2.7** generator calls instead of eight.
 **Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor** (Radio2Map)
 arXiv preprint, 2026 · position: first of 3
 Xin Li, Yiyang Zhu, Chau Yuen
-https://lixin.ai/Radio2Map/ · https://arxiv.org/abs/2612.03464
+https://lixin.ai/Radio2Map/ · https://arxiv.org/abs/2612.03464 · https://github.com/LiXin97/Radio2Map
 RESULT: fine-tunes an open-weight image editor with LoRA to turn sparse drive-route radio power
 measurements into samples of the 3D city at 16 m block scale, tested on Radio2Map-Bench (50 cities
 on five continents, 39 test-only). Closes **41%**, **46%** and **35%** of the unseen-street
