@@ -43,6 +43,26 @@ Marked `*` = equal contribution. "position" is his place in the author list.
 
 ### 2026
 
+**Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics** (PhysVideo)
+arXiv preprint, 2026 · position: first of 6
+Xin Li, Yuchen Xie, Hao Jiang, Wei Chow, Jia-Wang Bian, Chau Yuen
+https://lixin.ai/PhysVideo/ · https://arxiv.org/abs/2612.03471
+RESULT: an agent that simulates motion, renders with depth control, measures acceleration, period
+and rebound ratio in each generated video, and reconciles them with its own simulation—delivering
+a physics bill with every video. On a sealed split of 300 PhysSpec rigid-body tasks, PhysVideo
+passes **86.3%** (**55.7%** under a verified check) against **1.6%** for text-to-video with a VLM
+best-of-8 judge, using **1.3–2.7** generator calls instead of eight.
+
+**Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor** (Radio2Map)
+arXiv preprint, 2026 · position: first of 3
+Xin Li, Yiyang Zhu, Chau Yuen
+https://lixin.ai/Radio2Map/ · https://arxiv.org/abs/2612.03464
+RESULT: fine-tunes an open-weight image editor with LoRA to turn sparse drive-route radio power
+measurements into samples of the 3D city at 16 m block scale, tested on Radio2Map-Bench (50 cities
+on five continents, 39 test-only). Closes **41%**, **46%** and **35%** of the unseen-street
+ray-traced power gap in distribution, held-out cities and new cities (vs. 11%, 33% and 14% for
+the strongest task-specific network), with lower 16 m block CRPS (**2.34**, **4.86** and **2.75 m**).
+
 **Share the Symbol, Not the Vector: Training-Free Fact Communication Across Language Models** (SYNC)
 arXiv preprint, 2026 · position: first of 8
 Xin Li, Mengbing Liu, Hao Jiang, Xin Gao, Annan Wang, Xingwei Qu, Yichi Zhang, Chau Yuen
@@ -246,7 +266,7 @@ WirelessMathLM (https://lixin.ai/WirelessMathLM/), shown as the earlier version 
 
 ## Project pages that already exist and are live
 
-https://lixin.ai/DebateLedger/ · /DN-MOPD/ · /SYNC/ · /ReMaRk/ · /ErrOPD/ (old /ListOPD/ redirects) · /TLVC/ · /WirelessMathBench-XL/
+https://lixin.ai/PhysVideo/ · /Radio2Map/ · /DebateLedger/ · /DN-MOPD/ · /SYNC/ · /ReMaRk/ · /ErrOPD/ (old /ListOPD/ redirects) · /TLVC/ · /WirelessMathBench-XL/
 · /WirelessMathLM/ · /WirelessMathBench/ · /LACP/ · /TransPathNet/
 https://dafnycomp.github.io/ · https://robustmad.github.io/ · https://graphreduce.github.io/
 · https://onboradsim.github.io/ · https://livecannbench.github.io/

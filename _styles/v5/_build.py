@@ -22,6 +22,31 @@ ME = "Xin Li"
 # ---------------------------------------------------------------- papers
 # thread: evaluate | train | orchestrate | wireless | robotics
 P = [
+  dict(id="physvideo", blurb="A video generation agent that simulates motion, measures the rendered video, and reconciles discrepancies with a physics bill.",
+       thread="orchestrate", year=2026, lead=True,
+       title="Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics", short="PhysVideo",
+       authors="Xin Li, Yuchen Xie, Hao Jiang, Wei Chow, Jia-Wang Bian, Chau Yuen",
+       venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="first of 6",
+       links=[("Project", "https://lixin.ai/PhysVideo/"), ("Paper", "https://arxiv.org/abs/2612.03471")],
+       fig=("86.3%", "sealed-split pass rate (55.7% verified) vs. 1.6% T2V", False),
+       claim="Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. "
+             "PhysVideo simulates the motion first, renders with depth control, measures acceleration, period and rebound ratio "
+             "in each generated video, and reconciles them with its own simulation — repairing wrong programs at zero generator cost "
+             "and drifted renders with one more call. On a sealed split of 300 PhysSpec tasks, it passes 86.3% (55.7% under a verified check) "
+             "versus 1.6% for text-to-video with a VLM best-of-8 judge, using 1.3–2.7 generator calls instead of eight.",
+       scope=None),
+  dict(id="radio2map", blurb="Fine-tunes an open-weight image editor with LoRA to turn sparse street-level radio power drives into 3D city height maps.",
+       thread="wireless", year=2026, lead=True,
+       title="Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor", short="Radio2Map",
+       authors="Xin Li, Yiyang Zhu, Chau Yuen",
+       venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="first of 3",
+       links=[("Project", "https://lixin.ai/Radio2Map/"), ("Paper", "https://arxiv.org/abs/2612.03464")],
+       fig=("41–46%", "unseen-street power gap closed in ID and held-out cities", False),
+       claim="Fine-tunes an open-weight image editor with LoRA to turn sparse drive-route radio power readings into 3D city samples "
+             "at 16 m block scale, evaluated on Radio2Map-Bench across 50 cities on five continents (39 test-only). "
+             "Closes 41%, 46% and 35% of the ray-traced power gap on unseen streets in distribution, held-out cities and new cities "
+             "(against 11%, 33% and 14% for the strongest task-specific network), with lower 16 m block CRPS (2.34, 4.86 and 2.75 m).",
+       scope=None),
   dict(id="debateledger", blurb="Distinguishes harmful collapse from useful correction in multi-agent debate.",
        thread="orchestrate", year=2026, lead=True,
        title="Measuring Collapse and Correction in Homogeneous-Panel LLM Debate", short="DebateLedger",
@@ -265,7 +290,7 @@ THREADS = [
        desc="The system around a model at inference time: harnesses and tools, verifier choice, and protocols for several agents "
             "working together — including when that system breaks answers that were already right.",
        hero="debateledger", hero_fig=("29 / 108", "collapses a freeze prevents / corrections it gives up"),
-       works=["debateledger", "sync", "tlvc", "lacp"], also=[]),
+       works=["debateledger", "sync", "physvideo", "tlvc", "lacp"], also=[]),
 ]
 TH = {t["id"]: t for t in THREADS}
 
@@ -427,7 +452,7 @@ def page(slug, title, body, desc, home="index.html", extra_js="", canon=None):
 </main>
 <footer class="site-foot"><div class="wrap">
   <p>Xin Li · Nanyang Technological University, Singapore</p>
-  <p><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a> · Updated October 2026</p>
+  <p><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a> · Updated December 2026</p>
 </div></footer>
 <script src="js/preview.js" defer></script>
 {'<script src="js/filter.js" defer></script>' if slug == "pubs" else ""}{extra_js}
@@ -461,7 +486,7 @@ def json_ld():
     return """
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://lixin.ai/#profile",
- "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-10-30T17:00:00+08:00", "url": "https://lixin.ai/",
+ "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-03T16:45:00+08:00", "url": "https://lixin.ai/",
  "mainEntity": {"@type": "Person", "@id": "https://lixin.ai/#person", "name": "Xin Li", "alternateName": "李鑫",
   "url": "https://lixin.ai/", "image": "https://lixin.ai/data/XinLI_profile.webp", "jobTitle": "PhD Student",
   "affiliation": {"@type": "Organization", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/"},
@@ -527,7 +552,7 @@ def prod_page(slug, title, body, desc, nav, canon):
 </main>
 <footer class="site-foot"><div class="wrap">
   <p>Xin Li · Nanyang Technological University, Singapore</p>
-  <p><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a> · Updated October 2026</p>
+  <p><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a> · Updated December 2026</p>
   <p class="mode-switch" role="group" aria-label="Colour scheme"><span>Theme</span><button type="button" data-mode="system">Auto</button><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button></p>
 </div></footer>
 <script src="/assets/mode.js" defer></script>
@@ -885,7 +910,7 @@ def pub_rank(p):
 
 # Newest first by arXiv date; SYNC (no arXiv yet) between ReMaRk (10-13) and DN-MOPD (Sep), as 李鑫 set on 10-14.
 # Co-authored preprints (AesCode, third author) follow the first-author ones.
-PREPRINT_ORDER = ["remark", "sync", "dnmopd", "erropd", "aescode"]   # ErrOPD: v1 May 2026 (v2 10-14)
+PREPRINT_ORDER = ["physvideo", "radio2map", "remark", "sync", "dnmopd", "erropd", "aescode"]   # ErrOPD: v1 May 2026 (v2 10-14)
 
 
 def is_first(p):
