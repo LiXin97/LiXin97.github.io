@@ -474,7 +474,7 @@ PORTRAIT_JS = """<script type="module">if (!matchMedia('(prefers-reduced-motion:
   import('/assets/portrait3d.js').then((m) => m.mountPortrait(document.querySelector('.portrait3d'))).catch(() => {});</script>
 """
 HOME_TITLE = "Xin Li @ NTU — Embodied AI & LLM Agents"
-SHARE_CARD = "https://lixin.ai/data/share-card.jpg?v=6"
+SHARE_CARD = "https://lixin.ai/data/share-card.jpg?v=7"
 
 # The old site was one page with section anchors; links to them (CVs, emails, other
 # pages) land on the new home, so send each to where that section now lives.
