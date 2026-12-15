@@ -37,6 +37,12 @@ need to be evaluated in turn.
 The common ground: domains where an answer can be checked — formal verification,
 mathematics, code, wireless systems.
 
+Direction since December 2026 (Google Scholar interests: Embodied AI, Large Language
+Models, AI Agents; 李鑫 12-15 21:00 「都改吧」): self-improvement beyond checkable answers,
+extended to embodied, physical settings — which joins the Ph.D. work to the robot
+perception he did before it (MEGVII, Microsoft Research Asia, Gausium). Stated as a
+direction only: no unpublished project is named anywhere on the site or the CV.
+
 ## Publications
 
 Marked `*` = equal contribution. "position" is his place in the author list.

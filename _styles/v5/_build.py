@@ -297,13 +297,14 @@ THREADS = [
 TH = {t["id"]: t for t in THREADS}
 
 RETURN = "Every new way of orchestrating models creates new failure modes, which need to be evaluated in turn."
-DESC = ("Xin Li, Ph.D. student at NTU Singapore, working on LLM agents: evaluating, training and orchestrating them, "
-        "and agents that improve themselves.")
+DESC = ("Xin Li, Ph.D. student at NTU Singapore, working on LLM agents and embodied AI: evaluating, training and "
+        "orchestrating agents, and extending agents that improve themselves to physical settings.")
 LEDE = ("I work on LLM agents — evaluating what they can do, training them, and orchestrating them with tools, "
-        "verifiers and each other to get real tasks done. Lately, on agents that improve themselves.")
+        "verifiers and each other to get real tasks done. Lately, on agents that improve themselves, now also in embodied, "
+        "physical settings, where I started.")
 GROUND = ["formal verification", "mathematics", "code"]
 GROUND_K = "So far, mostly where an answer can be checked:"
-GROUND_NOW = "Now, self-improvement beyond checkable answers."
+GROUND_NOW = "Now, self-improvement beyond checkable answers, including embodied, physical settings."
 
 # Every news item, newest first. Home shows the first five; news.html shows them all.
 NEWS = [
@@ -353,7 +354,7 @@ def authors_html(a):
 
 
 CV_PDF = "/data/Xin_Li_CV_2026.pdf"
-CV_UPDATED = "Oct 2026"   # month the CV PDF was last rebuilt; bump with it
+CV_UPDATED = "Dec 2026"   # month the CV PDF was last rebuilt; bump with it
 
 
 def cv_link(label="CV"):
@@ -472,7 +473,7 @@ PROD_HAND = "https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=sw
 PORTRAIT_JS = """<script type="module">if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
   import('/assets/portrait3d.js').then((m) => m.mountPortrait(document.querySelector('.portrait3d'))).catch(() => {});</script>
 """
-HOME_TITLE = "Xin Li @ NTU — LLM Agents"
+HOME_TITLE = "Xin Li @ NTU — Embodied AI & LLM Agents"
 SHARE_CARD = "https://lixin.ai/data/share-card.jpg?v=6"
 
 # The old site was one page with section anchors; links to them (CVs, emails, other
@@ -488,7 +489,7 @@ def json_ld():
     return """
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://lixin.ai/#profile",
- "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-03T16:45:00+08:00", "url": "https://lixin.ai/",
+ "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-15T21:00:00+08:00", "url": "https://lixin.ai/",
  "mainEntity": {"@type": "Person", "@id": "https://lixin.ai/#person", "name": "Xin Li", "alternateName": "李鑫",
   "url": "https://lixin.ai/", "image": "https://lixin.ai/data/XinLI_profile.webp", "jobTitle": "PhD Student",
   "affiliation": {"@type": "Organization", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/"},
@@ -1054,12 +1055,14 @@ def build_about():
         they can do, training that improves them, and orchestration that gets real tasks done with tools, verifiers
         and other agents — and, lately,
         agents that improve themselves. So far most of the work has been in domains where an answer can be checked:
-        formal verification, mathematics, and code. The current work is on self-improvement beyond checkable answers.</p>
+        formal verification, mathematics, and code. The current work is on self-improvement beyond checkable answers,
+        and on extending it to embodied, physical settings.</p>
       <p class="about-bio">Before my Ph.D. I worked on robot perception — visual-inertial odometry at MEGVII, RGB-D + IMU
         indoor mapping at Microsoft Research Asia, and multimodal localization at Gausium Robotics, where I led a
         five-engineer team and shipped to a fleet of 1,000+ commercial cleaning robots — and then on LLM evaluation as a
         research assistant at NTU, building WirelessMathBench. During the Ph.D. I have interned at ByteDance (TikTok Shop),
-        on the multimodal LLM review ranker, and at Microsoft Research Asia, on agent-generated slides.</p>
+        on the multimodal LLM review ranker, and at Microsoft Research Asia, on agent-generated slides.
+        The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before.</p>
       <p class="links links--plain"><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a>{cv_link('CV (PDF)')}<a href="https://scholar.google.com/citations?user=Hxf8sNkAAAAJ">Scholar</a><a href="https://github.com/LiXin97">GitHub</a><a href="https://www.linkedin.com/in/xin-li-1196331a0/">LinkedIn</a></p>
     </div>
   </header>
