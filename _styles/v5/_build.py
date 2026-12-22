@@ -143,11 +143,11 @@ P = [
              "and still not the best verifier for every generator. Label-free candidate statistics predict which verifier class wins.",
        scope=None),
   dict(id="aescode", blurb="Generates slides, posters and dashboards as code, with an image from the same prompt as aesthetic guidance.",
-       thread="train", year=2026, lead=False,
+       thread="train", year=2027, lead=False,
        title="AesCode: Aesthetic Code Generation with Decoupled Cross-Modal Rewards", short="AesCode",
        authors="Xin Gao, Yifan Yang, Xin Li, Pan Wang, Yan Li, Muzhao Tian, Mingxi Cheng, Bei Liu, Kai Qiu, Qi Dai, "
                "Dong Chen, Yue Dong, Leandros Tassiulas, Rex Ying, Ji Li, Chong Luo",
-       venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="third of 16",
+       venue="ICLR 2027", venue_long="ICLR 2027", pos="third of 16",
        links=[("Project", "https://microsoft.github.io/AesCode/"), ("Paper", "https://arxiv.org/abs/2610.18860")],
        fig=("+31.1", "points of visual quality, AesCode-8B over Qwen3-VL-8B", False),
        claim="Code models cannot see how layout and color come together on the canvas. AesCode describes the target as a design graph "
@@ -308,6 +308,7 @@ GROUND_NOW = "Now, self-improvement beyond checkable answers, including embodied
 
 # Every news item, newest first. Home shows the first five; news.html shows them all.
 NEWS = [
+  ("Dec 2026", 'Our paper <a href="https://microsoft.github.io/AesCode/">AesCode</a> (on generating slides, posters and dashboards as code, with RL rewards split between deterministic verifiers and a VLM judge) was accepted to ICLR 2027.'),
   ("Oct 2026", "Recognized as a Top Reviewer for NeurIPS 2026."),
   ("Sep 2026", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification straight from raw SAR data, using a stacked metasurface as the classifier) was accepted to IEEE Transactions on Signal Processing.'),
   ("Sep 2026", 'Two of our papers were accepted to the NeurIPS 2026 Evaluations and Datasets Track: <a href="https://lixin.ai/WirelessMathBench-XL/">WirelessMathBench-XL</a>, a wireless-math benchmark shipped with a rerunnable contamination audit, and <a href="https://lixin.ai/DebateLedger/">DebateLedger</a>, a protocol separating harmful collapse from useful correction in multi-agent LLM debate.'),
@@ -489,7 +490,7 @@ def json_ld():
     return """
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://lixin.ai/#profile",
- "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-15T21:00:00+08:00", "url": "https://lixin.ai/",
+ "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-22T14:00:00+08:00", "url": "https://lixin.ai/",
  "mainEntity": {"@type": "Person", "@id": "https://lixin.ai/#person", "name": "Xin Li", "alternateName": "李鑫",
   "url": "https://lixin.ai/", "image": "https://lixin.ai/data/XinLI_profile.webp", "jobTitle": "PhD Student",
   "affiliation": {"@type": "Organization", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/"},
@@ -912,8 +913,7 @@ def pub_rank(p):
 
 
 # Newest first by arXiv date; SYNC (no arXiv yet) between ReMaRk (10-13) and DN-MOPD (Sep), as 李鑫 set on 10-14.
-# Co-authored preprints (AesCode, third author) follow the first-author ones.
-PREPRINT_ORDER = ["physvideo", "radio2map", "remark", "sync", "dnmopd", "erropd", "aescode"]   # ErrOPD: v1 May 2026 (v2 10-14)
+PREPRINT_ORDER = ["physvideo", "radio2map", "remark", "sync", "dnmopd", "erropd"]   # ErrOPD: v1 May 2026 (v2 10-14)
 
 
 def is_first(p):
@@ -996,7 +996,7 @@ def build_about():
                        "through online A/B tests across regions with positive results; built an LLM agentic system that audits "
                        "live review sections weekly and feeds the failures back into&nbsp;training."),
         ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Agent-generated slides: rule-based checks so decks '
-                 'made by AI agents follow templates and rules. Paper: <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (arXiv 2026).'),
+                 'made by AI agents follow templates and rules. Paper: <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027).'),
         ("2024 – 2025", f'<b>Research Assistant</b>, NTU Singapore. With Prof. Chau Yuen. Built '
                         f'<a href="{e(BY["wmb"]["links"][0][1])}">WirelessMathBench</a>, the first benchmark for LLM mathematical '
                         f'modeling in wireless communications (ACL 2025 Findings), and '
