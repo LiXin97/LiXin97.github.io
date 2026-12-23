@@ -991,9 +991,9 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Drove the multimodal LLM review ranker for TikTok Shop "
-                       "across global markets: ran its full post-training pipeline (SFT → RL → on-policy distillation), improved GMV "
-                       "in online A/B tests, and merged it into the main production system; built an LLM agentic system that audits "
+        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Drove the multimodal LLM that ranks TikTok Shop reviews "
+                       "across global markets: ran its full post-training (SFT → RL → on-policy distillation), improved sales (GMV) "
+                       "in A/B tests, and merged it into the main production system. Built an LLM agent system that audits "
                        "live review sections weekly and feeds the failures back into&nbsp;training."),
         ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Built the rule-based layout checks used as RL '
                  'rewards in <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), which trains models to write slides, '
@@ -1003,7 +1003,7 @@ def build_about():
                         f'modeling in wireless communications (ACL 2025 Findings), and '
                         f'<a href="{e(BY["transpath"]["links"][0][1])}">TransPathNet</a> for indoor radio-map prediction (ICASSP 2025).'),
         ("2022 – 2024", "<b>SLAM Algorithm Engineer, Project Lead</b>, Gausium Robotics, Singapore. Led five engineers on hierarchical "
-                        "multimodal localization — vision, LiDAR, Wi-Fi — for commercial cleaning robots: 95% localization accuracy "
+                        "multimodal localization — vision, LiDAR, Wi-Fi — for commercial cleaning robots, "
                         "across 100,000+ m², deployed on a fleet of 1,000+ active robots."),
         ("2020 – 2021", "<b>Research Intern</b>, Microsoft Research Asia, Beijing. With Dr. Yang Liu and Dr. Yizhong Zhang. "
                         "RGB-D + IMU fusion for large-scale indoor mapping; vectorized maps of 10,000+ m² at sub-meter accuracy."),
