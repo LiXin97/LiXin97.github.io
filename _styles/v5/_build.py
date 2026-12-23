@@ -992,11 +992,12 @@ def rows(items):
 def build_about():
     exp = rows([
         ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Drove the multimodal LLM review ranker for TikTok Shop "
-                       "across global markets: ran its full post-training pipeline (SFT → RL → on-policy distillation) and took it "
-                       "through online A/B tests across regions with positive results; built an LLM agentic system that audits "
+                       "across global markets: ran its full post-training pipeline (SFT → RL → on-policy distillation), improved GMV "
+                       "in online A/B tests, and merged it into the main production system; built an LLM agentic system that audits "
                        "live review sections weekly and feeds the failures back into&nbsp;training."),
-        ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Agent-generated slides: rule-based checks so decks '
-                 'made by AI agents follow templates and rules. Paper: <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027).'),
+        ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Built the rule-based layout checks used as RL '
+                 'rewards in <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), which trains models to write slides, '
+                 'posters, and dashboards as code.'),
         ("2024 – 2025", f'<b>Research Assistant</b>, NTU Singapore. With Prof. Chau Yuen. Built '
                         f'<a href="{e(BY["wmb"]["links"][0][1])}">WirelessMathBench</a>, the first benchmark for LLM mathematical '
                         f'modeling in wireless communications (ACL 2025 Findings), and '
