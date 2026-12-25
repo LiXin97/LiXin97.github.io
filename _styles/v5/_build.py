@@ -57,11 +57,11 @@ P = [
        links=[("Project", "https://lixin.ai/DebateLedger/"), ("Paper", "https://arxiv.org/abs/2609.35279"),
               ("Code", "https://github.com/LiXin97/DebateLedger"),
               ("Data", "https://huggingface.co/datasets/XINLI1997/DebateLedger")],
-       fig=("−79", "net, under equal weights", True),
+       fig=("−553", "net, under equal weights", True),
        claim="Debate can turn a wrong answer right, and it can also talk a correct majority into a wrong one. "
              "DebateLedger counts the two apart, and finds that stopping collapse also stops correction: "
-             "across 6,925 logged MMLU-Pro debates, 253 collapses turned a correct majority wrong, and a probe-gated freeze "
-             "prevents 29 of them but gives up 108 corrections — net −79 under equal weights. "
+             "across 6,925 logged MMLU-Pro debates, 253 collapses turned a correct majority wrong. In replay, freezing every debate "
+             "prevents 251 collapses but loses 804 corrections — net −553 under equal weights. "
              "58.9% of collapses begin in the first debate round.",
        scope=None),
   dict(id="wmbxl", blurb="A wireless-math benchmark with per-problem provenance and reproducible text-overlap audits.",
@@ -291,7 +291,7 @@ THREADS = [
        q="How should models, tools, and verifiers work together to complete tasks reliably?",
        desc="The system around a model at inference time: harnesses and tools, verifier choice, and protocols for several agents "
             "working together — including when that system breaks answers that were already right.",
-       hero="debateledger", hero_fig=("29 / 108", "collapses a freeze prevents / corrections it gives up"),
+       hero="debateledger", hero_fig=("251 / 804", "collapses a freeze prevents / corrections it loses"),
        works=["debateledger", "sync", "physvideo", "tlvc", "lacp"], also=[]),
 ]
 TH = {t["id"]: t for t in THREADS}
