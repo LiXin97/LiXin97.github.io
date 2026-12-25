@@ -711,7 +711,7 @@ def hero_first():
 PICKS = [
   ("wmbxl", "**4,027** wireless-math problems: frontier models score **86.5–91.3%**, open 7B models **40–48%**."),
   ("debateledger", "In **6,525** LLM debates, **804** wrong answers got fixed and **251** right ones broke."),
-  ("tlvc", "Across **34** LLMs and **7** verifiers, no single verifier is best for every model."),
+  ("tlvc", "No verifier is best for all **34** LLMs; adapting the choice to each gains about **2 points**."),
   ("icsc", "RL cuts a **0.5B** model’s signal-prediction error by **49%**, to **2.85 dB**, on par with GPT-4o."),
 ]
 
