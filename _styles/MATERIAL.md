@@ -251,7 +251,7 @@ WirelessMathLM (https://lixin.ai/WirelessMathLM/), shown as the earlier version 
 
 - Google Gemini Academic Program Award — US$10,000 — 2026
 - Modal Academics Compute Grant — US$2,000 — 2025
-- Cohere Labs Catalyst Grant — US$1,500 — 2025
+- Cohere Labs Catalyst Grant — US$1,000 — 2025
 - OpenAI Researcher Access Program — US$1,000 — 2025
   (all four are competitive compute/access grants he won himself, not advisor funding)
 - Rohde & Schwarz Award, IEEE 6G Summit Singapore — 2025

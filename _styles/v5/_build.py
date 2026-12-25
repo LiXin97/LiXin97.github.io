@@ -1019,7 +1019,7 @@ def build_about():
         ("2026", "<b>NeurIPS 2026 Top Reviewer</b>"),
         ("2026", "<b>Google Gemini Academic Program Award</b> — US$10,000"),
         ("2025", "<b>Modal Academics Compute Grant</b> — US$2,000"),
-        ("2025", "<b>Cohere Labs Catalyst Grant</b> — US$1,500"),
+        ("2025", "<b>Cohere Labs Catalyst Grant</b> — US$1,000"),
         ("2025", "<b>OpenAI Researcher Access Program</b> — US$1,000"),
         ("2025", "<b>Rohde &amp; Schwarz Award</b>, IEEE 6G Summit Singapore"),
         ("2025", "<b>PREMIA Best Student Paper Award</b>, finalist"),
