@@ -137,7 +137,8 @@ P = [
        title="Target-Local Verifier Choice in Best-of-K Reasoning Selection", short="TLVC",
        authors="Xin Li, Hao Jiang, Weisi Lin",
        venue="EMNLP 2026", venue_long="Findings of EMNLP 2026", pos="first of 3",
-       links=[("Project", "https://lixin.ai/TLVC/"), ("Code", "https://github.com/LiXin97/TLVC")],
+       links=[("Project", "https://lixin.ai/TLVC/"), ("Paper", "https://aclanthology.org/2026.findings-emnlp.374/"),
+              ("Code", "https://github.com/LiXin97/TLVC")],
        fig=("34 × 7", "generators × verifiers", False),
        claim="On a 34-generator, 7-verifier Best-of-K math panel, one strong process reward model is the best fixed verifier overall — "
              "and still not the best verifier for every generator. Label-free candidate statistics predict which verifier class wins.",
@@ -212,7 +213,7 @@ P = [
        title="GraphReduce: Coverage-Preserving LLM Aggregation for E-commerce Review Insights", short="GraphReduce",
        authors="Hao Jiang, Xin Li, Yichi Zhang, Weisi Lin",
        venue="EMNLP 2026", venue_long="EMNLP 2026 · Industry Track", pos="second of 4",
-       links=[("Project", "https://graphreduce.github.io/")],
+       links=[("Project", "https://graphreduce.github.io/"), ("Paper", "https://aclanthology.org/2026.emnlp-industry.91/")],
        fig=("59.3 → 93.1%", "extractor quality, with an anti-copy RL objective", False),
        claim="Turns thousands of review tuples into a ranked list of product insights while every tuple stays attached to "
              "the insight it supports: membership is computed outside the LLM, so coverage is 100% with no duplicates. "
@@ -305,9 +306,11 @@ LEDE = ("I work on LLM agents — evaluating what they can do, training them, an
 GROUND = ["formal verification", "mathematics", "code"]
 GROUND_K = "So far, mostly where an answer can be checked:"
 GROUND_NOW = "Now, self-improvement beyond checkable answers, including embodied, physical settings."
+GROUND_LINK = ("embodied, physical settings", "physvideo")   # the phrase that links to the paper it points at
 
 # Every news item, newest first. Home shows the first five; news.html shows them all.
 NEWS = [
+  ("Dec 2026", 'Released two preprints with code: <a href="https://lixin.ai/PhysVideo/">PhysVideo</a>, a video generation agent that measures its own physics, and <a href="https://lixin.ai/Radio2Map/">Radio2Map</a>, on reading 3D cities from sparse radio measurements with an image editor.'),
   ("Dec 2026", 'Our paper <a href="https://microsoft.github.io/AesCode/">AesCode</a> (on generating slides, posters and dashboards as code, with RL rewards split between deterministic verifiers and a VLM judge) was accepted to ICLR 2027.'),
   ("Oct 2026", "Recognized as a Top Reviewer for NeurIPS 2026."),
   ("Sep 2026", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification straight from raw SAR data, using a stacked metasurface as the classifier) was accepted to IEEE Transactions on Signal Processing.'),
@@ -325,7 +328,7 @@ NEWS = [
   ("May 2025", 'Our workshop on <a href="https://4drobotics-iros2025.github.io/">Advancements for Intelligent Robotics in 4D Scenes</a> at IROS 2025 was accepted.'),
   ("Mar 2025", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification for remote sensing) was accepted to the <a href="https://ml-for-rs.github.io/iclr2025/">ML4RS @ ICLR 2025</a>.'),
   ("Jan 2025", 'Our paper <a href="https://lixin.ai/TransPathNet/">TransPathNet</a> (on indoor pathloss prediction) was accepted to ICASSP 2025, ranked 4th in the Indoor Pathloss Challenge.'),
-  ("Jan 2025", 'Started my Ph.D. at NTU, supported by the NTU Research Scholarship.'),
+  ("2025", 'Started my Ph.D. at NTU, supported by the NTU Research Scholarship.'),
 ]
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400"
@@ -358,6 +361,12 @@ CV_PDF = "/data/Xin_Li_CV_2026.pdf"
 CV_UPDATED = "Dec 2026"   # month the CV PDF was last rebuilt; bump with it
 
 
+def ground_now():
+    """GROUND_NOW with its last phrase linked."""
+    text, pid = GROUND_LINK
+    return e(GROUND_NOW).replace(text, f'<a href="{e(BY[pid]["links"][0][1])}">{text}</a>')
+
+
 def cv_link(label="CV"):
     """A CV link with its update month beside it, kept on one line."""
     return (f'<span class="cv-link"><a href="{CV_PDF}">{e(label)}</a>'
@@ -382,7 +391,7 @@ def vshort(p):
     v = p["venue_long"]
     return (v.replace("IEEE Transactions on Signal Processing, 2026", "IEEE TSP 2026")
              .replace("EMNLP 2026 · Industry Track", "EMNLP 2026 Industry")
-             .replace("NeurIPS 2026 · Evaluations and Datasets Track", "NeurIPS 2026")
+             .replace("NeurIPS 2026 · Evaluations and Datasets Track", "NeurIPS 2026 E&D")
              .replace("arXiv preprint, 2026", "Preprint 2026")
              .replace("npj Wireless Technology, 2026", "npj Wireless Technology 2026")
              .replace("AI4NextG workshop @ NeurIPS 2025", "AI4NextG @ NeurIPS 2025")
@@ -490,7 +499,7 @@ def json_ld():
     return """
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://lixin.ai/#profile",
- "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-22T14:00:00+08:00", "url": "https://lixin.ai/",
+ "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-25T15:00:00+08:00", "url": "https://lixin.ai/",
  "mainEntity": {"@type": "Person", "@id": "https://lixin.ai/#person", "name": "Xin Li", "alternateName": "李鑫",
   "url": "https://lixin.ai/", "image": "https://lixin.ai/data/XinLI_profile.webp", "jobTitle": "PhD Student",
   "affiliation": {"@type": "Organization", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/"},
@@ -584,7 +593,7 @@ def loop_html(heading_level="h2"):
     <ol class="loop__list">{"".join(items)}
     </ol>
     <p class="loop__return"><span class="loop__return-mark" aria-hidden="true">↺</span><span><b>Back to 01.</b> {e(RETURN)}</span></p>
-    <p class="loop__ground"><span class="loop__ground-k">{e(GROUND_K)}</span>{ground}<span class="loop__ground-now">{e(GROUND_NOW)}</span></p>
+    <p class="loop__ground"><span class="loop__ground-k">{e(GROUND_K)}</span>{ground}<span class="loop__ground-now">{ground_now()}</span></p>
   </section>"""
 
 
@@ -672,7 +681,7 @@ def hero_block(variant=""):
     return f"""
   <header class="hero wrap {variant}">
     <div class="hero__text">
-      <p class="kicker">Ph.D. student · Nanyang Technological University · advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></p>
+      <p class="kicker">Ph.D. student · Nanyang Technological University · <span class="nowrap">advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></span></p>
       <h1 class="name">Xin Li<span class="name__cjk" lang="zh-Hans">李鑫</span></h1>
       <p class="lede">{e(LEDE)}</p>
       {links_html(HERO_LINKS, "links links--plain hero__links")}
@@ -767,7 +776,7 @@ def build_index():
     body = f"""
   <header class="hero wrap">
     <div class="hero__text">
-      <p class="kicker">Ph.D. student · Nanyang Technological University · advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></p>
+      <p class="kicker">Ph.D. student · Nanyang Technological University · <span class="nowrap">advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></span></p>
       <h1 class="name">Xin Li<span class="name__cjk" lang="zh-Hans">李鑫</span></h1>
       <p class="lede">{e(LEDE)}</p>
     </div>
@@ -969,7 +978,7 @@ def news_items(items, month_only=False):
 
 
 def build_news():
-    years = sorted({d.split()[1] for d, _ in NEWS}, reverse=True)
+    years = sorted({d.split()[-1] for d, _ in NEWS}, reverse=True)
     groups = "".join(
         f'<section class="year"><h2 class="year__h">{y}</h2>'
         f'<ol class="recent__list news-list">{news_items([n for n in NEWS if n[0].endswith(y)], month_only=True)}</ol></section>'
@@ -977,7 +986,7 @@ def build_news():
     body = f"""
   <header class="plain-head wrap">
     <h1 class="plain-h1">News</h1>
-    <p class="plain-sub">Since starting the Ph.D. in January 2025. Selected papers: <a href="publications.html">publications</a>.</p>
+    <p class="plain-sub">Since starting the Ph.D. in 2025. Selected papers: <a href="publications.html">publications</a>.</p>
   </header>
   <div class="wrap pubs-wrap">{groups}
   </div>"""
@@ -1030,10 +1039,10 @@ def build_about():
         ("Organizer", '<a href="https://4drobotics-iros2025.github.io/">AIR4D</a> workshop @ IROS 2025'),
     ])
     talks = rows([
-        ("Oct 2025", "<b>Teaching Large Language Models Mathematical Reasoning in Wireless Communications: From Benchmarking "
+        ("2025", "<b>Teaching Large Language Models Mathematical Reasoning in Wireless Communications: From Benchmarking "
                      "to Efficient Training</b> — ISEE Youth Scholar Forum, School of Information and Electronic Engineering, "
                      "Zhejiang University"),
-        ("Jun 2025", '<b>WirelessMathBench: A Mathematical Modeling Benchmark for LLMs in Wireless Communications</b> — '
+        ("2025", '<b>WirelessMathBench: A Mathematical Modeling Benchmark for LLMs in Wireless Communications</b> — '
                      'NICE Session 66, Evaluation Paper Sharing @ ICML &amp; ACL 2025 '
                      '(<a href="/data/talk_slides/WirelessMath_Slides.pdf">slides</a>)'),
     ])
@@ -1157,7 +1166,7 @@ def build_track():
     </div>
     <div class="track__return"><span class="track__rail" aria-hidden="true"></span>
       <p><b>03 → 01.</b> {e(RETURN)}</p></div>
-    <p class="track__ground"><span class="track__ground-k">{e(GROUND_K)}</span>{ground}<span class="track__now">{e(GROUND_NOW)}</span></p>
+    <p class="track__ground"><span class="track__ground-k">{e(GROUND_K)}</span>{ground}<span class="track__now">{ground_now()}</span></p>
   </section>""" + tail_sections(also_list=False)
     return page("track", HOME_TITLE if PROD else "Xin Li — the loop", body, DESC, home="track.html", canon="")
 
@@ -1165,7 +1174,7 @@ def build_track():
 # ---------------------------------------------------------------- home (curated loop, 10-14)
 # Two papers per thread on the home page; every other paper stays on its thread page and on Publications.
 HOME_SEL = {"evaluate": ["wmbxl", "dafnycomp"], "train": ["dnmopd", "remark"],
-            "orchestrate": ["debateledger", "sync"]}      # the first two per thread
+            "orchestrate": ["debateledger", "physvideo"]}
 
 
 def lead_item(w):
@@ -1203,7 +1212,7 @@ def build_home_a():
     </div>
     <div class="track__return"><span class="track__rail" aria-hidden="true"></span>
       <p><b>03 → 01.</b> {e(RETURN)}</p></div>
-    <p class="track__ground"><span class="track__ground-k">{e(GROUND_K)}</span>{ground}<span class="track__now">{e(GROUND_NOW)}</span></p>
+    <p class="track__ground"><span class="track__ground-k">{e(GROUND_K)}</span>{ground}<span class="track__now">{ground_now()}</span></p>
   </section>""" + tail_sections(also_list=False)
     return page("home-a", HOME_TITLE if PROD else "Xin Li — curated loop", body, DESC, home="home-a.html", canon="")
 
@@ -1231,12 +1240,12 @@ def build_scroll():
       <section class="step step--now" data-step="now" aria-labelledby="st-now">
         <p class="step__n">So far → now</p>
         <h3 class="step__verb" id="st-now">The loop, run by the agent</h3>
-        <p class="step__q">{e(GROUND_K)} {e(", ".join(GROUND))}. {e(GROUND_NOW)}</p>
+        <p class="step__q">{e(GROUND_K)} {e(", ".join(GROUND))}. {ground_now()}</p>
       </section>""")
     body = f"""
   <header class="hero hero--tall wrap">
     <div class="hero__text">
-      <p class="kicker">Ph.D. student · Nanyang Technological University · advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></p>
+      <p class="kicker">Ph.D. student · Nanyang Technological University · <span class="nowrap">advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></span></p>
       <h1 class="name">Xin Li<span class="name__cjk" lang="zh-Hans">李鑫</span></h1>
       <p class="lede">{e(LEDE)}</p>
       <p class="hero__cue" aria-hidden="true">The loop ↓</p>

@@ -130,6 +130,7 @@ a.label__aside:hover { color: var(--ink); }
 .hero__links { margin-top: 26px; gap: 6px 22px; }
 .kicker { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
 .kicker a { color: var(--ink); }
+.nowrap { white-space: nowrap; }
 .name { font-family: var(--f-display); font-weight: var(--w-name); font-size: var(--name-size); line-height: .9; letter-spacing: var(--track-name); }
 .name__cjk { font-family: var(--f-cjk); font-weight: 500; font-size: .34em; letter-spacing: .16em; color: var(--muted); margin-left: .5em; vertical-align: .32em; }
 .lede { font-family: var(--f-q); font-size: var(--lede-size); line-height: 1.38; max-width: 36ch; margin-top: 28px; color: var(--ink); }
@@ -376,6 +377,7 @@ a.label__aside:hover { color: var(--ink); }
   .steps__ret { margin-left: 0; }
   .site-head .wrap { gap: 10px 20px; }
   .nav { gap: 4px 16px; }
+  .nav__sep { display: none; }
   .preview { left: 16px; right: 16px; bottom: 12px; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
