@@ -137,8 +137,7 @@ P = [
        title="Target-Local Verifier Choice in Best-of-K Reasoning Selection", short="TLVC",
        authors="Xin Li, Hao Jiang, Weisi Lin",
        venue="EMNLP 2026", venue_long="Findings of EMNLP 2026", pos="first of 3",
-       links=[("Project", "https://lixin.ai/TLVC/"), ("Paper", "https://aclanthology.org/2026.findings-emnlp.374/"),
-              ("Code", "https://github.com/LiXin97/TLVC")],
+       links=[("Project", "https://lixin.ai/TLVC/"), ("Paper", "https://aclanthology.org/2026.findings-emnlp.374/")],
        fig=("34 × 7", "generators × verifiers", False),
        claim="On a 34-generator, 7-verifier Best-of-K math panel, one strong process reward model is the best fixed verifier overall — "
              "and still not the best verifier for every generator. Label-free candidate statistics predict which verifier class wins.",
