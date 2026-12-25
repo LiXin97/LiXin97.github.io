@@ -11,6 +11,7 @@ from pathlib import Path
 from html import escape
 import json
 import os
+import re
 
 OUT = Path(__file__).parent
 ROOT = OUT.parent.parent
@@ -478,8 +479,9 @@ PROD_FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wgh
               "&family=IBM+Plex+Mono:wght@400;500;600&display=swap")
 PROD_CJK = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap&text=%E6%9D%8E%E9%91%AB"
 PROD_HAND = "https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap&text=Change%20the%20future"
-# Home only: mount the 3D portrait unless the reader asked for less motion; without WebGL the photo stays.
-PORTRAIT_JS = """<script type="module">if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+# Home only: mount the 3D portrait on wide screens, unless the reader asked for less motion. Phones, and browsers
+# without WebGL, keep the photo.
+PORTRAIT_JS = """<script type="module">if (matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)').matches)
   import('/assets/portrait3d.js').then((m) => m.mountPortrait(document.querySelector('.portrait3d'))).catch(() => {});</script>
 """
 HOME_TITLE = "Xin Li @ NTU — Embodied AI & LLM Agents"
@@ -687,6 +689,50 @@ def hero_block(variant=""):
     </div>
     {hero_photo()}
   </header>"""
+
+
+def hero_first():
+    """Home hero: the contact line sits right under the name, so a phone shows it on the first screen."""
+    links = [("Email", "mailto:xin019@e.ntu.edu.sg"), ("Scholar", "https://scholar.google.com/citations?user=Hxf8sNkAAAAJ"), ("CV", CV_PDF)]
+    return f"""
+  <header class="hero hero--first wrap">
+    <div class="hero__id">
+      <p class="kicker">Ph.D. student · Nanyang Technological University · <span class="nowrap">advised by <a href="https://blogs.ntu.edu.sg/chau-yuen/">Prof. Chau Yuen</a></span></p>
+      <h1 class="name">Xin Li<span class="name__cjk" lang="zh-Hans">李鑫</span></h1>
+      {links_html(links, "links links--plain hero__links")}
+    </div>
+    <p class="lede">{e(LEDE)}</p>
+    {hero_photo()}
+  </header>"""
+
+
+# First-author papers that are accepted or published, best venue first: one finding each, its numbers in **bold**.
+# Every number is in the paper's current version; check them again when a paper gets a new one.
+PICKS = [
+  ("wmbxl", "**4,027** wireless-math problems: frontier models score **86.5–91.3%**, open 7B models **40–48%**."),
+  ("debateledger", "In **6,525** LLM debates, **804** wrong answers got fixed and **251** right ones broke."),
+  ("tlvc", "Across **34** LLMs and **7** verifiers, no single verifier is best for every model."),
+  ("icsc", "RL cuts a **0.5B** model’s signal-prediction error by **49%**, to **2.85 dB**, on par with GPT-4o."),
+]
+
+
+def picks():
+    items = []
+    for pid, line in PICKS:
+        p = BY[pid]
+        joint = "joint first · " if p["pos"].startswith("joint") else ""
+        items.append(f"""
+      <li><a class="pick" href="{e(p['links'][0][1])}">
+        <span class="pick__name">{e(p['short'])}</span>
+        <span class="pick__line">{re.sub(r"[*][*](.+?)[*][*]", r"<b>\1</b>", e(line))}</span>
+        <span class="pick__v">{joint}{e(vshort(p))}</span>
+      </a></li>""")
+    return f"""
+  <section class="picks wrap" aria-labelledby="picks-h">
+    <h2 id="picks-h" class="label"><span>Selected first-author work</span><a class="label__aside" href="publications.html">Publications →</a></h2>
+    <ol class="picks__list">{"".join(items)}
+    </ol>
+  </section>"""
 
 
 def hero_photo():
@@ -1189,7 +1235,8 @@ def rest_names(t, shown):
 
 
 def build_home_a():
-    """Curated loop: the three threads; each shows two papers with one line each; the rest is one link to the thread page."""
+    """Hero, four first-author papers with one number each, then the curated loop: three threads, two papers with one line
+    each, and one link to the thread page for the rest."""
     panels = []
     for k, t in enumerate(THREADS):
         sel = HOME_SEL[t["id"]]
@@ -1204,9 +1251,9 @@ def build_home_a():
         if k < 2:
             panels.append('<span class="track__link" aria-hidden="true"><i></i></span>')
     ground = "".join(f"<span>{e(g)}</span>" for g in GROUND)
-    body = hero_block() + f"""
+    body = hero_first() + picks() + f"""
   <section class="track wrap" aria-labelledby="loop-h">
-    <h2 id="loop-h" class="label"><span>The research, as one loop</span><a class="label__aside" href="publications.html">Selected publications →</a></h2>
+    <h2 id="loop-h" class="label"><span>The research, as one loop</span><span class="label__aside">three questions · one return</span></h2>
     <div class="track__row">{"".join(panels)}
     </div>
     <div class="track__return"><span class="track__rail" aria-hidden="true"></span>

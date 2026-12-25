@@ -375,8 +375,13 @@ a.label__aside:hover { color: var(--ink); }
   .portrait { max-width: 160px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .steps__ret { margin-left: 0; }
-  .site-head .wrap { gap: 10px 20px; }
-  .nav { gap: 4px 16px; }
+  /* two rows: the name with News, About and CV, then the threads and Publications */
+  .site-head .wrap { gap: 2px 16px; padding-block: 12px 10px; justify-content: flex-start; }
+  .site-head .wrap::after { content: ""; order: 1; flex-basis: 100%; }
+  .site-head .brand { margin-right: auto; }
+  .nav { display: contents; }
+  .nav a { order: 2; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  .nav a[href="news.html"], .nav a[href="about.html"], .nav a[href$=".pdf"] { order: 1; }
   .nav__sep { display: none; }
   .preview { left: 16px; right: 16px; bottom: 12px; justify-content: center; }
 }
