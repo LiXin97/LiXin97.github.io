@@ -1044,10 +1044,10 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Drove the multimodal LLM that ranks TikTok Shop reviews "
-                       "across global markets: ran its full post-training (SFT → RL → on-policy distillation), improved sales (GMV) "
-                       "in A/B tests, and merged it into the main production system. Built an LLM agent system that audits "
-                       "live review sections weekly and feeds the failures back into&nbsp;training."),
+        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Owned the multimodal LLM that ranks product reviews on "
+                       "TikTok Shop, end to end: designed the training pipeline (SFT, RL, on-policy distillation), trained the model, and ran the "
+                       "online A/B tests. It raised sales (GMV) and now runs in the main production system. Also built, on my own, a code-agent "
+                       "system that audits live review sections every week and tracks their overall&nbsp;quality."),
         ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Built the rule-based layout checks used as RL '
                  'rewards in <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), which trains models to write slides, '
                  'posters, and dashboards as code.'),
