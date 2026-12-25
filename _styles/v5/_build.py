@@ -61,7 +61,7 @@ P = [
        fig=("−553", "net, under equal weights", True),
        claim="Debate can turn a wrong answer right, and it can also talk a correct majority into a wrong one. "
              "DebateLedger counts the two apart, and finds that stopping collapse also stops correction: "
-             "across 6,925 logged MMLU-Pro debates, 253 collapses turned a correct majority wrong. In replay, freezing every debate "
+             "across 6,925 logged MMLU-Pro debates, 253 collapses turned a correct majority wrong. Replayed on the 6,525 open-model debates, freezing every one "
              "prevents 251 collapses but loses 804 corrections — net −553 under equal weights. "
              "58.9% of collapses begin in the first debate round.",
        scope=None),
