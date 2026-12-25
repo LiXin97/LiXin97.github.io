@@ -710,7 +710,7 @@ def hero_first():
 # Every number is in the paper's current version; check them again when a paper gets a new one.
 PICKS = [
   ("wmbxl", "**4,027** wireless-math problems: frontier models score **86.5–91.3%**, open 7B models **40–48%**."),
-  ("debateledger", "In **6,525** LLM debates, **804** wrong answers got fixed and **251** right ones broke."),
+  ("debateledger", "In **6,525** open-model debates, **804** wrong answers got fixed and **251** right ones broke."),
   ("tlvc", "No verifier is best for all **34** LLMs; adapting the choice to each gains about **2 points**."),
   ("icsc", "RL cuts a **0.5B** model’s signal-prediction error by **49%**, to **2.85 dB**, on par with GPT-4o."),
 ]
