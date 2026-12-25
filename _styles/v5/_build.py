@@ -720,12 +720,11 @@ def picks():
     items = []
     for pid, line in PICKS:
         p = BY[pid]
-        joint = "joint first · " if p["pos"].startswith("joint") else ""
         items.append(f"""
       <li><a class="pick" href="{e(p['links'][0][1])}">
         <span class="pick__name">{e(p['short'])}</span>
         <span class="pick__line">{re.sub(r"[*][*](.+?)[*][*]", r"<b>\1</b>", e(line))}</span>
-        <span class="pick__v">{joint}{e(vshort(p))}</span>
+        <span class="pick__v">{e(vshort(p))}</span>
       </a></li>""")
     return f"""
   <section class="picks wrap" aria-labelledby="picks-h">
