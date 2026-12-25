@@ -163,8 +163,8 @@ P = [
        links=[("Paper", "https://www.nature.com/articles/s44459-026-00084-5")],
        fig=("2.85 dB", "mean error from a 0.5B model", False),
        claim="Small language models can learn physical reasoning from rewards. Fine-tuned with GRPO and physics-informed rewards, "
-             "a 0.5B model reconstructs RSSI along UAV flight paths at 2.85 dB mean absolute error, 49% below its untrained baseline "
-             "and on par with GPT-4o, transfers zero-shot to spatial interpolation, and runs at 3 ms latency.",
+             "a 0.5B model reconstructs RSSI along UAV flight paths at 2.85 dB mean absolute error, 49% below its untrained baseline; "
+             "55% of its predictions land within 2 dB, against 51% for GPT-4o. It transfers zero-shot to spatial interpolation and runs at 3 ms latency.",
        scope=None),
   dict(id="dafnycomp", blurb="Models that verify functions one at a time can still fail once the specifications have to compose.",
        thread="evaluate", year=2026, lead=True,
@@ -712,7 +712,7 @@ PICKS = [
   ("wmbxl", "**4,027** wireless-math problems: frontier models score **86.5–91.3%**, open 7B models **40–48%**."),
   ("debateledger", "In **6,525** open-model debates, **804** wrong answers got fixed and **251** right ones broke."),
   ("tlvc", "No verifier is best for all **34** LLMs; adapting the choice to each gains about **2 points**."),
-  ("icsc", "RL cuts a **0.5B** model’s signal-prediction error by **49%**, to **2.85 dB**, on par with GPT-4o."),
+  ("icsc", "RL cuts a **0.5B** model’s signal-prediction error by **49%**, to **2.85 dB**."),
 ]
 
 
