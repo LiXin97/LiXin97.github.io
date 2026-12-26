@@ -317,7 +317,6 @@ GROUND_LINK = ("embodied, physical settings", "physvideo")   # the phrase that l
 
 # Every news item, newest first. Home shows the first five; news.html shows them all.
 NEWS = [
-  ("Dec 2026", 'Released three preprints with code: <a href="https://lixin.ai/PhysVideo/">PhysVideo</a>, a video generation agent that measures its own physics; <a href="https://lixin.ai/Radio2Map/">Radio2Map</a>, on reading 3D cities from sparse radio measurements with an image editor; and <a href="https://arxiv.org/abs/2612.05002">ManipISA</a> (equal contribution), on robot agents that run on low-cost, open-weight LLMs.'),
   ("Dec 2026", 'Our paper <a href="https://microsoft.github.io/AesCode/">AesCode</a> (on generating slides, posters and dashboards as code, with RL rewards split between deterministic verifiers and a VLM judge) was accepted to ICLR 2027.'),
   ("Oct 2026", "Recognized as a Top Reviewer for NeurIPS 2026."),
   ("Sep 2026", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification straight from raw SAR data, using a stacked metasurface as the classifier) was accepted to IEEE Transactions on Signal Processing.'),
