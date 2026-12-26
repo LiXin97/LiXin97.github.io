@@ -257,6 +257,13 @@ P = [
               ("Code", "https://github.com/LiXin97/TransPathNet")],
        fig=("4th", "Indoor Pathloss Prediction Challenge", False),
        claim="Placed 4th in the Indoor Pathloss Prediction Challenge, at 9.73 dB RMSE.", scope=None),
+  dict(id="manipisa", thread="robotics", year=2026, lead=False,       # joint first, listed second: never among the first-author work
+       title="Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents", short="ManipISA",
+       authors="Lei Ye*, Xin Li*, Annan Wang, Zunhan Wang, Lei Yang, Ziying Song, Jingyang Hu, Xiaotian Chen, Kehua Yang, "
+               "Chau Yuen, Jie Xiong, Hongbo Jiang",
+       venue="Preprint 2026", venue_long="arXiv preprint, 2026", pos="joint first of 12",
+       links=[("Paper", "https://arxiv.org/abs/2612.05002"), ("Code", "https://github.com/Harbara-Ai/ManipISA")],
+       fig=None, claim=None, scope=None),
   dict(id="coplanar", thread="robotics", year=2020, lead=True,
        title="Co-Planar Parametrization for Stereo-SLAM and Visual-Inertial Odometry", short="Co-Planar VIO",
        authors="Xin Li*, Yanyan Li*, Evin Pinar Örnek, Jinlong Lin, Federico Tombari",
@@ -310,7 +317,7 @@ GROUND_LINK = ("embodied, physical settings", "physvideo")   # the phrase that l
 
 # Every news item, newest first. Home shows the first five; news.html shows them all.
 NEWS = [
-  ("Dec 2026", 'Released two preprints with code: <a href="https://lixin.ai/PhysVideo/">PhysVideo</a>, a video generation agent that measures its own physics, and <a href="https://lixin.ai/Radio2Map/">Radio2Map</a>, on reading 3D cities from sparse radio measurements with an image editor.'),
+  ("Dec 2026", 'Released three preprints with code: <a href="https://lixin.ai/PhysVideo/">PhysVideo</a>, a video generation agent that measures its own physics; <a href="https://lixin.ai/Radio2Map/">Radio2Map</a>, on reading 3D cities from sparse radio measurements with an image editor; and <a href="https://arxiv.org/abs/2612.05002">ManipISA</a> (equal contribution), on robot agents that run on low-cost, open-weight LLMs.'),
   ("Dec 2026", 'Our paper <a href="https://microsoft.github.io/AesCode/">AesCode</a> (on generating slides, posters and dashboards as code, with RL rewards split between deterministic verifiers and a VLM judge) was accepted to ICLR 2027.'),
   ("Oct 2026", "Recognized as a Top Reviewer for NeurIPS 2026."),
   ("Sep 2026", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification straight from raw SAR data, using a stacked metasurface as the classifier) was accepted to IEEE Transactions on Signal Processing.'),
@@ -500,7 +507,7 @@ def json_ld():
     return """
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://lixin.ai/#profile",
- "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-25T15:00:00+08:00", "url": "https://lixin.ai/",
+ "dateCreated": "2024-04-05T14:53:00+08:00", "dateModified": "2026-12-26T12:00:00+08:00", "url": "https://lixin.ai/",
  "mainEntity": {"@type": "Person", "@id": "https://lixin.ai/#person", "name": "Xin Li", "alternateName": "李鑫",
   "url": "https://lixin.ai/", "image": "https://lixin.ai/data/XinLI_profile.webp", "jobTitle": "PhD Student",
   "affiliation": {"@type": "Organization", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/"},
@@ -928,7 +935,7 @@ def build_thread(t):
 
 # ---------------------------------------------------------------- publications
 LABEL = {"evaluate": "01 Evaluate", "train": "02 Train", "orchestrate": "03 Orchestrate",
-         "wireless": "Wireless systems", "robotics": "Robot perception"}
+         "wireless": "Wireless systems", "robotics": "Robotics"}
 
 
 def pub(p):
@@ -965,8 +972,8 @@ def pub_rank(p):
     return (n != 1, tier, n, joint)
 
 
-# Newest first by arXiv date; SYNC sits between ReMaRk and DN-MOPD.
-PREPRINT_ORDER = ["physvideo", "radio2map", "remark", "sync", "dnmopd", "erropd"]   # ErrOPD: v1 May 2026 (v2 10-14)
+# Papers with Xin listed first, newest first by arXiv date (SYNC sits between ReMaRk and DN-MOPD); then those he is not listed first on.
+PREPRINT_ORDER = ["physvideo", "radio2map", "remark", "sync", "dnmopd", "erropd", "manipisa"]   # ErrOPD: v1 May 2026 (v2 10-14)
 
 
 def is_first(p):
