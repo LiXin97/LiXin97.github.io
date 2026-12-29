@@ -775,7 +775,7 @@ def tail_sections(also_list=True):
       <p>Robot perception — visual-inertial odometry at MEGVII, RGB-D + IMU indoor mapping at Microsoft Research Asia,
         and multimodal localization at Gausium Robotics, where I led a five-engineer team and shipped to a fleet of
         <b>1,000+</b> commercial cleaning robots. Then LLM evaluation as a research assistant at NTU, building WirelessMathBench.
-        During the Ph.D., internships at ByteDance (TikTok Shop), on the multimodal LLM review ranker, and at Microsoft
+        During the Ph.D., internships at ByteDance, on the multimodal LLM review ranker, and at Microsoft
         Research Asia, on agent-generated slides. <a href="about.html#experience">More →</a></p>
     </div>
     <div>
@@ -856,7 +856,7 @@ def build_index():
       <p>Robot perception — visual-inertial odometry at MEGVII, RGB-D + IMU indoor mapping at Microsoft Research Asia,
         and multimodal localization at Gausium Robotics, where I led a five-engineer team and shipped to a fleet of
         <b>1,000+</b> commercial cleaning robots. Then LLM evaluation as a research assistant at NTU, building WirelessMathBench.
-        During the Ph.D., internships at ByteDance (TikTok Shop), on the multimodal LLM review ranker, and at Microsoft
+        During the Ph.D., internships at ByteDance, on the multimodal LLM review ranker, and at Microsoft
         Research Asia, on agent-generated slides. <a href="about.html#experience">More →</a></p>
     </div>
     <div>
@@ -1050,11 +1050,11 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance (TikTok Shop). Owned the multimodal LLM that ranks product reviews on "
-                       "TikTok Shop, end to end: designed the training pipeline (SFT, RL, on-policy distillation), trained the model, and ran the "
+        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance, Singapore. Owned the multimodal LLM that ranks product reviews, "
+                       "end to end: designed the training pipeline (SFT, RL, on-policy distillation), trained the model, and ran the "
                        "online A/B tests. It raised sales (GMV) and now runs in the main production system. Also built, on my own, a code-agent "
                        "system that audits live review sections every week and tracks their overall&nbsp;quality."),
-        ("2026", '<b>Research Intern</b>, Microsoft Research Asia (remote). Built the rule-based layout checks used as RL '
+        ("2026", '<b>Research Intern</b>, Microsoft Research Asia. Built the rule-based layout checks used as RL '
                  'rewards in <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), which trains models to write slides, '
                  'posters, and dashboards as code.'),
         ("2024 – 2025", f'<b>Research Assistant</b>, NTU Singapore. With Prof. Chau Yuen. Built '
@@ -1120,7 +1120,7 @@ def build_about():
       <p class="about-bio">Before my Ph.D. I worked on robot perception — visual-inertial odometry at MEGVII, RGB-D + IMU
         indoor mapping at Microsoft Research Asia, and multimodal localization at Gausium Robotics, where I led a
         five-engineer team and shipped to a fleet of 1,000+ commercial cleaning robots — and then on LLM evaluation as a
-        research assistant at NTU, building WirelessMathBench. During the Ph.D. I have interned at ByteDance (TikTok Shop),
+        research assistant at NTU, building WirelessMathBench. During the Ph.D. I have interned at ByteDance,
         on the multimodal LLM review ranker, and at Microsoft Research Asia, on agent-generated slides.
         The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before.</p>
       <p class="links links--plain"><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a>{cv_link('CV (PDF)')}<a href="https://scholar.google.com/citations?user=Hxf8sNkAAAAJ">Scholar</a><a href="https://github.com/LiXin97">GitHub</a><a href="https://www.linkedin.com/in/xin-li-1196331a0/">LinkedIn</a></p>
