@@ -1050,10 +1050,10 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Shipped a production multimodal LLM ranking pipeline on verl and vLLM '
-                           'combining GRPO, DPO, IPW-weighted listwise alignment, KL anchoring, and on-policy distillation (OPD) over semi-decoupled async rollouts with entropy diagnostics, '
-                           'delivering a statistically significant online GMV lift in live A/B tests (metrics under NDA). '
-                           'Built a multi-agent weekly auditing platform with bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails for large-scale model quality monitoring.'),
+        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Designed and deployed an LLM post-training pipeline for multimodal ranking on verl and vLLM, '
+                           'combining GRPO, DPO, inverse-propensity-weighted listwise alignment, KL anchoring, and on-policy distillation (OPD) with semi-decoupled asynchronous rollouts, '
+                           'achieving a statistically significant increase in GMV in online A/B tests. '
+                           'Built a multi-agent system for weekly model quality audits using bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
                            'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
                            'Built deterministic rule-based layout verifiers paired with a vision-language judge, lifting visual quality by 31.1 points on 8B models '
