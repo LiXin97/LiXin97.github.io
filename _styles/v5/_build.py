@@ -1051,7 +1051,7 @@ def rows(items):
 def build_about():
     exp = rows([
         ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Designed and deployed an LLM post-training pipeline for multimodal ranking on verl and vLLM, '
-                           'combining GRPO, DPO, inverse-propensity-weighted listwise alignment, KL anchoring, and on-policy distillation (OPD) with semi-decoupled asynchronous rollouts, '
+                           'combining GRPO, DPO, and on-policy distillation (OPD) with semi-decoupled asynchronous rollouts, '
                            'achieving a statistically significant increase in GMV in online A/B tests. '
                            'Built a multi-agent system for weekly model quality audits using bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
