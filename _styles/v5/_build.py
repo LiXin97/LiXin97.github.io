@@ -1051,10 +1051,12 @@ def rows(items):
 def build_about():
     exp = rows([
         ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Owned end-to-end multimodal LLM ranking on verl and GRPO, '
-                           'designing decoupled Reverse-KL and teacher-rollout Forward-KL multi-teacher on-policy distillation (DN-MOPD, ErrOPD), '
-                           'adaptive fast-slow thinking rewards, and weighted MoE SFT losses that lifted online GMV in A/B tests and shipped into main production. '
-                           'Engineered semi-decoupled asynchronous rollouts on verl and vLLM, co-designed <a href="https://graphreduce.github.io/">GraphReduce</a> (EMNLP 2026), '
-                           'and built an autonomous multi-agent weekly auditing&nbsp;pipeline.'),
+                           'combining DPO, IPW-weighted listwise alignment, KL anchoring, two-step multi-teacher distillation, fast-slow thinking rewards, and weighted MoE SFT '
+                           'with entropy diagnostics that lifted online GMV in A/B tests and shipped to production (first-author papers: '
+                           '<a href="https://lixin.ai/ReMaRk/">ReMaRk</a>, <a href="https://lixin.ai/DN-MOPD/">DN-MOPD</a>, <a href="https://lixin.ai/ErrOPD/">ErrOPD</a>). '
+                           'Engineered semi-decoupled asynchronous rollouts and high-concurrency serving diagnostics on verl and vLLM (prefill bottlenecks, prefix caching, timeout tuning). '
+                           'Built an autonomous multi-agent weekly auditing platform with bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails; '
+                           'first-authored <a href="https://lixin.ai/TLVC/">TLVC</a> (EMNLP 2026) and co-authored <a href="https://graphreduce.github.io/">GraphReduce</a> (EMNLP 2026).'),
         ("Sep 2026 – now", "<b>Quantitative Research Consultant (Part-Time)</b>, WorldQuant BRAIN, Singapore. Architected an autonomous multi-agent LLM "
                            "alpha-discovery harness with closed-loop recursive self-improvement across strategist, miner, and statistical reviewer agents, "
                            "running large-scale backtesting and out-of-sample evaluation to deliver over 220 active signals across 44 diversity-constrained alpha groups."),
