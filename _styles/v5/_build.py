@@ -1050,10 +1050,9 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Shipped a production multimodal LLM ranking pipeline on verl and GRPO, '
-                           'combining DPO, IPW-weighted listwise alignment, and KL anchoring to deliver a statistically significant online GMV lift in live A/B tests (metrics under NDA). '
-                           'Developed two-step multi-teacher on-policy distillation and weighted MoE SFT with entropy diagnostics, and engineered semi-decoupled async rollouts on verl and vLLM '
-                           '(sequence packing, activation offloading, fault-tolerant teacher recovery, prefill and prefix-caching optimizations). '
+        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Shipped a production multimodal LLM ranking pipeline on verl and vLLM '
+                           'combining GRPO, DPO, IPW-weighted listwise alignment, KL anchoring, and on-policy distillation (OPD) over semi-decoupled async rollouts with entropy diagnostics, '
+                           'delivering a statistically significant online GMV lift in live A/B tests (metrics under NDA). '
                            'Built a multi-agent weekly auditing platform with bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails for large-scale model quality monitoring.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
                            'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
