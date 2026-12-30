@@ -1,0 +1,16 @@
+{
+  "worker-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file|view_file|ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /home/xin/assistant/bin/agy-worker-guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

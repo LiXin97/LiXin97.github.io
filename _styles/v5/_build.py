@@ -1050,16 +1050,11 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Owned end-to-end multimodal LLM ranking on verl and GRPO, '
-                           'combining DPO, IPW-weighted listwise alignment, KL anchoring, two-step multi-teacher distillation, fast-slow thinking rewards, and weighted MoE SFT '
-                           'with entropy diagnostics that lifted online GMV in A/B tests and shipped to production (first-author papers: '
-                           '<a href="https://lixin.ai/ReMaRk/">ReMaRk</a>, <a href="https://lixin.ai/DN-MOPD/">DN-MOPD</a>, <a href="https://lixin.ai/ErrOPD/">ErrOPD</a>). '
-                           'Engineered semi-decoupled asynchronous rollouts and high-concurrency serving diagnostics on verl and vLLM (prefill bottlenecks, prefix caching, timeout tuning). '
-                           'Built an autonomous multi-agent weekly auditing platform with bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails; '
-                           'first-authored <a href="https://lixin.ai/TLVC/">TLVC</a> (EMNLP 2026) and co-authored <a href="https://graphreduce.github.io/">GraphReduce</a> (EMNLP 2026).'),
-        ("Sep 2026 – now", "<b>Quantitative Research Consultant (Part-Time)</b>, WorldQuant BRAIN, Singapore. Architected an autonomous multi-agent LLM "
-                           "alpha-discovery harness with closed-loop recursive self-improvement across strategist, miner, and statistical reviewer agents, "
-                           "running large-scale backtesting and out-of-sample evaluation to deliver over 220 active signals across 44 diversity-constrained alpha groups."),
+        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Shipped a production multimodal LLM ranking pipeline on verl and GRPO, '
+                           'combining DPO, IPW-weighted listwise alignment, and KL anchoring to deliver a statistically significant online GMV lift in live A/B tests (metrics under NDA). '
+                           'Developed two-step multi-teacher on-policy distillation and weighted MoE SFT with entropy diagnostics, and engineered semi-decoupled async rollouts on verl and vLLM '
+                           '(sequence packing, activation offloading, fault-tolerant teacher recovery, prefill and prefix-caching optimizations). '
+                           'Built a multi-agent weekly auditing platform with bootstrap significance testing, drift calibration, and verifiable anti-bias guardrails for large-scale model quality monitoring.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
                            'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
                            'Built deterministic rule-based layout verifiers paired with a vision-language judge, lifting visual quality by 31.1 points on 8B models '
@@ -1070,7 +1065,7 @@ def build_about():
                                 f'<a href="{e(BY["transpath"]["links"][0][1])}">TransPathNet</a> for indoor radio-map prediction (ICASSP 2025).'),
         ("Mar 2022 – Apr 2024", "<b>Algorithm Tech Lead</b>, Gausium Robotics, Singapore. Led a five-engineer algorithm team owning architecture, "
                                 "code reviews, and real-time C++ production delivery for hierarchical multimodal localization fusing vision, LiDAR, Wi-Fi, and UWB "
-                                "via probabilistic state estimation, reaching 95% accuracy across 100,000+ m² venues on a fleet of 1,000+ active robots."),
+                                "via probabilistic state estimation, achieving a 95% localization success rate across 100,000+ m² venues on a fleet of 1,000+ active robots."),
         ("2020 – 2021", "<b>Research Intern</b>, Microsoft Research Asia, Beijing. With Dr. Yang Liu and Dr. Yizhong Zhang. "
                         "RGB-D + IMU fusion for large-scale indoor mapping; vectorized maps of 10,000+ m² at sub-meter accuracy."),
         ("2019 – 2020", f'<b>Research Intern</b>, MEGVII, Beijing. With Dr. Yijia He. Point-line visual-inertial odometry '
