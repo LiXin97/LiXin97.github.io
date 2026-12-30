@@ -1058,7 +1058,7 @@ def build_about():
         ("Sep 2026 – now", "<b>Quantitative Research Consultant (Part-Time)</b>, WorldQuant BRAIN, Singapore. Architected an autonomous multi-agent LLM "
                            "alpha-discovery harness with closed-loop recursive self-improvement across strategist, miner, and statistical reviewer agents, "
                            "running large-scale backtesting and out-of-sample evaluation to deliver over 220 active signals across 44 diversity-constrained alpha groups."),
-        ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), '
+        ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
                            'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
                            'Built deterministic rule-based layout verifiers paired with a vision-language judge, lifting visual quality by 31.1 points on 8B models '
                            'and 22.4 points on 32B models over same-size Qwen3-VL baselines.'),
