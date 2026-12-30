@@ -1052,7 +1052,7 @@ def build_about():
     exp = rows([
         ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Proposed a personalized LLM post-training algorithm for multimodal ranking integrating '
                            'post-view and post-purchase behavioral verification with GRPO, DPO, and on-policy distillation (OPD), delivering a statistically significant online GMV lift in large-scale live A/B tests and shipping directly to the main production ranking system. '
-                           'Engineered scalable multimodal post-training and high-concurrency serving infrastructure with fault-tolerant teacher recovery, sequence packing, activation offloading, and prefill/prefix-caching optimizations to cut end-to-end training and evaluation latency. '
+                           'Designed a multi-granularity personalized ranking system supporting both cohort-level personalization across diverse user segments and deep user-level personalization conditioned on individual interaction depth. '
                            'Built an automated multi-agent auditing and competitive-benchmarking system with bootstrap significance testing, drift calibration, and anti-bias guardrails to diagnose failure modes against competing systems and accelerate iteration, '
                            'lifting review-insight synthesis from trailing to outperforming competitors and shipping a significant online GMV lift to production.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
