@@ -1127,7 +1127,7 @@ def build_about():
         five-engineer team and shipped to a fleet of 1,000+ commercial cleaning robots — and then on LLM evaluation as a
         research assistant at NTU, building WirelessMathBench. During the Ph.D. I have interned at ByteDance,
         on the multimodal LLM review ranker, and at Microsoft Research Asia, on agent-generated slides.
-        The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before. I am open to 2027 Ph.D. research internships starting March 2027 (3 to 12+ months, flexible duration).</p>
+        The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before. I am open to 2027 Ph.D. research internships (3 to 12+ months, flexible duration).</p>
       <p class="links links--plain"><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a>{cv_link('CV (PDF)')}<a href="https://scholar.google.com/citations?user=Hxf8sNkAAAAJ">Scholar</a><a href="https://github.com/LiXin97">GitHub</a><a href="https://www.linkedin.com/in/xin-li-1196331a0/">LinkedIn</a></p>
     </div>
   </header>
