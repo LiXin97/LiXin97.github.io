@@ -1063,7 +1063,7 @@ def build_about():
                                 f'modeling in wireless communications (ACL 2025), and '
                                 f'<a href="{e(BY["transpath"]["links"][0][1])}">TransPathNet</a> for indoor radio-map prediction (ICASSP 2025).'),
         ("Mar 2022 – Apr 2024", "<b>Algorithm Tech Lead</b>, Gausium Robotics, Singapore. Led a five-engineer algorithm team owning architecture, "
-                                "code reviews, and real-time C++ production delivery for hierarchical multimodal localization fusing vision, LiDAR, Wi-Fi, and UWB "
+                                "code reviews, and real-time C++ production delivery for hierarchical multimodal localization fusing vision, LiDAR, and Wi-Fi "
                                 "via probabilistic state estimation, achieving a 95% localization success rate across 100,000+ m² venues on a fleet of 1,000+ active robots."),
         ("2020 – 2021", "<b>Research Intern</b>, Microsoft Research Asia, Beijing. With Dr. Yang Liu and Dr. Yizhong Zhang. "
                         "RGB-D + IMU fusion for large-scale indoor mapping; vectorized maps of 10,000+ m² at sub-meter accuracy."),
