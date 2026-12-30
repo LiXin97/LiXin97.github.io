@@ -1050,10 +1050,11 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Proposed a personalized post-training algorithm for multimodal ranking combining '
-                           'post-view/post-purchase verification with GRPO, DPO, and on-policy distillation (OPD), delivering a statistically significant online GMV lift in A/B tests and shipping to production. '
-                           'Built a multi-agent auditing and competitive-benchmarking system with bootstrap testing, drift calibration, and anti-bias guardrails to surface failure modes and accelerate iteration, '
-                           'lifting review-insight synthesis from trailing to outperforming competing systems and shipping a significant online GMV lift to production.'),
+        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Proposed a personalized LLM post-training algorithm for multimodal ranking integrating '
+                           'post-view and post-purchase behavioral verification with GRPO, DPO, and on-policy distillation (OPD), delivering a statistically significant online GMV lift in large-scale live A/B tests and shipping directly to the main production ranking system. '
+                           'Engineered scalable multimodal post-training and high-concurrency serving infrastructure with fault-tolerant teacher recovery, sequence packing, activation offloading, and prefill/prefix-caching optimizations to cut end-to-end training and evaluation latency. '
+                           'Built an automated multi-agent auditing and competitive-benchmarking system with bootstrap significance testing, drift calibration, and anti-bias guardrails to diagnose failure modes against competing systems and accelerate iteration, '
+                           'lifting review-insight synthesis from trailing to outperforming competitors and shipping a significant online GMV lift to production.'),
         ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://microsoft.github.io/AesCode/">AesCode</a> (ICLR 2027), '
                            'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
                            'Built deterministic rule-based layout verifiers paired with a vision-language judge, lifting visual quality by 31.1 points on 8B models '
