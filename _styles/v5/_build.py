@@ -320,17 +320,17 @@ NEWS = [
   ("Dec 2026", 'Our paper <a href="https://microsoft.github.io/AesCode/">AesCode</a> (on generating slides, posters and dashboards as code, with RL rewards split between deterministic verifiers and a VLM judge) was accepted to ICLR 2027.'),
   ("Oct 2026", "Recognized as a Top Reviewer for NeurIPS 2026."),
   ("Sep 2026", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification straight from raw SAR data, using a stacked metasurface as the classifier) was accepted to IEEE Transactions on Signal Processing.'),
-  ("Sep 2026", 'Two of our papers were accepted to the NeurIPS 2026 Evaluations and Datasets Track: <a href="https://lixin.ai/WirelessMathBench-XL/">WirelessMathBench-XL</a>, a wireless-math benchmark shipped with a rerunnable contamination audit, and <a href="https://lixin.ai/DebateLedger/">DebateLedger</a>, a protocol separating harmful collapse from useful correction in multi-agent LLM debate.'),
+  ("Sep 2026", 'Two of our papers were accepted to NeurIPS 2026: <a href="https://lixin.ai/WirelessMathBench-XL/">WirelessMathBench-XL</a>, a wireless-math benchmark shipped with a rerunnable contamination audit, and <a href="https://lixin.ai/DebateLedger/">DebateLedger</a>, a protocol separating harmful collapse from useful correction in multi-agent LLM debate.'),
   ("Sep 2026", 'Our paper <a href="https://www.nature.com/articles/s44459-026-00084-5">ICSC</a> (on reconstructing wireless signals for low-altitude networks with small language models trained by reinforcement learning) was published in npj Wireless Technology.'),
-  ("Aug 2026", 'Two of our papers were accepted to EMNLP 2026: <a href="https://lixin.ai/TLVC/">TLVC</a>, on picking the right verifier for best-of-K reasoning selection (Findings), and <a href="https://graphreduce.github.io/">GraphReduce</a>, on coverage-preserving LLM aggregation of e-commerce reviews (Industry Track).'),
+  ("Aug 2026", 'Two of our papers were accepted to EMNLP 2026: <a href="https://lixin.ai/TLVC/">TLVC</a>, on picking the right verifier for best-of-K reasoning selection, and <a href="https://graphreduce.github.io/">GraphReduce</a>, on coverage-preserving LLM aggregation of e-commerce reviews.'),
   ("Jun 2026", 'Our paper <a href="https://robustmad.github.io/">RobustMAD</a> (a robustness benchmark for multimodal small language models in anomaly detection) was accepted to TMLR.'),
   ("May 2026", 'Our paper <a href="https://arxiv.org/pdf/2507.16331">Re:Form</a> (on cutting human annotations from RL-trained formal software verification) was accepted to TMLR.'),
-  ("Apr 2026", 'Our paper <a href="https://livecannbench.github.io/">LiveCANNBench</a> (a benchmark for AI coding on Ascend CANN) was accepted to Findings of ACL 2026.'),
+  ("Apr 2026", 'Our paper <a href="https://livecannbench.github.io/">LiveCANNBench</a> (a benchmark for AI coding on Ascend CANN) was accepted to ACL 2026.'),
   ("Jan 2026", 'Received a Google Gemini Academic Program Award (US$10,000).'),
   ("Jan 2026", 'Our paper <a href="https://dafnycomp.github.io/">DafnyComp</a> (on benchmarking LLMs for compositional formal verification) was accepted to ICLR 2026.'),
   ("Dec 2025", 'Received the Rohde &amp; Schwarz Award at the IEEE 6G Summit Singapore.'),
   ("Sep 2025", 'Our paper <a href="https://lixin.ai/LACP/">LACP</a> (a communication protocol for LLM agents) was accepted to <a href="https://ai4nextg.github.io/">AI4NextG @ NeurIPS 2025</a>.'),
-  ("May 2025", 'Our paper <a href="https://lixin.ai/WirelessMathBench/">WirelessMathBench</a> (a benchmark for mathematical reasoning in wireless communications) was accepted to Findings of ACL 2025.'),
+  ("May 2025", 'Our paper <a href="https://lixin.ai/WirelessMathBench/">WirelessMathBench</a> (a benchmark for mathematical reasoning in wireless communications) was accepted to ACL 2025.'),
   ("May 2025", 'Our workshop on <a href="https://4drobotics-iros2025.github.io/">Advancements for Intelligent Robotics in 4D Scenes</a> at IROS 2025 was accepted.'),
   ("Mar 2025", 'Our paper <a href="https://onboradsim.github.io/">SIM-D<sup>2</sup>NN</a> (on onboard terrain classification for remote sensing) was accepted to the <a href="https://ml-for-rs.github.io/iclr2025/">ML4RS @ ICLR 2025</a>.'),
   ("Jan 2025", 'Our paper <a href="https://lixin.ai/TransPathNet/">TransPathNet</a> (on indoor pathloss prediction) was accepted to ICASSP 2025, ranked 4th in the Indoor Pathloss Challenge.'),
@@ -393,19 +393,19 @@ def subtitle(p):
 
 
 def vshort(p):
-    """Short venue as conference, year, track; never drops Findings or Industry."""
+    """Short venue as clean conference and year, aligned with 1-page CV."""
     v = p["venue_long"]
     return (v.replace("IEEE Transactions on Signal Processing, 2026", "IEEE TSP 2026")
-             .replace("EMNLP 2026 · Industry Track", "EMNLP 2026 Industry")
-             .replace("NeurIPS 2026 · Evaluations and Datasets Track", "NeurIPS 2026 E&D")
+             .replace("EMNLP 2026 · Industry Track", "EMNLP 2026")
+             .replace("NeurIPS 2026 · Evaluations and Datasets Track", "NeurIPS 2026")
              .replace("arXiv preprint, 2026", "Preprint 2026")
              .replace("npj Wireless Technology, 2026", "npj Wireless Technology 2026")
              .replace("AI4NextG workshop @ NeurIPS 2025", "AI4NextG @ NeurIPS 2025")
              .replace("IEEE Robotics and Automation Letters, 2020", "IEEE RA-L 2020")
              .replace("AI4NextG @ NeurIPS 2025", "NeurIPS 2025 Workshop (AI4NextG)")
-             .replace("Findings of EMNLP 2026", "EMNLP 2026 Findings")
-             .replace("Findings of ACL 2026", "ACL 2026 Findings")
-             .replace("Findings of ACL 2025", "ACL 2025 Findings"))
+             .replace("Findings of EMNLP 2026", "EMNLP 2026")
+             .replace("Findings of ACL 2026", "ACL 2026")
+             .replace("Findings of ACL 2025", "ACL 2025"))
 
 
 def venue_pill(p):
@@ -1050,20 +1050,25 @@ def rows(items):
 
 def build_about():
     exp = rows([
-        ("2026 – now", "<b>ML Engineer Intern</b>, ByteDance, Singapore. Owned the multimodal LLM that ranks product reviews, "
-                       "end to end: designed the training pipeline (SFT, RL, on-policy distillation), trained the model, and ran the "
-                       "online A/B tests. It raised sales (GMV) and now runs in the main production system. Also built, on my own, a code-agent "
-                       "system that audits live review sections every week and tracks their overall&nbsp;quality."),
-        ("2026", '<b>Research Intern</b>, Microsoft Research Asia. Built the rule-based layout checks used as RL '
-                 'rewards in <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), which trains models to write slides, '
-                 'posters, and dashboards as code.'),
-        ("2024 – 2025", f'<b>Research Assistant</b>, NTU Singapore. With Prof. Chau Yuen. Built '
-                        f'<a href="{e(BY["wmb"]["links"][0][1])}">WirelessMathBench</a>, the first benchmark for LLM mathematical '
-                        f'modeling in wireless communications (ACL 2025 Findings), and '
-                        f'<a href="{e(BY["transpath"]["links"][0][1])}">TransPathNet</a> for indoor radio-map prediction (ICASSP 2025).'),
-        ("2022 – 2024", "<b>SLAM Algorithm Engineer, Project Lead</b>, Gausium Robotics, Singapore. Led five engineers on hierarchical "
-                        "multimodal localization — vision, LiDAR, Wi-Fi — for commercial cleaning robots, "
-                        "across 100,000+ m², deployed on a fleet of 1,000+ active robots."),
+        ("May 2026 – now", '<b>Machine Learning Engineer Intern</b>, ByteDance, Singapore. Owned end-to-end multimodal LLM ranking on verl and GRPO, '
+                           'designing decoupled Reverse-KL and teacher-rollout Forward-KL multi-teacher on-policy distillation (DN-MOPD, ErrOPD), '
+                           'adaptive fast-slow thinking rewards, and weighted MoE SFT losses that lifted online GMV in A/B tests and shipped into main production. '
+                           'Engineered semi-decoupled asynchronous rollouts on verl and vLLM, co-designed <a href="https://graphreduce.github.io/">GraphReduce</a> (EMNLP 2026), '
+                           'and built an autonomous multi-agent weekly auditing&nbsp;pipeline.'),
+        ("Sep 2026 – now", "<b>Quantitative Research Consultant (Part-Time)</b>, WorldQuant BRAIN, Singapore. Architected an autonomous multi-agent LLM "
+                           "alpha-discovery harness with closed-loop recursive self-improvement across strategist, miner, and statistical reviewer agents, "
+                           "running large-scale backtesting and out-of-sample evaluation to deliver over 220 active signals across 44 diversity-constrained alpha groups."),
+        ("Feb – May 2026", '<b>Research Intern</b>, Microsoft Research Asia. Co-authored <a href="https://arxiv.org/abs/2610.18860">AesCode</a> (ICLR 2027), '
+                           'training vision-language models to generate slides, posters, and dashboards as executable code via decoupled cross-modal RL rewards. '
+                           'Built deterministic rule-based layout verifiers paired with a vision-language judge, lifting visual quality by 31.1 points on 8B models '
+                           'and 22.4 points on 32B models over same-size Qwen3-VL baselines.'),
+        ("Apr 2024 – Jan 2025", f'<b>Research Assistant</b>, NTU Singapore. With Prof. Chau Yuen. Built '
+                                f'<a href="{e(BY["wmb"]["links"][0][1])}">WirelessMathBench</a>, the first benchmark for LLM mathematical '
+                                f'modeling in wireless communications (ACL 2025), and '
+                                f'<a href="{e(BY["transpath"]["links"][0][1])}">TransPathNet</a> for indoor radio-map prediction (ICASSP 2025).'),
+        ("Mar 2022 – Apr 2024", "<b>Algorithm Tech Lead</b>, Gausium Robotics, Singapore. Led a five-engineer algorithm team owning architecture, "
+                                "code reviews, and real-time C++ production delivery for hierarchical multimodal localization fusing vision, LiDAR, Wi-Fi, and UWB "
+                                "via probabilistic state estimation, reaching 95% accuracy across 100,000+ m² venues on a fleet of 1,000+ active robots."),
         ("2020 – 2021", "<b>Research Intern</b>, Microsoft Research Asia, Beijing. With Dr. Yang Liu and Dr. Yizhong Zhang. "
                         "RGB-D + IMU fusion for large-scale indoor mapping; vectorized maps of 10,000+ m² at sub-meter accuracy."),
         ("2019 – 2020", f'<b>Research Intern</b>, MEGVII, Beijing. With Dr. Yijia He. Point-line visual-inertial odometry '
@@ -1071,7 +1076,7 @@ def build_about():
     ])
     edu = rows([
         ("2025 – now", "<b>Ph.D.</b>, Nanyang Technological University, Singapore (expected 2028). Advised by Prof. Chau Yuen."),
-        ("2018 – 2021", "<b>M.E.</b>, Peking University. Advised by Prof. Jinlong Lin."),
+        ("2018 – 2021", "<b>M.E.</b>, Peking University, China. Advised by Prof. Jinlong Lin."),
         ("2014 – 2018", "<b>B.E.</b>, Northeastern University, China."),
     ])
     grants = rows([
@@ -1122,7 +1127,7 @@ def build_about():
         five-engineer team and shipped to a fleet of 1,000+ commercial cleaning robots — and then on LLM evaluation as a
         research assistant at NTU, building WirelessMathBench. During the Ph.D. I have interned at ByteDance,
         on the multimodal LLM review ranker, and at Microsoft Research Asia, on agent-generated slides.
-        The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before.</p>
+        The embodied work joins the two: agents that improve themselves, in the physical settings I worked in before. I am open to 2027 Ph.D. research internships starting March 2027 (3 to 12+ months, flexible duration).</p>
       <p class="links links--plain"><a href="mailto:xin019@e.ntu.edu.sg">xin019@e.ntu.edu.sg</a>{cv_link('CV (PDF)')}<a href="https://scholar.google.com/citations?user=Hxf8sNkAAAAJ">Scholar</a><a href="https://github.com/LiXin97">GitHub</a><a href="https://www.linkedin.com/in/xin-li-1196331a0/">LinkedIn</a></p>
     </div>
   </header>
